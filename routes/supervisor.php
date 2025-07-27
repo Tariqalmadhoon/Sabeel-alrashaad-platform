@@ -1,0 +1,72 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Supervisor\GroupsController;
+use App\Http\Controllers\Supervisor\RevisionsController;
+use App\Http\Controllers\Supervisor\ProfileController;
+use App\Http\Controllers\Supervisor\StudentController;
+use App\Http\Controllers\Supervisor\RevisionController;
+use App\Http\Controllers\Supervisor\DashboardController;
+use App\Http\Controllers\Supervisor\MemorizationController;
+use App\Http\Controllers\Supervisor\AttendanceController;
+use App\Http\Controllers\Supervisor\EnrollmentController;
+use App\Http\Controllers\Supervisor\EvaluationController;
+use App\Http\Controllers\Supervisor\MemorizationsController;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+
+
+
+Route::redirect('/dashboard', '/admin');
+
+Route::group([
+    'prefix' => LaravelLocalization::setLocale(),
+    'middleware' => [
+        'web',
+        'auth',
+        'is_supervisor',
+        'localize',
+        'localizationRedirect',
+        'localeSessionRedirect',
+        'localeViewPath'
+    ]
+], function () {
+    Route::prefix('supervisor')->name('supervisor.')->group(function () {
+
+        Route::get('/', [DashboardController::class, 'index'])->name('index');
+
+        Route::resource('groups', GroupsController::class)
+            ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+
+        Route::resource('enrollments', EnrollmentController::class);
+        Route::resource('memorizations', MemorizationsController::class);
+        Route::resource('revisions', RevisionsController::class);
+
+        Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
+        Route::put('/profile', [ProfileController::class, 'profile_data'])->name('profile_data');
+        Route::post('/check-password', [ProfileController::class, 'check_password'])->name('check_password');
+
+        Route::resource('students', StudentController::class);
+        Route::get('students/{id}/profile', [StudentController::class, 'show'])->name('students.profile');
+
+        Route::get('/st_profile', [StudentController::class, 'st_profile'])->name('st_profile');
+        Route::put('/st_profile/{id}', [StudentController::class, 'st_profile_data'])->name('st_profile_data');
+
+        Route::resource('attendances', AttendanceController::class);
+        Route::resource('memorization', MemorizationController::class);
+        Route::resource('revisions', RevisionController::class);
+        Route::resource('evaluations', EvaluationController::class);
+    });
+});

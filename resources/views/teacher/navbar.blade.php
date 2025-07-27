@@ -1,0 +1,96 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+        <!-- Sidebar Toggle Button for Mobile -->
+        <button id="sidebarToggle" class="btn btn-link me-3 d-lg-none">
+            <i class="fas fa-bars fa-lg text-success"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a class="navbar-brand fw-bold text-success" href="{{ route('teacher.dashboard') }}">
+            <i class="fas fa-chalkboard-teacher me-2"></i>
+            <span class="d-none d-md-inline">لوحة تحكم المعلم</span>
+        </a>
+
+        <!-- Right Side Navbar -->
+        <div class="d-flex align-items-center">
+            <!-- Notifications Dropdown -->
+            <div class="dropdown me-3">
+                <a class="nav-link position-relative" href="#" role="button" id="notificationsDropdown"
+                   data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-bell fa-lg text-muted"></i>
+                    <span class="notification-badge">3</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" aria-labelledby="notificationsDropdown">
+                    <li>
+                        <h6 class="dropdown-header text-center border-bottom pb-2">
+                            الإشعارات
+                        </h6>
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center py-2" href="#">
+                            <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div>
+                                <div class="small">تم تسجيل حضور الطالب أحمد</div>
+                                <span class="text-muted small">منذ ساعة</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-center text-success" href="#">
+                            عرض جميع الإشعارات
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- User Profile Dropdown -->
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                   id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    @php
+            if($teacher->image) {
+                $src = asset('images/'.$teacher->image->path);
+            }else {
+                $src = 'https://ui-avatars.com/api/?background=random&name='.$teacher->name;
+            }
+            @endphp
+
+                    <img src="{{ $src }}" class="profile-img me-2" alt="صورة الملف الشخصي">
+                    {{-- <span class="d-none d-md-inline fw-bold">{{ $userName }}</span> --}}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" aria-labelledby="profileDropdown">
+                    <li>
+                        <h6 class="dropdown-header text-center border-bottom pb-2">
+                            الحساب
+                        </h6>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('teacher.profile', Auth::user()->id) }}">
+                            <i class="fas fa-user-edit me-2 text-success"></i>
+                            الملف الشخصي
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="fas fa-cog me-2 text-success"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt me-2 text-danger"></i>
+                                تسجيل الخروج
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>

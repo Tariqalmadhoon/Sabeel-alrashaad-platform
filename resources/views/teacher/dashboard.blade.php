@@ -1,0 +1,87 @@
+@extends('teacher.master')
+
+@section('title', 'لوحة التحكم')
+
+@section('content')
+<div class="container-fluid ">
+
+
+    {{-- Dashboard Cards --}}
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+            <div class="dashboard-card bg-gradient shadow text-black p-4">
+                <h5><i class="fas fa-users me-2"></i>عدد الحلقات</h5>
+                <h2>{{ $groupCount }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="dashboard-card bg-gradient shadow text-black p-4">
+                <h5><i class="fas fa-user-graduate me-2"></i>عدد الطلاب</h5>
+                <h2>{{ $studentCount }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="dashboard-card bg-gradient shadow text-black p-4">
+                <h5><i class="fas fa-book-open me-2"></i>عدد التسميعات</h5>
+                <h2>{{ $memorizationCount }}</h2>
+            </div>
+        </div>
+        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="dashboard-card bg-gradient shadow text-black p-4">
+                <h5><i class="fas fa-repeat me-2"></i>عدد المراجعات</h5>
+                <h2>{{ $revisionCount }}</h2>
+            </div>
+        </div>
+        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="400">
+            <div class="dashboard-card bg-gradient shadow text-black p-4">
+                <h5><i class="fas fa-calendar-check me-2"></i>عدد الحضور</h5>
+                <h2>{{ $attendanceCount }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@endsection
+
+@section('scripts')
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.js"></script>
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+</script>
+@endsection
+
+@section('styles')
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+    .profile-nav-image {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #28a745;
+    }
+    .profile-nav-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .dashboard-card {
+        border-radius: 1rem;
+        transition: transform 0.3s;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    .bg-gradient {
+        background: linear-gradient(135deg, #28a745, #218838);
+    }
+
+
+</style>
+@endsection

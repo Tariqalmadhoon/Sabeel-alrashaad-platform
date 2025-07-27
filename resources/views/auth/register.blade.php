@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Modal</title>
+  <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      color: rgba(0, 0, 0, 0.7);
+      margin: 0;
+    }
+
+    .container {
+      height: 200vh;
+      background-image: url('https://images.unsplash.com/photo-1538137524007-21e48fa42f3f?ixlib=rb-0.3.5&auto=format&fit=crop&w=1834&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .modal {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background: rgba(51, 51, 51, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.4s;
+    }
+
+    .modal-container {
+      display: flex;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      background: #fff;
+      transform: translateY(100px);
+    }
+
+    .modal-title {
+      font-size: 26px;
+      margin: 0;
+      font-weight: 400;
+      color: #55311c;
+    }
+
+    .modal-desc {
+      margin: 6px 0 30px 0;
+    }
+
+    .modal-left {
+      padding: 60px 30px 20px;
+      background: #fff;
+      flex: 1.5;
+      transition: 0.5s;
+      transform: translateY(80px);
+      opacity: 0;
+    }
+
+    .modal-right {
+      flex: 2;
+      font-size: 0;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .modal-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(2);
+      transition: 1.2s;
+    }
+
+    .modal.is-open {
+      height: 100%;
+      background: rgba(51, 51, 51, 0.85);
+    }
+
+    .modal.is-open .modal-container {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition: 0.6s;
+    }
+
+    .modal.is-open .modal-right img {
+      transform: scale(1);
+    }
+
+    .modal.is-open .modal-left {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 0.1s;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-buttons a {
+      color: rgba(51, 51, 51, 0.6);
+      font-size: 14px;
+    }
+
+    .sign-up {
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .sign-up a {
+      color: #8c7569;
+    }
+
+    .input-button {
+      padding: 8px 12px;
+      outline: none;
+      border: 0;
+      color: #fff;
+      border-radius: 4px;
+      background: #8c7569;
+      font-family: "Nunito", sans-serif;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .input-button:hover {
+      background: #55311c;
+    }
+
+    .input-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      color: #8c7569;
+      transition: 0.3s;
+    }
+
+    .input-block {
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .input-block input {
+      border: 0;
+      outline: 0;
+      font-size: 14px;
+      font-family: "Nunito", sans-serif;
+      padding-top: 4px;
+    }
+
+    .input-block input::placeholder {
+      color: #ccc;
+    }
+
+    .input-block:focus-within {
+      border-color: #8c7569;
+    }
+
+    .input-block:focus-within .input-label {
+      color: rgba(140, 117, 105, 0.8);
+    }
+
+    @media (max-width: 750px) {
+      .modal-container {
+        width: 95%;
+        flex-direction: column;
+        left: 2.5%;
+        top: 5%;
+        position: absolute;
+        transform: translateY(0);
+      }
+
+      .modal-left {
+        padding: 30px 20px;
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .modal-right {
+        display: none;
+      }
+
+      .modal-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .input-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container"></div>
+
+<div class="modal is-open">
+  <div class="modal-container">
+    <div class="modal-left">
+      <h1 class="modal-title">Create a new account</h1>
+      <p class="modal-desc">Please fill in your information to register.</p>
+
+      <form method="POST" action="{{ route('register') }}">
+        @csrf
+        <div class="input-block">
+          <label for="name" class="input-label">Name</label>
+          <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Name" required>
+        </div>
+        <div class="input-block">
+          <label for="email" class="input-label">Email</label>
+          <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Email" required>
+        </div>
+        <div class="input-block">
+          <label for="password" class="input-label">Password</label>
+          <input type="password" name="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="input-block">
+          <label for="password_confirmation" class="input-label">Confirm Password</label>
+          <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Confirm Password" required>
+        </div>
+
+        <div class="modal-buttons">
+          <a href="{{ route('login') }}">Already registered?</a>
+          <button type="submit" class="input-button">Register</button>
+        </div>
+      </form>
+
+      @if ($errors->any())
+        <div class="sign-up" style="color:red;">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
+      <p class="sign-up">Back to <a href="{{ route('login') }}">Login</a></p>
+    </div>
+
+    <div class="modal-right">
+      <img src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=1000&q=80" alt="">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

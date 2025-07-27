@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title> @yield('title')</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .bg-gradient-green {
+            background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+            color: #fff;
+        }
+
+        .btn-primary {
+            border: none;
+            background-color: green;
+        }
+
+        .btn-primary:hover {
+            background-color: #3caa35
+        }
+
+        /* .dropdown-header{
+         background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+         border:#125d0d;
+
+        } */
+
+        .topbar .dropdown-list .dropdown-header {
+            background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+            border: none;
+
+
+        }
+    </style>
+
+    @if (App::getLocale() == 'ar')
+        <style>
+            .topbar .dropdown .dropdown-menu {
+                right: 5%;
+            }
+
+            body {
+                direction: rtl;
+                text-align: right;
+            }
+
+            .colors {
+                right: unset;
+                left: -60px;
+            }
+
+            .colors.open {
+                right: unset;
+                left: 0;
+            }
+
+            .sidebar {
+                padding: 0
+            }
+
+            .sidebar .nav-item .nav-link {
+                text-align: right;
+            }
+
+            .sidebar .nav-item .nav-link[data-toggle=collapse]::after {
+                float: left;
+                transform: rotate(180deg)
+            }
+
+            .ml-auto,
+            .mx-auto {
+                margin-left: unset !important;
+                margin-right: auto !important;
+            }
+
+            @media (max-width: 767px) {
+                .sidebar .nav-item .collapse {
+                    right: 111px;
+                }
+            }
+        </style>
+    @endif
+
+    @yield('css')
+</head>
+
+
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-green sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">الغفران </div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.index') }}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>{{ __('admin.dashboard') }}</span>
+                </a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Nav Item - إدارة المستخدمين -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
+                    aria-expanded="true" aria-controls="collapseUsers">
+                    <i class="fas fa-users"></i>
+                    <span>{{ __('admin.usermanege') }}</span>
+                </a>
+                <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('admin.users.index') }}">{{ __('admin.userslist') }}</a>
+                        <a class="collapse-item" href="{{ route('admin.users.create') }}">{{ __('admin.addUser') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - إدارة المراكز -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters"
+                    aria-expanded="true" aria-controls="collapseCenters">
+                    <i class="fas fa-building"></i>
+                    <span>{{ __('admin.centers') }}</span>
+                </a>
+                <div id="collapseCenters" class="collapse" aria-labelledby="headingCenters"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.centers.index') }}">{{ __('admin.center_list') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.centers.create') }}">{{ __('admin.add_center') }}</a>
+                    </div>
+                </div>
+            </li>
+            <!-- Nav Item - إدارة المجموعات -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
+                    aria-expanded="true" aria-controls="collapseGroups">
+                    <i class="fas fa-layer-group"></i>
+                    <span>{{ __('admin.groups') }}</span>
+                </a>
+                <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.groups.index') }}">{{ __('admin.group_list') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.groups.create') }}">{{ __('admin.add_group') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - تسجيل الطلاب -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
+                    aria-expanded="true" aria-controls="collapseStudents">
+                    <i class="fas fa-user-plus"></i>
+                    <span>{{ __('admin.students') }}</span>
+                </a>
+                <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.enrollments.index') }}">{{ __('admin.student_list') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.enrollments.create') }}">{{ __('admin.add_student') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - الحضور -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse"
+                    data-target="#collapseAttendance" aria-expanded="true" aria-controls="collapseAttendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>{{ __('admin.attendance') }}</span>
+                </a>
+                <div id="collapseAttendance" class="collapse" aria-labelledby="headingAttendance"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.attendances.index') }}">{{ __('admin.attendance_log') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.attendances.create') }}">{{ __('admin.add_attendance') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - التسميع -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
+                    aria-expanded="true" aria-controls="collapseTasmie">
+                    <i class="fas fa-book-reader"></i>
+                    <span>{{ __('admin.tasmie') }}</span>
+                </a>
+                <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.memorizations.index') }}">{{ __('admin.tasmie_list') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.memorizations.create') }}">{{ __('admin.add_tasmie') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - المراجعة -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
+                    aria-expanded="true" aria-controls="collapseReview">
+                    <i class="fas fa-repeat"></i>
+                    <span>{{ __('admin.review') }}</span>
+                </a>
+                <div id="collapseReview" class="collapse" aria-labelledby="headingReview"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.revisions.index') }}">{{ __('admin.review_schedule') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.revisions.create') }}">{{ __('admin.review_add') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - التقييمات -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse"
+                    data-target="#collapseEvaluation" aria-expanded="true" aria-controls="collapseEvaluation">
+                    <i class="fas fa-star"></i>
+                    <span>{{ __('admin.evaluation') }}</span>
+                </a>
+                <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="#">{{ __('admin.evaluation_results') }}</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - الإشعارات -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse"
+                    data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
+                    <i class="fas fa-bell"></i>
+                    <span>{{ __('admin.notifications') }}</span>
+                </a>
+                <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="#">{{ __('admin.notification_box') }}</a>
+                    </div>
+                </div>
+            </li>
+
+
+
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+
+
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                        <li class="nav-item dropdown no-arrow d-sm-none">
+                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-search fa-fw"></i>
+                            </a>
+                            <!-- Dropdown - Messages -->
+                            <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in"
+                                aria-labelledby="searchDropdown">
+                                <form class="form-inline mr-auto w-100 navbar-search">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control bg-light border-0 small"
+                                            placeholder="Search for..." aria-label="Search"
+                                            aria-describedby="basic-addon2">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-primary" type="button">
+                                                <i class="fas fa-search fa-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </li>
+
+
+
+                        <!-- Nav Item - Language Switcher -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-globe fa-fw"></i>
+                                <span class="badge badge-dark    badge-counter">{{ app()->getLocale() }}</span>
+                            </a>
+
+                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="languageDropdown">
+                                <h6 class="dropdown-header">
+                                    اختر اللغة / Choose Language
+                                </h6>
+
+                                @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                                    <a class="dropdown-item d-flex align-items-center" rel="alternate"
+                                        hreflang="{{ $localeCode }}"
+                                        href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
+                                        <div class="mr-2">
+                                            <i class="fas fa-language text-info"></i>
+                                        </div>
+                                        <div>
+                                            <span class="font-weight-bold">{{ $properties['native'] }}</span>
+                                        </div>
+                                    </a>
+                                @endforeach
+
+                                <a class="dropdown-item text-center small text-gray-500" href="#">X</a>
+                            </div>
+                        </li>
+
+
+                        <!-- Nav Item - Alerts -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <!-- Counter - Alerts -->
+                                <span class="badge badge-danger badge-counter">3+</span>
+                            </a>
+                            <!-- Dropdown - Alerts -->
+                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="alertsDropdown">
+                                <h6 class="dropdown-header">
+                                    Alerts Center
+                                </h6>
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <div class="mr-3">
+                                        <div class="icon-circle bg-primary">
+                                            <i class="fas fa-file-alt text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-gray-500">December 12, 2019</div>
+                                        <span class="font-weight-bold">A new monthly report is ready to
+                                            download!</span>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <div class="mr-3">
+                                        <div class="icon-circle bg-success">
+                                            <i class="fas fa-donate text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-gray-500">December 7, 2019</div>
+                                        $290.29 has been deposited into your account!
+                                    </div>
+                                </a>
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <div class="mr-3">
+                                        <div class="icon-circle bg-warning">
+                                            <i class="fas fa-exclamation-triangle text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-gray-500">December 2, 2019</div>
+                                        Spending Alert: We've noticed unusually high spending for your account.
+                                    </div>
+                                </a>
+                                <a class="dropdown-item text-center small text-gray-500" href="#">Show All
+                                    Alerts</a>
+                            </div>
+                        </li>
+
+
+
+
+              <!-- User Dropdown Menu -->
+<li class="nav-item dropdown no-arrow">
+    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <span class="mr-2 d-none d-lg-inline text-gray-800 font-weight-bold">{{ $admin->name }}</span>
+        @php
+            $src = $admin->image
+                ? asset('images/'.$admin->image->path)
+                : 'https://ui-avatars.com/api/?background=random&name='.urlencode($admin->name).'&size=40';
+        @endphp
+        <img class="img-profile rounded-circle shadow-sm"
+             style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #f8f9fc;"
+             src="{{ $src }}"
+             alt="{{ $admin->name }} profile picture"
+             title="Profile settings">
+    </a>
+
+    <!-- Dropdown Menu -->
+    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
+        aria-labelledby="userDropdown">
+        <div class="dropdown-header bg-primary text-white">
+            <h6 class="m-0 font-weight-bold">{{ $admin->name }}</h6>
+            <small class="text-white-50">{{ $admin->email ?? 'Administrator' }}</small>
+        </div>
+
+        <div class="dropdown-divider m-0"></div>
+
+        <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.profile') }}">
+            <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i>
+            <span>Profile</span>
+            <span class="badge badge-primary ml-auto">New</span>
+        </a>
+
+        <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i>
+            <span>Settings</span>
+        </a>
+
+        <a class="dropdown-item d-flex align-items-center" href="#">
+            <i class="fas fa-list fa-sm fa-fw mr-2 text-warning"></i>
+            <span>Activity Log</span>
+        </a>
+
+        <div class="dropdown-divider"></div>
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button class="dropdown-item d-flex align-items-center" type="submit">
+                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-danger"></i>
+                <span>{{ __('admin.out') }}</span>
+            </button>
+        </form>
+    </div>
+</li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    @yield('content')
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Your Website 2020</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="{{ asset('assets/vendor/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="{{ asset('assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
+    @yield('js')
+
+</body>
+
+</html>
