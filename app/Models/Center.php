@@ -23,4 +23,9 @@ class Center extends Model
         return $this->belongsToMany(User::class, 'center_supervisor', 'center_id', 'user_id')
             ->where('role', 'supervisor');
     }
+
+        public function center()
+    {
+        return $this->belongsTo(Center::class);
+    }
 }
