@@ -27,14 +27,20 @@ class CenterController extends Controller
         return view('admin.centers.create', compact('supervisors'));
     }
 
+
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required',
-            'contact_email' => 'nullable|email',
+            'supervisor' => 'required|exists:users,id',
+            'location' => 'required|string|max:255',
+            'contact_phone' => 'required|string|max:10',
+            'opening_time' => 'required|date_format:H:i',
+            'closing_time' => 'required|date_format:H:i|after:opening_time',
+            'contact_email' => 'required|email|max:255|unique:centers,contact_email',
         ]);
 
-       
+
         $center = new Center();
         $center->name = $request->name;
         $center->user_id = $request->supervisor;
