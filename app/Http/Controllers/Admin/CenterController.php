@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Center;
+use App\Models\User;
+
 use Illuminate\Http\Request;
 
 class CenterController extends Controller
@@ -19,20 +21,40 @@ class CenterController extends Controller
 
     public function create()
     {
-        return view('admin.centers.create');
+         $supervisors=User::where('role','supervisor')->get();
+        return view('admin.centers.create' ,compact('supervisors'));
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'contact_email' => 'nullable|email',
-        ]);
+  public function store(Request $request)
+{
+    $request->validate([
+        'name' => 'required',
+        'contact_email' => 'nullable|email',
+        'supervisor_id' => 'required|exists:users,id',
+    ]);
 
-        Center::create($request->all());
+    // تحقق: هل هذا المشرف مربوط بمركز مسبقًا؟
+    $alreadyAssigned = User::where('id', $request->supervisor_id)
+        ->whereNotNull('center_id')
+        ->exists();
 
-        return redirect()->route('admin.centers.index')->with('success', 'تمت إضافة المركز بنجاح');
+    if ($alreadyAssigned) {
+        return back()->withErrors([
+            'supervisor_id' => 'هذا المشرف مرتبط بالفعل بمركز آخر.'
+        ])->withInput();
     }
+
+    // أنشئ المركز
+    $center = Center::create($request->all());
+
+    // اربط المشرف بالمركز
+    $user = User::find($request->supervisor_id);
+    $user->center_id = $center->id;
+    $user->save();
+    return redirect()->route('admin.centers.index')
+        ->with('success', 'تمت إضافة المركز بنجاح');
+}
+
 
 
 

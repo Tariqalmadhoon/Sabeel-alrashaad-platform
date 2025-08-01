@@ -16,6 +16,7 @@ class Group extends Model
         return $this->belongsTo(Center::class);
     }
 
+
     // علاقة المجموعة مع المعلم
     public function teacher()
     {
@@ -35,4 +36,7 @@ class Group extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+
+
 }
