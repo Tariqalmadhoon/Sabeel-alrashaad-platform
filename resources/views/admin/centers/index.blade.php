@@ -44,22 +44,18 @@
         </div>
     @endif
 
-
     <div class="container-fluid">
         <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة المراكز</h1>
 
         <div class="card border-success shadow">
-
-
-            <div class="card-body">
-
+            <div class="card-body p-0">
                 <div class="table-responsive">
-
-                    <table class="table table-bordered table-striped table-hover m-0 text-center" id="datatable">
+                    <table class="table table-bordered table-striped table-hover m-0 text-center">
                         <thead>
                             <tr>
                                 <th>الرقم</th>
                                 <th>الاسم</th>
+                                <th>المشرف</th>
                                 <th>الموقع</th>
                                 <th>الوصف</th>
                                 <th>رقم التواصل</th>
@@ -74,27 +70,39 @@
                         <tbody>
                             @foreach ($centers as $center)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $center->id }}</td>
                                     <td class="text-success fw-bold">{{ $center->name }}</td>
+                                    <td class="text-success fw-bold">
+                                        @if ($center->user)
+                                            {{ $center->user->name }}
+                                        @else
+                                            لا يوجد مشرف
+                                        @endif
+                                    </td>
                                     <td>{{ $center->location }}</td>
                                     <td>{{ Str::limit($center->description, 40) }}</td>
                                     <td><i class="bi bi-telephone-fill"></i> {{ $center->contact_phone }}</td>
                                     <td><i class="bi bi-envelope-at"></i> {{ $center->contact_email }}</td>
-                                    <td><span class="badge bg-success badge-time"
-                                            style="color:white;">{{ $center->opening_time }}</span></td>
-                                    <td><span class="badge bg-danger badge-time"
-                                            style="color:white;">{{ $center->closing_time }}</span></td>
+                                    <td>
+                                        <span class="badge bg-success badge-time" style="color:white;">
+                                            {{ $center->opening_time }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-danger badge-time" style="color:white;">
+                                            {{ $center->closing_time }}
+                                        </span>
+                                    </td>
                                     <td>{{ \Carbon\Carbon::parse($center->created_at)->format('Y-m-d H:i') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($center->updated_at)->diffForHumans() }}</td>
                                     <td>
-                                        <a href="{{ route('admin.centers.edit', $center->id) }}"
-                                            class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
-                                        <form action="{{ route('admin.centers.destroy', $center->id) }}" method="POST"
-                                            style="display:inline;">
+                                        <a href="{{ route('admin.centers.edit', $center->id) }}" class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form action="{{ route('admin.centers.destroy', $center->id) }}" method="POST" style="display:inline;">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-outline-danger"
-                                                onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                                            <button class="btn btn-sm btn-outline-danger" onclick="return confirm('هل أنت متأكد من الحذف؟')">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </form>
@@ -108,6 +116,5 @@
         </div>
     </div>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 @endsection
-

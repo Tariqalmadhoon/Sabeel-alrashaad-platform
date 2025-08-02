@@ -8,13 +8,18 @@ class Center extends Model
 {
     protected $fillable = [
         'name', 'location', 'description', 'contact_phone', 'contact_email',
-        'opening_time', 'closing_time','user_id'
+        'opening_time', 'closing_time' , 'supervisor_id' ,'user_id'
     ];
 
     // علاقة المركز مع المجموعات
     public function groups()
     {
         return $this->hasMany(Group::class);
+    }
+
+    public function supervisor()
+    {
+    return $this->belongsTo(User::class, 'supervisor_id')->where('role', 'supervisor');
     }
 
     // علاقة المركز مع المشرفين
@@ -24,5 +29,10 @@ class Center extends Model
             ->where('role', 'supervisor');
     }
 
-    
+    public function user()
+{
+    return $this->belongsTo(User::class);
+}
+
+
 }

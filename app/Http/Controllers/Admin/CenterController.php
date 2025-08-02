@@ -18,21 +18,21 @@ class CenterController extends Controller
         return view('admin.centers.index', compact('centers'));
     }
 
-    public function create()
-    {
+public function create()
+{
+     $supervisors = User::where('role', 'supervisor')
+                        ->whereNotIn('id', Center::whereNotNull('user_id')->pluck('user_id'))
+                        ->get();
 
-        $supervisors = User::where('role', 'supervisor')
-            ->whereNotIn('id', Center::pluck('user_id'))
-            ->get();
-        return view('admin.centers.create', compact('supervisors'));
-    }
-
+    return view('admin.centers.create', compact('supervisors'));
+}
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'name' => 'required',
-            'supervisor' => 'required|exists:users,id',
+            'user_id' => 'required|exists:users,id',
             'location' => 'required|string|max:255',
             'contact_phone' => 'required|string|max:10',
             'opening_time' => 'required|date_format:H:i',
@@ -43,7 +43,7 @@ class CenterController extends Controller
 
         $center = new Center();
         $center->name = $request->name;
-        $center->user_id = $request->supervisor;
+        $center->user_id = $request->user_id;
         $center->location = $request->location;
         $center->description = $request->description;
         $center->contact_phone = $request->contact_phone;
