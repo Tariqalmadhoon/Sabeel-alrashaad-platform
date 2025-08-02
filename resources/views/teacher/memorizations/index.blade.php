@@ -1,4 +1,4 @@
-@extends('teacher.master')
+@extends('admin.master')
 
 @section('title', 'سجل تسميع الطلاب حسب مجموعاتك')
 
@@ -9,7 +9,7 @@
     <div class="card">
         <div class="card-header text-center">قائمة سجلات التسميع</div>
         <div class="card-body table-responsive">
-            <table class="table table-bordered table-hover text-center">
+            <table class="table table-bordered table-hover text-center" id="datatable">
                 <thead class="table-light">
                     <tr>
                         <th>#</th>

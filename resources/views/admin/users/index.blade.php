@@ -18,7 +18,7 @@
 
 
 
-    <table class="table table-bordered table-striped">
+    <table class="table table-bordered table-striped" id="datatable">
         <thead>
             <tr>
                 <th>الاسم</th>

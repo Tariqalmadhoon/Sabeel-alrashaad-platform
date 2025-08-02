@@ -24,10 +24,11 @@
 <div class="container-fluid">
     <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة التسميع</h1>
 
+
     <div class="card border-success shadow">
-        <div class="card-body p-0">
+        <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-bordered table-striped table-hover m-0 text-center">
+                <table class="table table-bordered table-striped table-hover m-0 text-center" id="datatable" >
                     <thead>
                         <tr>
                             <th>#</th>
@@ -47,7 +48,7 @@
                     <tbody>
                         @forelse($memorizations as $memorization)
                         <tr>
-                            <td>{{ $memorization->id }}</td>
+                            <td>{{ $loop->index+1 }}</td>
                             <td>{{ $memorization->student->name ?? '—' }}</td>
                             <td>{{ $memorization->teacher->name ?? '—' }}</td>
                             <td>{{ $memorization->surah }}</td>
@@ -80,4 +81,6 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+
 @endsection
