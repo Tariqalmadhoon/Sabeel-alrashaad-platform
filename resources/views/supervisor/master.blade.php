@@ -21,6 +21,8 @@
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 
+    {{-- css Data Table --}}
+    <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
 
 
     <style>
@@ -123,11 +125,12 @@
         <ul class="navbar-nav bg-gradient-green sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{route('supervisor.index') }}">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center"
+                href="{{ route('supervisor.index') }}">
                 <div class="sidebar-brand-icon rotate-n-15">
                     <i class="fas fa-book"></i>
                 </div>
-                <div class="sidebar-brand-text mx-3">{{env('APP_NAME')}} </div>
+                <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
             </a>
 
             <!-- Divider -->
@@ -137,7 +140,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('supervisor.index') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>{{ __('supervisor.dashboard') }} <b>'  المشرف '</b> </span>
+                    <span>{{ __('supervisor.dashboard') }} <b>' المشرف '</b> </span>
 
                 </a>
             </li>
@@ -185,8 +188,8 @@
 
             <!-- Nav Item - الحضور -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse"
-                    data-target="#collapseAttendance" aria-expanded="true" aria-controls="collapseAttendance">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance"
+                    aria-expanded="true" aria-controls="collapseAttendance">
                     <i class="fas fa-calendar-check"></i>
                     <span>{{ __('supervisor.attendance') }}</span>
                 </a>
@@ -412,60 +415,65 @@
 
 
 
-              <!-- User Dropdown Menu -->
-<li class="nav-item dropdown no-arrow">
-    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
-        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <span class="mr-2 d-none d-lg-inline text-gray-800 font-weight-bold">{{ $supervisor->name }}</span>
-        @php
-            $src = $supervisor->image
-                ? asset('images/'.$supervisor->image->path)
-                : 'https://ui-avatars.com/api/?background=random&name='.urlencode($supervisor->name).'&size=40';
-        @endphp
-        <img class="img-profile rounded-circle shadow-sm"
-             style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #f8f9fc;"
-             src="{{ $src }}"
-             alt="{{ $supervisor->name }} profile picture"
-             title="Profile settings">
-    </a>
+                        <!-- User Dropdown Menu -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                                id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                                aria-expanded="false">
+                                <span
+                                    class="mr-2 d-none d-lg-inline text-gray-800 font-weight-bold">{{ $supervisor->name }}</span>
+                                @php
+                                    $src = $supervisor->image
+                                        ? asset('images/' . $supervisor->image->path)
+                                        : 'https://ui-avatars.com/api/?background=random&name=' .
+                                            urlencode($supervisor->name) .
+                                            '&size=40';
+                                @endphp
+                                <img class="img-profile rounded-circle shadow-sm"
+                                    style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #f8f9fc;"
+                                    src="{{ $src }}" alt="{{ $supervisor->name }} profile picture"
+                                    title="Profile settings">
+                            </a>
 
-    <!-- Dropdown Menu -->
-    <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
-        aria-labelledby="userDropdown">
-        <div class="dropdown-header bg-primary text-white">
-            <h6 class="m-0 font-weight-bold">{{ $supervisor->name }}</h6>
-            <small class="text-white-50">{{ $supervisor->email ?? 'supervisoristrator' }}</small>
-        </div>
+                            <!-- Dropdown Menu -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
+                                aria-labelledby="userDropdown">
+                                <div class="dropdown-header bg-primary text-white">
+                                    <h6 class="m-0 font-weight-bold">{{ $supervisor->name }}</h6>
+                                    <small
+                                        class="text-white-50">{{ $supervisor->email ?? 'supervisoristrator' }}</small>
+                                </div>
 
-        <div class="dropdown-divider m-0"></div>
+                                <div class="dropdown-divider m-0"></div>
 
-        <a class="dropdown-item d-flex align-items-center" href="{{ route('supervisor.profile') }}">
-            <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i>
-            <span>Profile</span>
-            <span class="badge badge-primary ml-auto">New</span>
-        </a>
+                                <a class="dropdown-item d-flex align-items-center"
+                                    href="{{ route('supervisor.profile') }}">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i>
+                                    <span>Profile</span>
+                                    <span class="badge badge-primary ml-auto">New</span>
+                                </a>
 
-        <a class="dropdown-item d-flex align-items-center" href="#">
-            <i class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i>
-            <span>Settings</span>
-        </a>
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i>
+                                    <span>Settings</span>
+                                </a>
 
-        <a class="dropdown-item d-flex align-items-center" href="#">
-            <i class="fas fa-list fa-sm fa-fw mr-2 text-warning"></i>
-            <span>Activity Log</span>
-        </a>
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-warning"></i>
+                                    <span>Activity Log</span>
+                                </a>
 
-        <div class="dropdown-divider"></div>
+                                <div class="dropdown-divider"></div>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button class="dropdown-item d-flex align-items-center" type="submit">
-                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-danger"></i>
-                <span>{{ __('supervisor.out') }}</span>
-            </button>
-        </form>
-    </div>
-</li>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button class="dropdown-item d-flex align-items-center" type="submit">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-danger"></i>
+                                        <span>{{ __('supervisor.out') }}</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
 
                     </ul>
 
@@ -535,7 +543,44 @@
     <!-- Custom scripts for all pages-->
     <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
     @yield('js')
+ {{-- script Data Table --}}
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
 
+    <script>
+        $(document).ready(function() {
+            var lang = '{{ app()->getLocale() }}'; // الحصول على اللغة الحالية من Laravel
+            var languageOptions = {};
+
+            if (lang === 'ar') {
+                languageOptions = {
+                    "paginate": {
+                        "info": "عرض _START_ إلى _END_ من _TOTAL_ إدخالات",
+                        "next": "التالي",
+                        "previous": "السابق"
+                    },
+                    "sSearch": "بحث:",
+                    "lengthMenu": "عرض _MENU_ سجل"
+                };
+            } else {
+                languageOptions = {
+                    "paginate": {
+                        "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                        "next": "Next",
+                        "previous": "Previous"
+                    },
+                    "sSearch": "Search:",
+                    "lengthMenu": "Show _MENU_ records"
+                };
+            }
+
+            $('#datatable').DataTable({
+                "pagingType": "simple_numbers",
+                "language": languageOptions,
+                 "ordering": false
+            });
+        });
+    </script>
 </body>
 
 </html>

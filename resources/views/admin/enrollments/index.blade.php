@@ -4,7 +4,7 @@
 @section('content')
 <h2>قائمة التسجيلات</h2>
 <a href="{{ route('admin.enrollments.create') }}" class="btn btn-success mb-3">تسجيل طالب جديد</a>
-<table class="table">
+<table class="table" id="datatable">
     <thead>
         <tr>
             <th>الطالب</th>

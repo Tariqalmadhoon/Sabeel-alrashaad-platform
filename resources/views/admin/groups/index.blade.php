@@ -46,9 +46,9 @@
     <h1 class="h3 mb-4 text text-center fw-bold">قائمة المجموعات</h1>
 
     <div class="card border shadow">
-        <div class="card-body p-0">
+        <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-bordered table-striped table-hover m-0 text-center">
+                <table id="datatable" class="table table-bordered table-striped table-hover m-0 text-center">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -67,7 +67,7 @@
                     <tbody>
                         @foreach ($groups as $group)
                         <tr>
-                            <td>{{ $group->id }}</td>
+                            <td>{{ $loop->iteration}}</td>
                             <td class="fw-bold text-green">{{ $group->name }}</td>
                             <td>{{ $group->center->name }}</td>
                             <td>{{ $group->teacher->name }}</td>
