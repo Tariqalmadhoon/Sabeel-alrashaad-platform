@@ -29,13 +29,14 @@
         }
 
         .bg-gradient-green {
-            background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+            background-color: #8ebc3d;
+
             color: #fff;
         }
 
         .btn-primary {
             border: none;
-            background-color: green;
+            background-color: #8ebc3d;
         }
 
         .btn-primary:hover {
