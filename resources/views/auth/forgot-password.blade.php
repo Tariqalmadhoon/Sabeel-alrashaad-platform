@@ -5,7 +5,7 @@
   <title>Forgot Password</title>
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
-    /* نفس التنسيقات السابقة لتوحيد التصميم */
+   
     * { box-sizing: border-box; }
     body {
       font-family: "Nunito", sans-serif;
@@ -14,7 +14,7 @@
     }
     .container {
       height: 100vh;
-      background-image: url('https://images.unsplash.com/photo-1525186402429-b4ff38bedec6?auto=format&fit=crop&w=1834&q=80');
+      background-image: url('');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -31,30 +31,39 @@
     .modal-container {
       display: flex;
       flex-direction: row;
-      max-width: 720px;
+      max-width: 1100px;
+      height: 550px;
       width: 100%;
       border-radius: 10px;
       background: #fff;
       overflow: hidden;
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
     }
-    .modal-left {
-      flex: 1.5;
-      padding: 60px 30px 40px;
-    }
+   .modal-left {
+            flex: 1.5;
+            padding: 60px 30px 40px;
+            border: 2px solid #81C784; 
+            margin: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
     .modal-right {
       flex: 2;
       overflow: hidden;
+       margin-right: 20px;
+       margin-left: 20px
     }
     .modal-right img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+     
+   
     }
     .modal-title {
       font-size: 26px;
       font-weight: 600;
-      color: #55311c;
+      color: #4E944F;
       margin-bottom: 10px;
     }
     .modal-desc {
@@ -62,30 +71,53 @@
       margin-bottom: 30px;
       color: #666;
     }
-    .input-block {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 20px;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-    }
-    .input-label {
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 5px;
-      color: #8c7569;
-    }
-    .input-block input {
-      font-size: 14px;
-      border: none;
-      outline: none;
-    }
+     .input-block {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border: 2px solid #a8d59d;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .input-block .input-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background-color: #fff;
+            padding: 0 5px;
+            color: #4E944F;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        .input-block input {
+            border: 0;
+            outline: 0;
+            font-size: 14px;
+            font-family: "Nunito", sans-serif;
+            padding-top: 4px;
+            background-color: transparent;
+        }
+        .input-block input::placeholder {
+            color: #ccc;
+        }
+        .input-block:focus-within {
+            border-color: #4E944F;
+        }
+        .input-block:focus-within .input-label {
+            color: #4E944F;
+        }
     .input-button {
       padding: 10px 15px;
       border: none;
       color: #fff;
-      background: #8c7569;
+      background: #84C485;
       border-radius: 4px;
       cursor: pointer;
       transition: 0.3s;
@@ -93,7 +125,7 @@
       font-size: 16px;
     }
     .input-button:hover {
-      background: #55311c;
+      background: #63b364;
     }
     .feedback {
       font-size: 13px;
@@ -130,11 +162,11 @@
 
         <form method="POST" action="{{ route('password.email') }}">
           @csrf
-          <div class="input-block">
-            <label for="email" class="input-label">Email</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" value="{{ old('email') }}" required autofocus>
-          </div>
-
+         
+               <div class="input-block">
+                    <label for="name" class="input-label">Email</label>
+                    <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Email" required>
+                </div>
           @error('email')
             <div class="error">{{ $message }}</div>
           @enderror
@@ -143,7 +175,7 @@
         </form>
       </div>
       <div class="modal-right">
-        <img src="https://images.unsplash.com/photo-1519222970733-f546218fa6d9?auto=format&fit=crop&w=1000&q=80" alt="Reset">
+        <img src="{{asset('assets/img/undraw_two-factor-authentication_8tds.svg')}}" alt="Two-factor authentication illustration">
       </div>
     </div>
   </div>

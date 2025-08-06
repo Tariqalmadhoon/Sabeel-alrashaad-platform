@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Register Modal</title>
+  <title>Register page</title>
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
@@ -53,7 +53,7 @@
       font-size: 26px;
       margin: 0;
       font-weight: 400;
-      color: #55311c;
+      color: #4E944F;
     }
 
     .modal-desc {
@@ -113,7 +113,7 @@
     }
 
     .modal-buttons a {
-      color: rgba(51, 51, 51, 0.6);
+      color: #4A4A4A;
       font-size: 14px;
     }
 
@@ -124,7 +124,7 @@
     }
 
     .sign-up a {
-      color: #8c7569;
+      color: #4E944F;
     }
 
     .input-button {
@@ -133,54 +133,62 @@
       border: 0;
       color: #fff;
       border-radius: 4px;
-      background: #8c7569;
+      background: #84C485;
       font-family: "Nunito", sans-serif;
       transition: 0.3s;
       cursor: pointer;
     }
 
     .input-button:hover {
-      background: #55311c;
+      background: #6dca6e;
     }
+.input-block {
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border: 2px solid #a8d59d;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
 
-    .input-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.7px;
-      color: #8c7569;
-      transition: 0.3s;
-    }
+        .input-block .input-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background-color: #fff;
+            padding: 0 5px;
+            color: #4E944F;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 100%;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        
+        .input-block input {
+            border: 0;
+            outline: 0;
+            font-size: 14px;
+            font-family: "Nunito", sans-serif;
+            padding-top: 4px;
+            background-color: transparent;
+        }
 
-    .input-block {
-      display: flex;
-      flex-direction: column;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      margin-bottom: 20px;
-      transition: 0.3s;
-    }
+        .input-block input::placeholder {
+            color: #ccc;
+        }
 
-    .input-block input {
-      border: 0;
-      outline: 0;
-      font-size: 14px;
-      font-family: "Nunito", sans-serif;
-      padding-top: 4px;
-    }
+        .input-block:focus-within {
+            border-color: #4E944F;
+        }
 
-    .input-block input::placeholder {
-      color: #ccc;
-    }
-
-    .input-block:focus-within {
-      border-color: #8c7569;
-    }
-
-    .input-block:focus-within .input-label {
-      color: rgba(140, 117, 105, 0.8);
-    }
+        .input-block:focus-within .input-label {
+            color: #4E944F;
+        }
 
     @media (max-width: 750px) {
       .modal-container {
@@ -222,31 +230,31 @@
   <div class="modal-container">
     <div class="modal-left">
       <h1 class="modal-title">Create a new account</h1>
-      <p class="modal-desc">Please fill in your information to register.</p>
+      <p class="modal-desc">Please fill in your information <br>to register.</p>
 
       <form method="POST" action="{{ route('register') }}">
         @csrf
-        <div class="input-block">
-          <label for="name" class="input-label">Name</label>
-          <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Name" required>
-        </div>
-        <div class="input-block">
-          <label for="email" class="input-label">Email</label>
-          <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Email" required>
-        </div>
-        <div class="input-block">
-          <label for="password" class="input-label">Password</label>
-          <input type="password" name="password" id="password" placeholder="Password" required>
-        </div>
-        <div class="input-block">
-          <label for="password_confirmation" class="input-label">Confirm Password</label>
-          <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Confirm Password" required>
-        </div>
+       <div class="input-block">
+                    <label for="name" class="input-label">Enter your Name</label>
+                    <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Full Name" required>
+                </div>
+                <div class="input-block">
+                    <label for="email" class="input-label">Enter your Email</label>
+                    <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Email" required>
+                </div>
+                <div class="input-block">
+                    <label for="password" class="input-label">Enter your password</label>
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="input-block">
+                    <label for="password_confirmation" class="input-label">Confirm password</label>
+                    <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Confirm password" required>
+                </div>
 
-        <div class="modal-buttons">
-          <a href="{{ route('login') }}">Already registered?</a>
-          <button type="submit" class="input-button">Register</button>
-        </div>
+                <div class="modal-buttons">
+                    <a href="{{ route('login') }}">Already registered?</a>
+                    <button type="submit" class="input-button">Register</button>
+                </div>
       </form>
 
       @if ($errors->any())
@@ -263,7 +271,7 @@
     </div>
 
     <div class="modal-right">
-      <img src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=1000&q=80" alt="">
+      <img src="{{asset('assets/img/children_read.jpg')}}" alt="">
     </div>
   </div>
 </div>
