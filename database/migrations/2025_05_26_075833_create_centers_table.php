@@ -14,14 +14,17 @@ return new class extends Migration
         Schema::create('centers', function (Blueprint $table) {
     $table->id();
     $table->string('name');
+    $table->unsignedBigInteger('user_id');
     $table->string('location');
     $table->text('description')->nullable();
     $table->string('contact_phone');
     $table->string('contact_email');
     $table->time('opening_time');
     $table->time('closing_time');
+    $table->foreign('user_id')->references('id')->on('users');
     $table->timestamps();
 });
+
     }
 
     /**

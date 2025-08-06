@@ -26,6 +26,10 @@ class User extends Authenticatable
         return $this->hasMany(Group::class, 'teacher_id');
     }
 
+        public function center()
+    {
+        return $this->belongsTo(Center::class);
+    }
     // علاقة الطالب مع المجموعات
     public function enrolledGroups()
     {
@@ -127,6 +131,13 @@ public function groups()
 {
     return $this->hasMany(Group::class, 'teacher_id');
 }
+
+
+public function centerGroups()
+{
+    return $this->hasMany(Group::class, 'center_id', 'center_id');
+}
+
 
 
 

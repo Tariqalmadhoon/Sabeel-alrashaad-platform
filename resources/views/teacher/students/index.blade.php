@@ -30,7 +30,7 @@
                 @endif
 
                 <div class="table-responsive">
-                    <table class="table table-hover" style="border: none;">
+                    <table class="table table-hover" style="border: none;" id="datatable">
                         <thead>
                             <tr style="background: linear-gradient(to right, #e8f5e9, #c8e6c9);">
                                 <th width="5%" style="border: none; color: #1b5e20;">#</th>

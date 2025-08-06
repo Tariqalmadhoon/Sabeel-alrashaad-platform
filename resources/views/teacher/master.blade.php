@@ -21,6 +21,11 @@
     <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
+   {{-- css Data Table --}}
+    <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
+
+
+
     <!-- Custom CSS -->
     @yield('css')
 
@@ -211,6 +216,46 @@
         });
     </script>
 
-    @yield('js')
+
+
+   @yield('js')
+ {{-- script Data Table --}}
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            var lang = '{{ app()->getLocale() }}'; // الحصول على اللغة الحالية من Laravel
+            var languageOptions = {};
+
+            if (lang === 'ar') {
+                languageOptions = {
+                    "paginate": {
+                        "info": "عرض _START_ إلى _END_ من _TOTAL_ إدخالات",
+                        "next": "التالي",
+                        "previous": "السابق"
+                    },
+                    "sSearch": "بحث:",
+                    "lengthMenu": "عرض _MENU_ سجل"
+                };
+            } else {
+                languageOptions = {
+                    "paginate": {
+                        "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                        "next": "Next",
+                        "previous": "Previous"
+                    },
+                    "sSearch": "Search:",
+                    "lengthMenu": "Show _MENU_ records"
+                };
+            }
+
+            $('#datatable').DataTable({
+                "pagingType": "simple_numbers",
+                "language": languageOptions,
+                 "ordering": false
+            });
+        });
+    </script>
 </body>
 </html>

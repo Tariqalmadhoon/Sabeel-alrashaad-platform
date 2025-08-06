@@ -358,9 +358,9 @@
         </div>
 
         <div class="card mx-lg-4 mx-2 animate__animated animate__fadeInUp">
-            <div class="card-body p-0">
+            <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-hover m-0">
+                    <table class="table table-hover m-0" id="datatable">
                         <thead>
                             <tr>
                                 <th width="60">#</th>
