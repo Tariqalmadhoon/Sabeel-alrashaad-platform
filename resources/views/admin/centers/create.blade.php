@@ -24,7 +24,7 @@
 
             <div class="form-group">
                 <label>المشرف المسؤول عن المركز</label>
-                <select name="user_id" class="form-control" >
+                <select name="supervisor_id" class="form-control" >
                     <option value="">اختر مشرفاً</option>
                     @foreach ($supervisors as $supervisor)
                         <option value="{{ $supervisor->id }}">{{ $supervisor->name }}</option>

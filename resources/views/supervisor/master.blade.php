@@ -149,6 +149,22 @@
             <hr class="sidebar-divider">
 
 
+                <!-- Nav Item - إدارة المستخدمين -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
+                    aria-expanded="true" aria-controls="collapseUsers">
+                    <i class="fas fa-users"></i>
+                    <span>{{ __('supervisor.usermanege') }}</span>
+                </a>
+                <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('supervisor.users.index') }}">{{ __('supervisor.userslist') }}</a>
+                        <a class="collapse-item" href="{{ route('supervisor.users.create') }}">{{ __('supervisor.addUser') }}</a>
+                    </div>
+                </div>
+            </li>
+
+
 
             <!-- Nav Item - إدارة المجموعات -->
             <li class="nav-item">

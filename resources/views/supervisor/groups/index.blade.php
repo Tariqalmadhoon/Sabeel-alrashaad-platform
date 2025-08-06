@@ -401,7 +401,7 @@
                                     </td>
                                     <td>
                                         <div class="action-btns">
-                                            <a href="{{ route('admin.groups.edit', $group->id) }}"
+                                            <a href="{{ route('supervisor.groups.edit', $group->id) }}"
                                                 class="btn-action btn-edit" title="تعديل">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
