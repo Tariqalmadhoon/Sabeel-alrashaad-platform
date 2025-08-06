@@ -12,6 +12,8 @@ use App\Http\Controllers\Supervisor\MemorizationController;
 use App\Http\Controllers\Supervisor\AttendanceController;
 use App\Http\Controllers\Supervisor\EnrollmentController;
 use App\Http\Controllers\Supervisor\EvaluationController;
+use App\Http\Controllers\Supervisor\UsersController;
+
 use App\Http\Controllers\Supervisor\MemorizationsController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -47,6 +49,7 @@ Route::group([
 
         Route::get('/', [DashboardController::class, 'index'])->name('index');
 
+        Route::resource('users' , UsersController::class);
         Route::resource('groups', GroupsController::class)
             ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 

@@ -18,8 +18,8 @@ class is_teacher
     if (auth()->check() && auth()->user()->role === 'teacher' ) {
         return $next($request);
     }
-    // abort(403, 'Unauthorized');
-        return redirect()->route('admin.dashboard');
+    abort(403, 'Unauthorized');
+        // return redirect()->route('admin.dashboard');
 
 }
 }
