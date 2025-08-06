@@ -53,7 +53,7 @@
 
 
             <div style="margin:10px" class="card-body p-0">
-                <div  class="table-responsive">
+                <div class="table-responsive">
                     <table id="datatable" class="table table-bordered table-striped table-hover m-0 text-center">
                         <thead>
                             <tr>
@@ -96,20 +96,49 @@
                                     <td>
                                         <a href="{{ route('admin.centers.edit', $center->id) }}"
                                             class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
-                                        <form action="{{ route('admin.centers.destroy', $center->id) }}" method="POST"
-                                            style="display:inline;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="btn btn-sm btn-outline-danger"
-                                                onclick="return confirm('هل أنت متأكد من الحذف؟')">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
+
+                                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
+                                            data-target="#delete{{ $center->id }}" title="حذف"><i
+                                                class="bi bi-trash"></i></button>
+
                                     </td>
                                 </tr>
+                                <!-- delete_modal_Center -->
+                                <div class="modal fade" id="delete{{ $center->id }}" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close" style="position: absolute; left: 10px;">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                                <h6 class="modal-title">حذف المركز</h6>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form action="{{ route('admin.centers.destroy', $center->id) }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <div class="modal-body">
+                                                        <p>هل انت متاكد من عملية الحذف ؟</p><br>
+                                                        <input class="form-control" 
+                                                            type="text" value="{{ $center->name }}" readonly>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">الغاء</button>
+                                                        <button type="submit" class="btn btn-danger">تاكيد</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endforeach
                         </tbody>
                     </table>
+
                 </div>
             </div>
         </div>
