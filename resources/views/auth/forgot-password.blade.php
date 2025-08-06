@@ -31,7 +31,7 @@
     .modal-container {
       display: flex;
       flex-direction: row;
-      max-width: 1100px;
+      max-width: 920px;
       height: 550px;
       width: 100%;
       border-radius: 10px;
@@ -50,8 +50,8 @@
     .modal-right {
       flex: 2;
       overflow: hidden;
-       margin-right: 20px;
-       margin-left: 20px
+       margin-right: 15px;
+       margin-left: 15px
     }
     .modal-right img {
       width: 100%;
@@ -65,19 +65,24 @@
       font-weight: 600;
       color: #4E944F;
       margin-bottom: 10px;
+      font-family: cairo;
     }
     .modal-desc {
       font-size: 14px;
       margin-bottom: 30px;
       color: #666;
+      font-family: Cairo;
+      font-style: SemiBold;
+
     }
-     .input-block {
-            position: relative;
+        .input-block {
+            position: relative; 
             display: flex;
             flex-direction: column;
             padding: 10px;
             border: 2px solid #a8d59d;
-            border-radius: 8px;
+            border-radius: 7px;
+            border-width: 3px;
             margin-bottom: 30px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: 0.3s;
@@ -117,7 +122,7 @@
       padding: 10px 15px;
       border: none;
       color: #fff;
-      background: #84C485;
+      background: #4E944F;
       border-radius: 4px;
       cursor: pointer;
       transition: 0.3s;
@@ -154,7 +159,7 @@
     <div class="modal-container">
       <div class="modal-left">
         <h2 class="modal-title">Forgot your password?</h2>
-        <p class="modal-desc">No problem. Enter your email address and we’ll send you a reset link.</p>
+        <p class="modal-desc">No problem. Enter your email address and <br>we’ll send you a reset link.</p>
 
         @if (session('status'))
           <div class="feedback">{{ session('status') }}</div>
