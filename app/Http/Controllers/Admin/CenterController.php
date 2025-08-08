@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Center;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
+
+ use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\CentersExport; // لو ما أنشأته للحين، شوف السطر تحت
 
 class CenterController extends Controller
 {
@@ -83,4 +87,26 @@ $center->save();
 
         return redirect()->route('admin.centers.index')->with('success', 'تم حذف المركز بنجاح');
     }
+
+
+
+
+public function exportPdf()
+{
+    $centers = \App\Models\Center::with('supervisor')->get();
+
+    $pdf = PDF::loadView('pdf.centers', compact('centers'))
+              ->setOption('orientation', 'Landscape')
+              ->setOption('enable-local-file-access', true);
+
+    // نزّل الملف
+    return $pdf->download('centers.pdf');
+    // أو للعرض داخل المتصفح:
+    // return $pdf->inline('centers.pdf');
+}
+
+public function exportExcel()
+{
+    return Excel::download(new CentersExport, 'centers.xlsx');
+}
 }

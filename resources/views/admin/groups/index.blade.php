@@ -47,6 +47,14 @@
 
         <div class="card border shadow">
             <div class="card-body">
+                <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+                    <a href="{{ route('admin.groups.export.pdf') }}" class="btn btn-sm btn-danger ml-2">
+                        <i class="bi bi-filetype-pdf"></i> تصدير PDF
+                    </a>
+                    <a href="{{ route('admin.groups.export.excel') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-file-earmark-excel"></i> تصدير Excel
+                    </a>
+                </div>
                 <div class="table-responsive">
                     <table id="datatable" class="table table-bordered table-striped table-hover m-0 text-center">
                         <thead>
