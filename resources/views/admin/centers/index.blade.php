@@ -47,12 +47,21 @@
 
 
     <div class="container-fluid">
+
         <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة المراكز</h1>
 
         <div class="card border-success shadow">
 
-
             <div style="margin:10px" class="card-body p-0">
+                <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+
+                <a href="{{ route('admin.centers.export.excel') }}" class="btn btn-sm btn-success ml-2">
+                    <i class="bi bi-file-earmark-excel"></i> تصدير Excel
+                </a>
+                <a href="{{ route('admin.centers.export.pdf') }}" class="btn btn-sm btn-danger">
+                    <i class="bi bi-filetype-pdf"></i> تصدير PDF
+                </a>
+                </div>
                 <div class="table-responsive">
                     <table id="datatable" class="table table-bordered table-striped table-hover m-0 text-center">
                         <thead>
@@ -122,8 +131,8 @@
                                                     @method('DELETE')
                                                     <div class="modal-body">
                                                         <p>هل انت متاكد من عملية الحذف ؟</p><br>
-                                                        <input class="form-control" 
-                                                            type="text" value="{{ $center->name }}" readonly>
+                                                        <input class="form-control" type="text"
+                                                            value="{{ $center->name }}" readonly>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"

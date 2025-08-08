@@ -32,7 +32,7 @@
         }
 
         .bg-gradient-green {
-            background-color: #8ebc3d;
+            background-color: #4E944F;
 
             color: #fff;
         }
