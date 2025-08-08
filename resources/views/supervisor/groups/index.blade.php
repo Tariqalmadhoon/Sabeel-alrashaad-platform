@@ -405,18 +405,47 @@
                                                 class="btn-action btn-edit" title="تعديل">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
-                                            <form action="{{ route('supervisor.groups.destroy', $group->id) }}" method="POST"
-                                                style="display:inline;">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="btn-action btn-delete"
-                                                    onclick="return confirm('هل أنت متأكد من الحذف؟')" title="حذف">
-                                                    <i class="bi bi-trash"></i>
-                                                </button>
-                                            </form>
+                                            <button type="button" class="btn-action btn-delete" data-toggle="modal"
+                                                data-target="#delete{{ $group->id }}" title="حذف">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+
                                         </div>
                                     </td>
                                 </tr>
+                                <!-- delete_modal_group -->
+                                <div class="modal fade" id="delete{{ $group->id }}" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close" style="position: absolute; left: 10px;">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                                <h6 class="modal-title">حذف المجموعة</h6>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form action="{{ route('supervisor.groups.destroy', $group->id) }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <div class="modal-body">
+                                                        <p>هل انت متاكد من عملية الحذف ؟</p><br>
+                                                        <input class="form-control"
+                                                            type="text" value="{{ $group->name }}" readonly>
+
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">الغاء</button>
+                                                        <button type="submit" class="btn btn-danger">تاكيد</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             @endforeach
                         </tbody>
                     </table>
@@ -426,8 +455,8 @@
 
 
     </div>
-        <!-- Floating Action Button -->
-            {{-- <a href="{{ route('admin.groups.create') }}" class="floating-btn animate__animated animate__bounceIn">
+    <!-- Floating Action Button -->
+    {{-- <a href="{{ route('admin.groups.create') }}" class="floating-btn animate__animated animate__bounceIn">
                 <i class="bi bi-plus-lg fs-4"></i>
             </a> --}}
 
