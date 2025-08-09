@@ -15,7 +15,6 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\EvaluationController;
 use App\Http\Controllers\Admin\MemorizationsController;
-use App\Http\Controllers\Admin\GroupController;
 
 use App\Http\Controllers\Teacher\MemorizationController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -46,6 +45,10 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
         Route::resource('attendances', AttendanceController::class);
         Route::resource('memorizations', MemorizationsController::class);
         Route::resource('revisions', RevisionsController::class);
+
+
+        Route::get('settings', [App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('admin.settings');
+        Route::post('settings', [App\Http\Controllers\Admin\SettingsController::class, 'update'])->name('admin.settings.update');
 
 
 

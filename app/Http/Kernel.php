@@ -79,5 +79,8 @@ class Kernel extends HttpKernel
 
 
 
+        \App\Http\Middleware\SetLanguage::class,
+
+
     ];
 }
