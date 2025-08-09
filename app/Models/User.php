@@ -119,6 +119,11 @@ public function center()
 }
 
 
+    public function groups() {
+        return $this->belongsToMany(Group::class, 'enrollments','student_id','group_id');
+    }
+
+
 public function groupsAsTeacher()
 {
     return $this->hasMany(Group::class, 'teacher_id');
@@ -150,4 +155,6 @@ public function profileImage()
 {
     return $this->morphOne(Image::class, 'imageable')->where('type', 'profile');
 }
+
+
 }

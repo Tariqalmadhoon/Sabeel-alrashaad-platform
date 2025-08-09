@@ -37,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
         $view->with('supervisor' ,$supervisor);
     });
 
+
+
+
     }
 
 
