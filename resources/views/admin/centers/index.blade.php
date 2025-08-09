@@ -83,7 +83,7 @@
                         <tbody>
                             @foreach ($centers as $center)
                                 <tr>
-                                    <td>{{ $center->id }}</td>
+                                    <td>{{ $loop->iteration }}</td>
                                     <td class="text-success fw-bold">{{ $center->name }}</td>
                                     <td class="text-success fw-bold">
                                         @if ($center->supervisor)
