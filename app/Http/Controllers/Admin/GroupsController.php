@@ -6,7 +6,12 @@ use App\Models\User;
 use App\Models\Group;
 use App\Models\Center;
 use Illuminate\Http\Request;
+use App\Exports\GroupsExport;
 use App\Http\Controllers\Controller;
+use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
+
+ use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\CentersExport; // لو ما أنشأته للحين، شوف السطر تحت
 
 class GroupsController extends Controller
 {
@@ -87,4 +92,19 @@ public function destroy($id)
 
 
 }
+
+
+  public function exportExcel()
+    {
+        return Excel::download(new GroupsExport, 'groups.xlsx');
+    }
+
+    public function exportPdf()
+    {
+        $groups = Group::with(['center','teacher'])->get();
+
+        $pdf = PDF::loadView('pdf.groups', compact('groups'));
+
+        return $pdf->download('groups.pdf'); // أو ->inline('groups.pdf')
+    }
 }

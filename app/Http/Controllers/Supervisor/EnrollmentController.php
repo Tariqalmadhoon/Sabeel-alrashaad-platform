@@ -85,28 +85,27 @@ class EnrollmentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Enrollment $enrollment)
-    {
-        $students = User::where('role', 'student')->get();
-        $groups = Group::all();
-        return view('supervisor.enrollments.edit', compact('enrollment', 'students', 'groups'));
-    }
+public function edit(Enrollment $enrollment)
+{
+    return view('supervisor.enrollments.edit', compact('enrollment'));
+}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request , Enrollment $enrollment)
-    {
-             $request->validate([
-            'student_id' => 'required|exists:users,id',
-            'group_id' => 'required|exists:groups,id',
-            'enrollment_date' => 'required|date',
-            'status' => 'required|string',
-        ]);
+  public function update(Request $request, Enrollment $enrollment)
+{
+    $request->validate([
+        'status' => 'required|string|max:255',
+    ]);
 
-        $enrollment->update($request->all());
-        return redirect()->route('supervisor.enrollments.index')->with('success', 'تم التعديل بنجاح');
-    }
+    $enrollment->update([
+        'status' => $request->status,
+    ]);
+
+    return redirect()->route('supervisor.enrollments.index')->with('success', 'تم تحديث الحالة بنجاح');
+}
+
 
     /**
      * Remove the specified resource from storage.

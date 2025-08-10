@@ -1,76 +1,191 @@
-<div class="sidebar">
-    <div class="d-flex flex-column h-100">
-        <!-- Sidebar Header -->
-        <div class="text-center py-4 border-bottom border-white border-opacity-10">
-            <h4 class="fw-bold mb-0">
-                <i class="fas fa-chalkboard-teacher me-2"></i>
-                لوحة المعلم
-            </h4>
-            <small class="text-white-50">الإصدار 1.0</small>
-        </div>
+{{-- Teacher Sidebar --}}
+<div class="sidebar bg-dark text-white" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
+  <div class="d-flex flex-column h-100">
 
-        <!-- Sidebar Menu -->
-        <nav class="flex-grow-1 py-4">
-            <ul class="nav flex-column">
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.dashboard') ? 'active' : '' }}"
-                       href="{{ route('teacher.dashboard') }}">
-                        <i class="fas fa-chart-line me-2"></i>
-                        الإحصائيات
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.students.*') ? 'active' : '' }}"
-                       href="{{ route('teacher.students.index') }}">
-                        <i class="fas fa-user-graduate me-2"></i>
-                        الطلاب
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.attendances.*') ? 'active' : '' }}"
-                       href="{{ route('teacher.attendances.index') }}">
-                        <i class="fas fa-calendar-check me-2"></i>
-                        الحضور
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.memorization.index') ? 'active' : '' }}"
-                       href="{{ route('teacher.memorization.index') }}">
-                        <i class="fas fa-book-open me-2"></i>
-                        سجل التسميع
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.memorization.create') ? 'active' : '' }}"
-                       href="{{ route('teacher.memorization.create') }}">
-                        <i class="fas fa-plus-circle me-2"></i>
-                        إضافة تسميع
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.revisions.*') ? 'active' : '' }}"
-                       href="{{ route('teacher.revisions.index') }}">
-                        <i class="fas fa-repeat me-2"></i>
-                        المراجعة
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('teacher.evaluations.*') ? 'active' : '' }}"
-                       href="{{ route('teacher.evaluations.index') }}">
-                        <i class="fas fa-star me-2"></i>
-                        التقييمات
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- Sidebar Footer -->
-
+    {{-- Header --}}
+    <div class="text-center py-4 border-bottom border-white border-opacity-10">
+      <h5 class="fw-bold mb-0"><i class="fas fa-chalkboard-teacher me-2"></i> لوحة المعلّم</h5>
+      <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
     </div>
+
+    {{-- Quick Add --}}
+    <div class="p-3 border-bottom border-white border-opacity-10">
+      <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
+        <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
+      </button>
+    </div>
+
+    {{-- Menu --}}
+    <nav class="flex-grow-1 py-3">
+      <ul class="nav flex-column">
+
+        {{-- Dashboard --}}
+        <li class="nav-item">
+          <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.dashboard') }}">
+            <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
+          </a>
+        </li>
+
+        {{-- Students --}}
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.students.index') }}">
+            <i class="fas fa-user-graduate me-2"></i><span>الطلاب</span>
+          </a>
+        </li>
+
+        {{-- Groups --}}
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.groups.*') ? 'active' : 'text-white-50' }}"
+             href="#">
+            <i class="fas fa-users me-2"></i><span>المجموعات</span>
+          </a>
+        </li>
+
+        {{-- Attendance (collapsible) --}}
+        @php
+          $attActive = request()->routeIs('teacher.attendance.*') || request()->routeIs('teacher.attendances.*');
+          $pendingAttendance = $pendingAttendance ?? 0; // مرّرها من الكنترولر
+        @endphp
+        <li class="nav-item mt-3">
+          <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
+                        {{ $attActive ? 'active' : 'text-white-50' }}"
+                  data-bs-toggle="collapse" data-bs-target="#attCollapse" aria-expanded="{{ $attActive ? 'true' : 'false' }}">
+            <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
+            @if($pendingAttendance>0)
+              <span class="badge bg-danger rounded-pill">{{ $pendingAttendance }}</span>
+            @endif
+          </button>
+          <div class="collapse {{ $attActive ? 'show' : '' }}" id="attCollapse" data-section="att">
+            <ul class="nav flex-column ms-3 mt-2">
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.attendance.index') || request()->routeIs('teacher.attendances.index') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.attendances.index') }}">
+                  <i class="far fa-circle me-2"></i> حضور اليوم
+                </a>
+              </li>
+              <li>
+                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
+                   href="#">
+                  <i class="far fa-file-alt me-2"></i> تقارير الحضور
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        {{-- Memorization & Revision (collapsible) --}}
+        @php
+          $memActive = request()->routeIs('teacher.memorization.*') || request()->routeIs('teacher.revisions.*');
+        @endphp
+        <li class="nav-item mt-3">
+          <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
+                        {{ $memActive ? 'active' : 'text-white-50' }}"
+                  data-bs-toggle="collapse" data-bs-target="#memCollapse" aria-expanded="{{ $memActive ? 'true' : 'false' }}">
+            <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
+          </button>
+          <div class="collapse {{ $memActive ? 'show' : '' }}" id="memCollapse" data-section="mem">
+            <ul class="nav flex-column ms-3 mt-2">
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.memorization.index') }}">
+                  <i class="far fa-circle me-2"></i> سجل التسميع
+                </a>
+              </li>
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.memorization.create') }}">
+                  <i class="far fa-plus-square me-2"></i> إضافة تسميع
+                </a>
+              </li>
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.revisions.index') }}">
+                  <i class="fas fa-repeat me-2"></i> المراجعات
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        {{-- Evaluations --}}
+        <li class="nav-item mt-3">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.evaluations.index') }}">
+            <i class="fas fa-star me-2"></i><span>التقييمات</span>
+          </a>
+        </li>
+
+        {{-- Assignments / Sessions (optional) --}}
+        <li class="nav-item mt-3">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white-50' }}"
+             href="#">
+            <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
+          </a>
+        </li>
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
+             href="#">
+            <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
+          </a>
+        </li>
+
+        {{-- Notifications --}}
+        @php $unread = $notificationsUnreadCount ?? 0; @endphp
+        <li class="nav-item mt-3">
+          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white-50' }}"
+             href="#">
+            <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
+            @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
+          </a>
+        </li>
+
+        {{-- Reports --}}
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white-50' }}"
+             href="#">
+            <i class="fas fa-file-export me-2"></i><span>التقارير</span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    {{-- Footer --}}
+    <div class="mt-auto p-3 border-top border-white border-opacity-10">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="#" class="text-white-50 small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
+        <form action="{{ route('logout') }}" method="POST" class="m-0">@csrf
+          <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> خروج</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
 </div>
+
+{{-- تحسينات نمطية بسيطة --}}
+<style>
+  .sidebar .nav-link.active { background: rgba(255,255,255,.08); color: #fff !important; border-radius: .5rem; }
+  .sidebar .nav-link:hover { color: #fff !important; }
+  .sidebar .nav-link .badge { font-size: .7rem; }
+</style>
+
+{{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}
+<script>
+  (function(){
+    const key = 'teacher_sidebar_sections';
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+
+    // استرجاع الحالة
+    document.querySelectorAll('#teacherSidebar .collapse[data-section]').forEach(el=>{
+      const id = el.getAttribute('data-section');
+      if(saved[id] === true) el.classList.add('show');
+      if(saved[id] === false) el.classList.remove('show');
+
+      el.addEventListener('shown.bs.collapse', ()=>{ saved[id] = true; localStorage.setItem(key, JSON.stringify(saved)); });
+      el.addEventListener('hidden.bs.collapse', ()=>{ saved[id] = false; localStorage.setItem(key, JSON.stringify(saved)); });
+    });
+  })();
+</script>

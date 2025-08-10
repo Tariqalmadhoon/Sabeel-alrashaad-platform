@@ -38,5 +38,4 @@ class Group extends Model
     }
 
 
-
 }

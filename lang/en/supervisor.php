@@ -3,9 +3,9 @@
 return [
 
     'dashboard'      => 'Dashboard',
-    'usermanege'     => 'User Management',
-    'userslist'      => 'Users List',
-    'addUser'        => 'Add User',
+    'usermanege'     => 'Teachers',
+    'userslist'      => 'Teacher List',
+    'addUser'        => 'Add Teacher',
     'centers'        => 'Centers',
     'groups'         => 'Groups',
     'students'       => 'Student Registration',

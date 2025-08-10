@@ -22,12 +22,7 @@ class Center extends Model
     return $this->belongsTo(User::class, 'supervisor_id')->where('role', 'supervisor');
     }
 
-    // علاقة المركز مع المشرفين
-    public function supervisors()
-    {
-        return $this->belongsToMany(User::class, 'center_supervisor', 'center_id', 'user_id')
-            ->where('role', 'supervisor');
-    }
+
 
     public function user()
 {

@@ -13,7 +13,7 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'role', 'phone', 'birth_date', 'address', 'gender'
+        'name', 'email', 'password', 'role', 'phone', 'birth_date', 'address', 'gender' ,'center_id'
     ];
 
     protected $hidden = [
@@ -26,10 +26,12 @@ class User extends Authenticatable
         return $this->hasMany(Group::class, 'teacher_id');
     }
 
-        public function center()
-    {
-        return $this->belongsTo(Center::class);
-    }
+// علاقة المشرف مع المركز المشرف عليه (One to One)
+public function center()
+{
+    return $this->hasOne(Center::class, 'supervisor_id');
+}
+
     // علاقة الطالب مع المجموعات
     public function enrolledGroups()
     {
@@ -117,6 +119,11 @@ class User extends Authenticatable
 }
 
 
+    public function groups() {
+        return $this->belongsToMany(Group::class, 'enrollments','student_id','group_id');
+    }
+
+
 public function groupsAsTeacher()
 {
     return $this->hasMany(Group::class, 'teacher_id');
@@ -127,9 +134,8 @@ public function groupsAsStudent()
     return $this->belongsToMany(Group::class, 'enrollments', 'student_id', 'group_id');
 }
 
-public function groups()
-{
-    return $this->hasMany(Group::class, 'teacher_id');
+public function group() {
+    return $this->hasOne(Group::class, 'teacher_id');
 }
 
 
@@ -149,4 +155,6 @@ public function profileImage()
 {
     return $this->morphOne(Image::class, 'imageable')->where('type', 'profile');
 }
+
+
 }

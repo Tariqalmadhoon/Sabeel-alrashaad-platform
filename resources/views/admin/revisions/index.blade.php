@@ -60,6 +60,9 @@
                             <td>{{ \Carbon\Carbon::parse($revision->created_at)->format('Y-m-d H:i') }}</td>
                             <td>
                                 <a href="{{ route('admin.revisions.edit', $revision->id) }}" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
+                                 <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
+                                            data-target="#delete{{ $revision->id }}" title="حذف"><i
+                                                class="bi bi-trash"></i></button>
                                 <form action="{{ route('admin.revisions.destroy', $revision->id) }}" method="POST" style="display:inline;">
                                     @csrf
                                     @method('DELETE')
@@ -69,6 +72,38 @@
                                 </form>
                             </td>
                         </tr>
+                          <!-- delete_modal_revision -->
+                                <div class="modal fade" id="delete{{ $revision->id }}" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close" style="position: absolute; left: 10px;">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                                <h6 class="modal-title">حذف المراجعة</h6>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form
+                                                    action="{{ route('admin.revisions.destroy', $revision->id) }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <div class="modal-body">
+                                                        <p>هل انت متاكد من عملية الحذف ؟</p><br>
+
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">الغاء</button>
+                                                        <button type="submit" class="btn btn-danger">تاكيد</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                         @empty
                         <tr>
                             <td colspan="12">لا توجد تسميعات حالياً.</td>

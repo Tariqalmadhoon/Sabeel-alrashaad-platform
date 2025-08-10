@@ -22,6 +22,8 @@
             <input type="text" name="name" class="form-control" required>
         </div>
 
+   <h1>{{Auth::user()->centers}}</h1>
+
         <div class="form-group">
             <label>المركز</label>
             <select name="center_id" class="form-control" required>

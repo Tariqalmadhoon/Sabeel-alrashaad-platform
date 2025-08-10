@@ -3,9 +3,9 @@
 return [
 
     'dashboard'      => 'لوحة التحكم',
-    'usermanege'     => 'إدارة المستخدمين',
-    'userslist'      => 'قائمة المستخدمين',
-    'addUser'        => 'اضافة مستخدم',
+    'usermanege'     => 'المعلمون',
+    'userslist'      => 'قائمة المعلمين',
+    'addUser'        => 'اضافة معلم',
     'centers'        => 'المراكز',
     'groups'         => 'المجموعات',
     'students'       => 'تسجيل الطلاب',

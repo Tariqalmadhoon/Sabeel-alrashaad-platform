@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Center;
 use App\Models\User;
 use Illuminate\Http\Request;
+use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
+
+ use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\CentersExport; // لو ما أنشأته للحين، شوف السطر تحت
 
 class CenterController extends Controller
 {
@@ -20,9 +24,10 @@ class CenterController extends Controller
 
 public function create()
 {
-     $supervisors = User::where('role', 'supervisor')
-                        ->whereNotIn('id', Center::whereNotNull('user_id')->pluck('user_id'))
-                        ->get();
+
+   $supervisors = User::where('role', 'supervisor')
+    ->whereNotIn('id', Center::pluck('supervisor_id')->filter())
+    ->get();;
 
     return view('admin.centers.create', compact('supervisors'));
 }
@@ -30,27 +35,26 @@ public function create()
     public function store(Request $request)
     {
         // dd($request->all());
-        $request->validate([
-            'name' => 'required',
-            'user_id' => 'required|exists:users,id',
-            'location' => 'required|string|max:255',
-            'contact_phone' => 'required|string|max:10',
-            'opening_time' => 'required|date_format:H:i',
-            'closing_time' => 'required|date_format:H:i|after:opening_time',
-            'contact_email' => 'required|email|max:255|unique:centers,contact_email',
-        ]);
+     $request->validate([
+    'name' => 'required',
+    'supervisor_id' => 'required|exists:users,id',
+    'location' => 'required|string|max:255',
+    'contact_phone' => 'required|string|max:10',
+    'opening_time' => 'required|date_format:H:i',
+    'closing_time' => 'required|date_format:H:i|after:opening_time',
+    'contact_email' => 'required|email|max:255|unique:centers,contact_email',
+]);
 
-
-        $center = new Center();
-        $center->name = $request->name;
-        $center->user_id = $request->user_id;
-        $center->location = $request->location;
-        $center->description = $request->description;
-        $center->contact_phone = $request->contact_phone;
-        $center->contact_email = $request->contact_email;
-        $center->opening_time = $request->opening_time;
-        $center->closing_time = $request->closing_time;
-        $center->save();
+$center = new Center();
+$center->name = $request->name;
+$center->supervisor_id = $request->supervisor_id; // ✅ هذا هو العمود الصح
+$center->location = $request->location;
+$center->description = $request->description;
+$center->contact_phone = $request->contact_phone;
+$center->contact_email = $request->contact_email;
+$center->opening_time = $request->opening_time;
+$center->closing_time = $request->closing_time;
+$center->save();
 
         return redirect()->route('admin.centers.index')->with('success', 'تمت إضافة المركز بنجاح');
     }
@@ -83,4 +87,24 @@ public function create()
 
         return redirect()->route('admin.centers.index')->with('success', 'تم حذف المركز بنجاح');
     }
+
+
+
+
+public function exportPdf()
+{
+    $centers = \App\Models\Center::with('supervisor')->get();
+
+    $pdf = PDF::loadView('pdf.centers', compact('centers'));
+
+    // نزّل الملف
+    return $pdf->download('centers.pdf');
+    // أو للعرض داخل المتصفح:
+    // return $pdf->inline('centers.pdf');
+}
+
+public function exportExcel()
+{
+    return Excel::download(new CentersExport, 'centers.xlsx');
+}
 }
