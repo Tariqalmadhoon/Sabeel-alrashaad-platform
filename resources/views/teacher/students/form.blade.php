@@ -1,10 +1,13 @@
 
 
-<select name="group_id" class="form-control" required>
-    @foreach($groups as $group)
-        <option value="{{ $group->id }}">{{ $group->name }}</option>
-    @endforeach
-</select>
+<div class="form-group">
+    <label>المجموعة</label>
+    <select name="group_id" class="form-control" required>
+        @foreach($groups as $group)
+            <option value="{{ $group->id }}">{{ $group->name }}</option>
+        @endforeach
+    </select>
+</div>
 
 
 

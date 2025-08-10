@@ -62,6 +62,8 @@
                                 <th>#</th>
                                 <th>اسم المجموعة</th>
                                 <th>المركز</th>
+                                <th>مشرف المركز  </th>
+
                                 <th>المعلم</th>
                                 <th>المستوى</th>
                                 <th>وقت البدء</th>
@@ -78,6 +80,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td class="fw-bold text-green">{{ $group->name }}</td>
                                     <td>{{ $group->center->name }}</td>
+                                    <td>{{$group->center->supervisor->name}}</td>
                                     <td>{{ $group->teacher->name }}</td>
                                     <td>{{ $group->level }}</td>
                                     <td><span class="badge bg-success text-white">{{ $group->start_time }}</span></td>

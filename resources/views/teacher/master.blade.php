@@ -157,6 +157,7 @@
     <!-- Main Content -->
     <div class="main-content">
         <!-- Navbar -->
+
         @include('teacher.navbar')
 
         <!-- Page Content -->
@@ -164,6 +165,7 @@
             @yield('content')
         </main>
     </div>
+        <div>{{Auth::user()->group->center->name}}</div>
 
     <!-- Back to Top Button -->
     <button id="backToTop" class="btn btn-success btn-floating shadow" style="position: fixed; bottom: 20px; left: 20px; display: none;">

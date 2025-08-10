@@ -32,14 +32,6 @@ public function center()
     return $this->hasOne(Center::class, 'supervisor_id');
 }
 
-    // علاقة الطالب مع المجموعات
-    public function enrolledGroups()
-    {
-        return $this->belongsToMany(Group::class, 'enrollments', 'student_id', 'group_id')
-            ->withPivot('enrollment_date', 'status')
-            ->withTimestamps();
-    }
-
     // علاقة الطالب مع الحفظ
     public function memorizations()
     {
