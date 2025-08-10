@@ -146,13 +146,23 @@
 
 
 
-
- @if(session('success'))
-<div class="alert alert-success  alert-dismissible fade show" role="alert">
-         {{ session('success') }}
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
 @endif
+
+
+    @if (session('success'))
+        <div class="alert alert-success  alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
 
 
     <div class="container mt-4">
@@ -187,13 +197,16 @@
                                     <td>{{ $index + 1 }}</td>
                                     <td>{{ $student->name }}</td>
                                     <td>
-                                        @foreach ($groups as $group)
-                                            {{ $group->name }}
-                                        @endforeach
+                                        @forelse ($student->groupsAsStudent as $g)
+                                            <span class="badge bg-light text-dark">{{ $g->name }}</span>
+                                        @empty
+                                            <span class="text-muted">—</span>
+                                        @endforelse
                                     </td>
                                     <td>
                                         <div class="d-flex align-items-center">
-<input type="date" class="form-control me-3 dateInput" name="data[{{ $student->id }}][date]">
+                                            <input type="date" class="form-control me-3 dateInput"
+                                                name="data[{{ $student->id }}][date]">
                                             <span class="dayName gradient-badge"></span>
                                         </div>
                                     </td>
@@ -217,9 +230,14 @@
                                         </select>
                                     </td>
                                     <td>
-                                        <input type="text" class="form-control"
-                                            name="data[{{ $student->id }}][evaluation]"
-                                             >
+                                        <select class="form-control" name="data[{{ $student->id }}][evaluation]">
+                                            <option value="good">جيد</option>
+                                            <option value="verygood">جيد جدا </option>
+                                            <option value="excellent">ممتاز</option>
+                                            <option value="weak">ضعيف</option>
+
+
+                                        </select>
                                     </td>
                                     <td>
                                         <input type="text" class="form-control" name="data[{{ $student->id }}][notes]"

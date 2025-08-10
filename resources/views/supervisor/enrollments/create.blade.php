@@ -39,14 +39,15 @@
         </select>
     </div>
 
-        <div class="form-group">
-        <label>المركز</label>
-        <select name="group_id" class="form-control" required>
-            @foreach($centers as $center)
-                <option value="{{ $center->id }}">{{ $center->name }}</option>
-            @endforeach
-        </select>
-    </div>
+    <div class="form-group transition-all duration-300 ease-in-out overflow-hidden" id="centerSelectWrapper">
+    <label>المركز</label>
+    <select name="center_id" class="form-control">
+        <option value="">-- اختر المركز --</option>
+             <option value="{{ Auth::user()->center->id }}">
+                {{ Auth::user()->center->name }}
+            </option>
+     </select>
+</div>
 
     <div class="form-group">
         <label>المجموعة</label>

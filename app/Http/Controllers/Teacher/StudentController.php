@@ -9,6 +9,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
 
 
 
@@ -28,49 +30,70 @@ class StudentController extends Controller
         return view('teacher.students.index', compact('students' ,'teacher'));
     }
 
-    public function show($id)
-    {
-        $student = User::where('role', 'student')->findOrFail($id);
-        return view('teacher.students.profile', compact('student'));
-    }
+ public function show($id)
+{
+    $teacherId = auth()->id();
+
+    $student = User::where('role','student')
+        ->whereHas('groupsAsStudent', fn($q)=>$q->where('teacher_id',$teacherId))
+        ->findOrFail($id);
+
+    return view('teacher.students.profile', compact('student'));
+}
 
 
-   public function create(){
-    $teacher = Auth::user('role' ,'teacher');
-    $groups = auth()->user()->groups; // علاقته بالمجموعات
+public function create()
+{
+    $teacher = Auth::user();
+    $groups  = Group::where('teacher_id', $teacher->id)
+                    ->select('id','name')
+                    ->get();
+
     return view('teacher.students.create', compact('groups','teacher'));
 }
-   public function store(Request $request)
+public function store(Request $request)
 {
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|unique:users',
-        'password' => 'required|string|min:6',
-        'gender' => 'nullable|in:male,female',
+    $teacherId = auth()->id();
+
+    $data = $request->validate([
+        'group_id' => [
+            'required',
+            Rule::exists('groups','id')->where(fn($q)=>$q->where('teacher_id',$teacherId))
+        ],
+        'name'       => 'required|string|max:255',
+        'email'      => 'required|email|unique:users,email',
+        'password'   => 'required|string|min:8', // خليه confirmed وأضف حقل password_confirmation بالفورم
+        'gender'     => 'nullable|in:male,female',
         'birth_date' => 'nullable|date',
-        'phone' => 'nullable|string|max:20',
-        'address' => 'nullable|string|max:255',
+        'phone'      => 'nullable|string|max:20',
+        'address'    => 'nullable|string|max:255',
     ]);
 
-    $validated['password'] = Hash::make($validated['password']);
-    $validated['role'] = 'student';
+    return DB::transaction(function() use ($data) {
+        $student = User::create([
+            'name'     => $data['name'],
+            'email'    => $data['email'],
+            'password' => Hash::make($data['password']),
+            'role'     => 'student',
+            'gender'     => $data['gender']     ?? null,
+            'birth_date' => $data['birth_date'] ?? null,
+            'phone'      => $data['phone']      ?? null,
+            'address'    => $data['address']    ?? null,
+        ]);
 
-    $student = User::create($validated);
+        DB::table('enrollments')->insert([
+            'student_id'      => $student->id,
+            'group_id'        => $data['group_id'],
+            'status'          => 'active',
+            'enrollment_date' => now(),
+            'created_at'      => now(),
+            'updated_at'      => now(),
+        ]);
 
-     $group = Group::where('teacher_id', auth()->id())->firstOrFail();
-
-    DB::table('enrollments')->insert([
-    'student_id' => $student->id,
-    'group_id' => $group->id,
-    'status' => 'active',
-    'enrollment_date' => now(),
-    'created_at' => now(),
-    'updated_at' => now(),
-]);
-
-    return redirect()->route('teacher.students.index')->with('success', 'تمت إضافة الطالب وربطه بمجموعتك مباشرة.');
+        return redirect()->route('teacher.students.index')
+            ->with('success','تمت إضافة الطالب وربطه بالمجموعة.');
+    });
 }
-
 
 
 
