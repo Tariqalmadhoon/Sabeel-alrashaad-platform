@@ -1,16 +1,16 @@
 {{-- Teacher Sidebar --}}
-<div class="sidebar bg-dark text-white" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
+<div class="sidebar bg-dark" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
   <div class="d-flex flex-column h-100">
 
     {{-- Header --}}
     <div class="text-center py-4 border-bottom border-white border-opacity-10">
       <h5 class="fw-bold mb-0"><i class="fas fa-chalkboard-teacher me-2"></i> لوحة المعلّم</h5>
-      <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
+      <small class="">الإصدار {{ config('app.version','1.0') }}</small>
     </div>
 
     {{-- Quick Add --}}
-    <div class="p-3 border-bottom border-white border-opacity-10">
-      <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
+    <div class="p-3 border-bottom border-opacity-10">
+      <button style="color: #4A4A4A;" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
         <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
       </button>
     </div>
@@ -21,7 +21,7 @@
 
         {{-- Dashboard --}}
         <li class="nav-item">
-          <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link  d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.dashboard') }}">
             <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
           </a>
@@ -50,7 +50,7 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $attActive ? 'active' : 'text-white-50' }}"
+                        {{ $attActive ? 'active' : '' }}"
                   data-bs-toggle="collapse" data-bs-target="#attCollapse" aria-expanded="{{ $attActive ? 'true' : 'false' }}">
             <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
             @if($pendingAttendance>0)
@@ -66,7 +66,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : '' }}"
                    href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
@@ -81,26 +81,26 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $memActive ? 'active' : 'text-white-50' }}"
+                        {{ $memActive ? 'active' : '' }}"
                   data-bs-toggle="collapse" data-bs-target="#memCollapse" aria-expanded="{{ $memActive ? 'true' : 'false' }}">
             <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
           </button>
           <div class="collapse {{ $memActive ? 'show' : '' }}" id="memCollapse" data-section="mem">
             <ul class="nav flex-column ms-3 mt-2">
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : '' }}"
                    href="{{ route('teacher.memorization.index') }}">
                   <i class="far fa-circle me-2"></i> سجل التسميع
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : '' }}"
                    href="{{ route('teacher.memorization.create') }}">
                   <i class="far fa-plus-square me-2"></i> إضافة تسميع
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : '' }}"
                    href="{{ route('teacher.revisions.index') }}">
                   <i class="fas fa-repeat me-2"></i> المراجعات
                 </a>
@@ -167,8 +167,8 @@
 
 {{-- تحسينات نمطية بسيطة --}}
 <style>
-  .sidebar .nav-link.active { background: rgba(255,255,255,.08); color: #fff !important; border-radius: .5rem; }
-  .sidebar .nav-link:hover { color: #fff !important; }
+  .sidebar .nav-link.active { background: rgba(255,255,255,.08);  color: #4A4A4A; ; border-radius: .5rem; }
+  .sidebar .nav-link:hover {  color: #4A4A4A !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
 </style>
 

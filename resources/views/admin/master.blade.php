@@ -21,7 +21,7 @@
 
     <style>
         body{font-family:'Tajawal',sans-serif;}
-        .bg-gradient-green{background-color:#4E944F;color:#fff;}
+        .bg-gradient-green{background-color:#72BC74;color:#fff;}
         .btn-primary{border:none;background-color:#8ebc3d;}
         .btn-primary:hover{background-color:#3caa35}
         .topbar .dropdown-list .dropdown-header{background-image:linear-gradient(135deg,#1ac31a,#125d0d);border:none;}
@@ -48,8 +48,8 @@
 
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-book"></i></div>
-            <div class="sidebar-brand-text mx-3">{{ \App\Models\Setting::get('site_name', 'Default Site Name') }}</div>
+            <div class="sidebar-brand-icon rotate-n-15"></div>
+            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
 
 
 

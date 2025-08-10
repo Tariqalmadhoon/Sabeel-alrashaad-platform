@@ -40,22 +40,29 @@
 
         body {
             background-color: #f8fafc;
-            font-family: 'Tajawal', sans-serif;
+            font-family: Cairo;
             color: #333;
             overflow-x: hidden;
         }
 
         .sidebar {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+
             min-height: 100vh;
             width: var(--sidebar-width);
             position: fixed;
             top: 0;
             right: 0;
-            color: white;
+            color:#4A4A4A;
             box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
             transition: all var(--transition-speed) ease;
             z-index: 1000;
+            background-color: #72BC74;
+           /* background: linear-gradient( to bottom,
+               #9FCEA1 49%, 
+               #4E944F 61%, 
+               #77BE79 80%,
+               #88CA8A 95%
+                );*/
         }
 
         .sidebar-collapsed {
@@ -63,11 +70,14 @@
         }
 
         .sidebar a {
-            color: white !important;
-            transition: all var(--transition-speed) ease;
-        }
+           
+            color: #4A4A4A !important;
+             transition: all var(--transition-speed) ease;
+             }
+        
 
         .sidebar .nav-link {
+            color: #4A4A4A;
             border-radius: 6px;
             margin: 2px 0;
             padding: 10px 15px;
@@ -82,6 +92,7 @@
             background-color: rgba(255, 255, 255, 0.2);
             border-right: 3px solid var(--accent-color);
             font-weight: 500;
+            
         }
 
         .sidebar .nav-link i {

@@ -6,7 +6,7 @@
         </button>
 
         <!-- Brand Logo -->
-        <a class="navbar-brand fw-bold text-success" href="{{ route('teacher.dashboard') }}">
+        <a class="navbar-brand fw-bold"  style="color: #4E944F;" href="{{ route('teacher.dashboard') }}">
             <i class="fas fa-chalkboard-teacher me-2"></i>
             <span class="d-none d-md-inline">لوحة تحكم المعلم</span>
         </a>
