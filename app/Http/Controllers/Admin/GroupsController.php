@@ -8,7 +8,7 @@ use App\Models\Center;
 use Illuminate\Http\Request;
 use App\Exports\GroupsExport;
 use App\Http\Controllers\Controller;
-use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
+use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
 
  use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\CentersExport; // لو ما أنشأته للحين، شوف السطر تحت
@@ -103,9 +103,7 @@ public function destroy($id)
     {
         $groups = Group::with(['center','teacher'])->get();
 
-        $pdf = PDF::loadView('pdf.groups', compact('groups'))
-                  ->setOption('orientation','Landscape')
-                  ->setOption('enable-local-file-access', true);
+        $pdf = PDF::loadView('pdf.groups', compact('groups'));
 
         return $pdf->download('groups.pdf'); // أو ->inline('groups.pdf')
     }
