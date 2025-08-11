@@ -210,10 +210,18 @@
                                             <span class="dayName gradient-badge"></span>
                                         </div>
                                     </td>
-                                    <td>
-                                        <input type="text" class="form-control" name="data[{{ $student->id }}][surah]"
-                                            placeholder="سورة">
-                                    </td>
+                                   <td>
+    <select class="form-control" name="data[{{ $student->id }}][surah]">
+        <option value="">-- اختر السورة --</option>
+        @foreach (config('quran.surahs') as $surah)
+            <option value="{{ $surah }}">{{ $surah }}</option>
+        @endforeach
+    </select>
+</td>
+
+
+
+
                                     <td>
                                         <input type="number" class="form-control"
                                             name="data[{{ $student->id }}][from_verse]" placeholder="من">

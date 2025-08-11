@@ -54,7 +54,7 @@
 
 @section('content')
 <!-- Page Heading -->
-<h1 class="h3 mb-4 text-gray-800">Student Profile Page</h1>
+<h1 class="h3 mb-4 text-gray-800">الصفحة الشخصية للطالب </h1>
 
 <form action="{{ route('teacher.st_profile_data',$student->id) }}" method="POST" enctype="multipart/form-data">
 @csrf

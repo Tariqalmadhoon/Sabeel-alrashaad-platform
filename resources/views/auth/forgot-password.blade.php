@@ -5,7 +5,7 @@
   <title>Forgot Password</title>
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
-   
+
     * { box-sizing: border-box; }
     body {
       font-family: "Nunito", sans-serif;
@@ -42,7 +42,7 @@
    .modal-left {
             flex: 1.5;
             padding: 60px 30px 40px;
-            border: 2px solid #81C784; 
+            border: 2px solid #81C784;
             margin: 50px;
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -57,8 +57,8 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-     
-   
+
+
     }
     .modal-title {
       font-size: 26px;
@@ -162,14 +162,22 @@
 
         <form method="POST" action="{{ route('password.email') }}">
           @csrf
-         
-               <div class="input-block">
-                    <label for="name" class="input-label">Email</label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Email" required>
-                </div>
-          @error('email')
-            <div class="error">{{ $message }}</div>
-          @enderror
+
+    <div class="input-block">
+  <label for="email" class="input-label">Email</label>
+  <input
+    type="email"
+    name="email"
+    id="email"
+    value="{{ old('email') }}"
+    placeholder="you@example.com"
+    required
+  >
+</div>
+@error('email')
+  <div class="error">{{ $message }}</div>
+@enderror
+
 
           <button type="submit" class="input-button">Send Password Reset Link</button>
         </form>
