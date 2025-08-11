@@ -45,49 +45,44 @@
             overflow-x: hidden;
         }
 
-        .sidebar {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            min-height: 100vh;
-            width: var(--sidebar-width);
-            position: fixed;
-            top: 0;
-            right: 0;
-            color: white;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-            transition: all var(--transition-speed) ease;
-            z-index: 1000;
-        }
+      /* بدّل تعريف .sidebar بهذا */
+.sidebar {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;              /* يخلي الارتفاع يملأ الشاشة */
+  width: var(--sidebar-width);
+  color: #fff;
+  box-shadow: 2px 0 10px rgba(0,0,0,.1);
+  transition: all var(--transition-speed) ease;
+  z-index: 1000;
 
-        .sidebar-collapsed {
-            right: calc(-1 * var(--sidebar-width) + 60px);
-        }
+  /* المهمين */
+  height: 100dvh;         /* بديل أدق من 100vh على الجوال */
+  overflow-y: auto;       /* يفعّل السكرول */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;  /* سلاسة على iOS */
+  scrollbar-width: thin;              /* فايرفوكس */
+}
 
-        .sidebar a {
-            color: white !important;
-            transition: all var(--transition-speed) ease;
-        }
+/* لو بتستخدم وضع مطوي */
+.sidebar-collapsed {
+  right: calc(-1 * var(--sidebar-width) + 60px);
+}
 
-        .sidebar .nav-link {
-            border-radius: 6px;
-            margin: 2px 0;
-            padding: 10px 15px;
-        }
+/* تحسين شكل الشريط (اختياري) */
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,.08); }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 8px; }
 
-        .sidebar .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.15);
-            transform: translateX(-5px);
-        }
+/* على الشاشات الصغيرة خلي السايدبار يغطي بدون ما يكسر السكرول */
+@media (max-width: 992px) {
+  .sidebar { right: -100%; }
+  .sidebar.show { right: 0; z-index: 9999; }
+  .main-content { margin-right: 0; }
+}
 
-        .sidebar .nav-link.active {
-            background-color: rgba(255, 255, 255, 0.2);
-            border-right: 3px solid var(--accent-color);
-            font-weight: 500;
-        }
-
-        .sidebar .nav-link i {
-            width: 24px;
-            text-align: center;
-        }
 
         .main-content {
             margin-right: var(--sidebar-width);
@@ -147,6 +142,8 @@
                 margin-right: 0;
             }
         }
+
+
     </style>
 </head>
 
@@ -165,7 +162,6 @@
             @yield('content')
         </main>
     </div>
-        <div>{{Auth::user()->group->center->name}}</div>
 
     <!-- Back to Top Button -->
     <button id="backToTop" class="btn btn-success btn-floating shadow" style="position: fixed; bottom: 20px; left: 20px; display: none;">

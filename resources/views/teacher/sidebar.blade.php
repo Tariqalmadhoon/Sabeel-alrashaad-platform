@@ -8,12 +8,7 @@
       <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
     </div>
 
-    {{-- Quick Add --}}
-    <div class="p-3 border-bottom border-white border-opacity-10">
-      <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
-        <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
-      </button>
-    </div>
+
 
     {{-- Menu --}}
     <nav class="flex-grow-1 py-3">
@@ -50,13 +45,19 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $attActive ? 'active' : 'text-white-50' }}"
-                  data-bs-toggle="collapse" data-bs-target="#attCollapse" aria-expanded="{{ $attActive ? 'true' : 'false' }}">
-            <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
-            @if($pendingAttendance>0)
-              <span class="badge bg-danger rounded-pill">{{ $pendingAttendance }}</span>
-            @endif
-          </button>
+              {{ $attActive ? 'active' : 'text-white-50' }}"
+        data-bs-toggle="collapse" data-bs-target="#attCollapse"
+        aria-expanded="{{ $attActive ? 'true' : 'false' }}">
+  <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
+
+  <span class="d-inline-flex align-items-center gap-2">
+    @if($pendingAttendance>0)
+      <span class="badge bg-danger rounded-pill">{{ $pendingAttendance }}</span>
+    @endif
+    <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+  </span>
+</button>
+
           <div class="collapse {{ $attActive ? 'show' : '' }}" id="attCollapse" data-section="att">
             <ul class="nav flex-column ms-3 mt-2">
               <li>
@@ -80,11 +81,14 @@
           $memActive = request()->routeIs('teacher.memorization.*') || request()->routeIs('teacher.revisions.*');
         @endphp
         <li class="nav-item mt-3">
-          <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $memActive ? 'active' : 'text-white-50' }}"
-                  data-bs-toggle="collapse" data-bs-target="#memCollapse" aria-expanded="{{ $memActive ? 'true' : 'false' }}">
-            <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
-          </button>
+      <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
+              {{ $memActive ? 'active' : 'text-white-50' }}"
+        data-bs-toggle="collapse" data-bs-target="#memCollapse"
+        aria-expanded="{{ $memActive ? 'true' : 'false' }}">
+  <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
+  <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+</button>
+
           <div class="collapse {{ $memActive ? 'show' : '' }}" id="memCollapse" data-section="mem">
             <ul class="nav flex-column ms-3 mt-2">
               <li>
@@ -188,4 +192,9 @@
       el.addEventListener('hidden.bs.collapse', ()=>{ saved[id] = false; localStorage.setItem(key, JSON.stringify(saved)); });
     });
   })();
+
+
+
+
+
 </script>
