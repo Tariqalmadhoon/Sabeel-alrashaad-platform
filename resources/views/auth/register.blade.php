@@ -14,7 +14,7 @@
     }
 
     .container {
-      height: 200vh;
+      height: 100vh;
       background-image: url('https://images.unsplash.com/photo-1538137524007-21e48fa42f3f?ixlib=rb-0.3.5&auto=format&fit=crop&w=1834&q=80');
       background-size: cover;
       background-position: center;
@@ -37,7 +37,8 @@
 
     .modal-container {
       display: flex;
-      max-width: 720px;
+      max-width: 920px;
+      height: 550px;
       width: 100%;
       border-radius: 10px;
       overflow: hidden;
@@ -53,10 +54,12 @@
       font-size: 26px;
       margin: 0;
       font-weight: 400;
-      color: #4E944F;
+      color: #16A34A;
+      font-family: Cairo;
     }
 
     .modal-desc {
+      font-family: Cairo;
       margin: 6px 0 30px 0;
     }
 
@@ -114,7 +117,9 @@
 
     .modal-buttons a {
       color: #4A4A4A;
-      font-size: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
     }
 
     .sign-up {
@@ -124,7 +129,7 @@
     }
 
     .sign-up a {
-      color: #4E944F;
+      color: #16A34A;
     }
 
     .input-button {
@@ -133,22 +138,23 @@
       border: 0;
       color: #fff;
       border-radius: 4px;
-      background: #84C485;
+      background: #16A34A;
       font-family: "Nunito", sans-serif;
       transition: 0.3s;
       cursor: pointer;
     }
 
     .input-button:hover {
-      background: #6dca6e;
+      background: #63b364;
     }
 .input-block {
             position: relative; 
             display: flex;
             flex-direction: column;
             padding: 10px;
-            border: 2px solid #a8d59d;
-            border-radius: 8px;
+            border: 2px solid #16A34A;
+            border-radius: 7px;
+            border-width: 3px;
             margin-bottom: 30px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: 0.3s;
@@ -160,7 +166,7 @@
             left: 15px;
             background-color: #fff;
             padding: 0 5px;
-            color: #4E944F;
+            color: #16A34A;
             font-family: 'Nunito', sans-serif;
             font-weight: 400;
             font-size: 15px;
@@ -170,7 +176,7 @@
         }
         
         .input-block input {
-            border: 0;
+            border: 5px;
             outline: 0;
             font-size: 14px;
             font-family: "Nunito", sans-serif;
@@ -183,11 +189,11 @@
         }
 
         .input-block:focus-within {
-            border-color: #4E944F;
+            border-color: #16A34A;
         }
 
         .input-block:focus-within .input-label {
-            color: #4E944F;
+            color: #16A34A;
         }
 
     @media (max-width: 750px) {
@@ -267,7 +273,7 @@
         </div>
       @endif
 
-      <p class="sign-up">Back to <a href="{{ route('login') }}">Login</a></p>
+     
     </div>
 
     <div class="modal-right">

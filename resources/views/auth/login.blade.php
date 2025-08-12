@@ -36,7 +36,8 @@
 
         .modal-container {
             display: flex;
-            max-width: 960px;
+            max-width: 920px;
+            height: 550px;
             width: 100%;
             border-radius: 10px;
             overflow: hidden;
@@ -50,26 +51,28 @@
         }
 
         .modal-title {
-            font-size: 33px;
+            font-size: 25px;
             margin: 0;
             font-weight: 700;
-            color: #4E944F;
-        }
+            color: #16A34A;
+            font-family: Cairo;
+            
+             }
+        
 
         .modal-desc {
+             color: #4A4A4A;
+            font-family: Cairo;
             margin: 6px 0 30px 0;
-            color: #4E944F;
         }
-
         .modal-left {
-            padding: 60px 30px 20px;
-            background: #fff;
             flex: 1.5;
-            transition: none;
-            transform: none;
-            opacity: 1;
+            padding: 60px 30px 40px;
+            border: 2px solid #16A34A; 
+            margin: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-
         .modal-buttons {
             display: flex;
             justify-content: space-between;
@@ -79,14 +82,10 @@
 
         .modal-buttons a {
             color: #4A4A4A;
-            font-family: Instrument Sans;
-            font-style: Bold;
+            font-weight: bold;
             text-decoration: none;
-            font-family: 'Instrument Sans', sans-serif;
-            font-weight: 700;
             font-size: 15px;
-            line-height: 100%;
-            letter-spacing: 0;
+           
         }
         
         .sign-up {
@@ -96,7 +95,7 @@
         }
 
         .sign-up a {
-            color: #4E944F;
+            color: #16A34A;
             text-decoration: underline;
         }
 
@@ -106,7 +105,7 @@
             border: 0;
             color: #fff;
             border-radius: 4px;
-            background: #4E944F;
+            background: #16A34A;
             font-family: "Nunito", sans-serif;
             transition: 0.3s;
             cursor: pointer;
@@ -119,13 +118,15 @@
         }
 
         .input-block {
-            position: relative;
+            position: relative; 
             display: flex;
             flex-direction: column;
             padding: 10px;
-            border: 2px solid #a8d59d;
-            border-radius: 8px;
-            margin-bottom: 30px;
+            border: 2px solid #16A34A;
+            border-radius: 7px;
+            border-width: 3px;
+            margin-bottom: 20px;
+            margin-top: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: 0.3s;
         }
@@ -136,7 +137,7 @@
             left: 15px;
             background-color: #fff;
             padding: 0 5px;
-            color: #4E944F;
+            color: #16A34A;
             /* التعديلات هنا: تطبيق التنسيقات الجديدة */
             font-family: 'Instrument Sans', sans-serif;
             font-weight: 400;
@@ -160,11 +161,11 @@
         }
 
         .input-block:focus-within {
-            border-color: #4E944F;
+            border-color: #16A34A;
         }
 
         .input-block:focus-within .input-label {
-            color: #4E944F;
+            color: #16A34A;
         }
 
         .modal-right {
