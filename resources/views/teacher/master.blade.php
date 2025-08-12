@@ -90,7 +90,6 @@
 
         .sidebar .nav-link.active {
             background-color: rgba(255, 255, 255, 0.2);
-            border-right: 3px solid var(--accent-color);
             font-weight: 500;
             
         }

@@ -1,5 +1,5 @@
 {{-- Teacher Sidebar --}}
-<div class="sidebar bg-dark" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
+<div class="sidebar bg-success" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
   <div class="d-flex flex-column h-100">
 
     {{-- Header --}}
@@ -23,7 +23,7 @@
         <li class="nav-item">
           <a class="nav-link  d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.dashboard') }}">
-            <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
+            <i class="fas  me-2"></i><span>الإحصائيات</span>
           </a>
         </li>
 
