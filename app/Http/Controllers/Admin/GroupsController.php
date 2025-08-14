@@ -21,18 +21,23 @@ class GroupsController extends Controller
          return view('admin.groups.index', compact('groups'));
     }
 
-    public function create()
-    {
+  public function create()
+{
+    // الحصول على جميع المراكز
     $centers = Center::all();
-    $groups = Group::all();
-    $teachers = User::where('role', 'teacher')->get();
-    return view('admin.groups.create', compact('centers', 'teachers'));
-        // return view('admin.groups.create');
-    }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
+    // الحصول على المعلمين الذين ليس لديهم مجموعة مرتبطة
+    $teachers = User::where('role', 'teacher')
+                    ->whereDoesntHave('group') // تحقق من أن المعلم ليس مرتبطًا بأي مجموعة
+                    ->get();
+
+    return view('admin.groups.create', compact('centers', 'teachers'));
+}
+
+
+   public function store(Request $request)
+{
+    $validated = $request->validate([
         'name' => 'required',
         'center_id' => 'required|exists:centers,id',
         'teacher_id' => 'required|exists:users,id',
@@ -40,24 +45,37 @@ class GroupsController extends Controller
         'start_time' => 'nullable',
         'end_time' => 'nullable',
         'days' => 'nullable|array'
-        ]);
+    ]);
 
-        $validated['days'] = implode(',', $request->input('days', []));
+    // تحقق من أن المعلم ليس لديه مجموعة موجودة بالفعل
+    $existingGroup = Group::where('teacher_id', $request->input('teacher_id'))->first();
 
-        Group::create($validated);
-        return redirect()->route('admin.groups.index')->with('success', 'تمت إضافة المركز بنجاح');
+    if ($existingGroup) {
+        return redirect()->back()->withErrors(['teacher_id' => 'هذا المعلم مرتبط بالفعل بمجموعة أخرى.']);
     }
 
+    $validated['days'] = implode(',', $request->input('days', []));
+
+    Group::create($validated);
+    return redirect()->route('admin.groups.index')->with('success', 'تمت إضافة المجموعة بنجاح');
+}
 
 
 
-    public function edit($id)
+
+
+public function edit($id)
 {
     $group = Group::findOrFail($id);
-    $centers =Center::all();
-    $teachers  =User::where('role' ,'teacher')->get();
+    $centers = Center::all();
 
-    return view('admin.groups.edit', compact('group' , 'centers' , 'teachers'));
+    // الحصول على المعلمين الذين ليس لديهم مجموعة مرتبطة باستثناء المعلم الحالي
+    $teachers = User::where('role', 'teacher')
+                    ->whereDoesntHave('group') // تحقق من أن المعلم ليس مرتبطًا بأي مجموعة
+                    ->orWhere('id', $group->teacher_id) // يسمح بتعديل المعلم الحالي
+                    ->get();
+
+    return view('admin.groups.edit', compact('group', 'centers', 'teachers'));
 }
 
 public function update(Request $request, $id)

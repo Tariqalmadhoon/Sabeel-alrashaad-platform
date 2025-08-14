@@ -53,10 +53,16 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td>
-                                        <span
-                                            class="badge {{ $user->role == 'admin' ? 'badge-primary' : 'badge-secondary' }}">
-                                            {{ $user->role == 'admin' ? 'مدير' : 'مستخدم' }}
+                                       <span class="badge
+                                            {{ $user->role == 'admin' ? 'badge-primary' :
+                                            ($user->role == 'supervisor' ? 'badge-info' :
+                                            ($user->role == 'teacher' ? 'badge-warning' : 'badge-secondary')) }}">
+
+                                            {{ $user->role == 'admin' ? 'مشرف عام' :
+                                            ($user->role == 'supervisor' ? 'مشرف مركز' :
+                                            ($user->role == 'teacher' ? 'معلم' : 'طالب')) }}
                                         </span>
+
                                     </td>
                                     <td>{{ $user->gender ? ($user->gender == 'male' ? 'ذكر' : 'أنثى') : '-' }}</td>
                                     <td>{{ $user->phone ?? '-' }}</td>
@@ -94,7 +100,7 @@
                                                     @method('DELETE')
                                                     <div class="modal-body">
                                                         <p>هل انت متاكد من عملية الحذف ؟</p><br>
-                                                        <input class="form-control" 
+                                                        <input class="form-control"
                                                             type="text" value="{{ $user->name }}" readonly>
                                                     </div>
                                                     <div class="modal-footer">

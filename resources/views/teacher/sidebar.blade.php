@@ -1,4 +1,5 @@
 {{-- Teacher Sidebar --}}
+
 <div class="sidebar bg-dark text-white" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
   <div class="d-flex flex-column h-100">
 
@@ -30,13 +31,7 @@
           </a>
         </li>
 
-        {{-- Groups --}}
-        <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.groups.*') ? 'active' : 'text-white-50' }}"
-             href="#">
-            <i class="fas fa-users me-2"></i><span>المجموعات</span>
-          </a>
-        </li>
+
 
         {{-- Attendance (collapsible) --}}
         @php
