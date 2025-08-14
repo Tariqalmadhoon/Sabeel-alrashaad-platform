@@ -21,7 +21,15 @@
 
     <style>
         body{font-family:'Cairo';}
-        .bg-gradient-green{background-color:#72BC74;color:#4A4A4A;}
+      .bg-gradient-green {
+          background: linear-gradient(
+           to bottom, 
+         #26B45A 30%,
+         #2EB560 38%,
+         #16A34A 53%,
+         #116A32 100% );
+        color: #4A4A4A;
+         }
         .btn-primary{border:none;background-color:#8ebc3d;}
         .btn-primary:hover{background-color:#3caa35}
         .topbar .dropdown-list .dropdown-header{background-image:linear-gradient(135deg,#1ac31a,#125d0d);border:none;}
