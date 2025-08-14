@@ -6,7 +6,7 @@
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
    
-    * { box-sizing: border-box; }
+     * { box-sizing: border-box; }
     body {
       font-family: "Nunito", sans-serif;
       color: rgba(0, 0, 0, 0.7);

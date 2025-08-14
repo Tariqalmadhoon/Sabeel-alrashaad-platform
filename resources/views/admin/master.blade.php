@@ -20,13 +20,23 @@
     @yield('css')
 
     <style>
-        body{font-family:'Tajawal',sans-serif;}
-        .bg-gradient-green{background-color:#4E944F;color:#fff;}
+        body{font-family:'Cairo';}
+      .bg-gradient-green {
+          background: linear-gradient(
+           to bottom, 
+         #26B45A 30%,
+         #2EB560 38%,
+         #16A34A 53%,
+         #116A32 100% );
+        color: #4A4A4A;
+         }
         .btn-primary{border:none;background-color:#8ebc3d;}
         .btn-primary:hover{background-color:#3caa35}
         .topbar .dropdown-list .dropdown-header{background-image:linear-gradient(135deg,#1ac31a,#125d0d);border:none;}
-        .sidebar-heading{ text-transform:none; font-weight:700; font-size:.9rem; color:rgba(255,255,255,.85); padding:.75rem 1rem; }
-
+        .sidebar-heading{ text-transform:none; font-weight:700; font-size:.9rem; color:#4A4A4A; padding:.75rem 1rem; }
+        a {color: #4A4A4A;  }
+        a:hover {color: #323131;}
+        .nav-link:hover{color: #323131;}
         /* RTL tweaks (بدون شرط Blade داخل <style>) */
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
@@ -44,12 +54,12 @@
 <div id="wrapper">
 
     <!-- ===== Sidebar ===== -->
-    <ul class="navbar-nav bg-gradient-green sidebar sidebar-dark accordion" id="accordionSidebar">
+    <ul class="navbar-nav bg-gradient-green sidebar accordion" id="accordionSidebar">
 
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-book"></i></div>
-            <div class="sidebar-brand-text mx-3">{{ \App\Models\Setting::get('site_name', 'Default Site Name') }}</div>
+            <div class="sidebar-brand-icon rotate-n-15"></div>
+            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
 
 
 
@@ -257,7 +267,7 @@
 
         <!-- Toggler -->
         <div class="text-center d-none d-md-inline">
-            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            <button class="rounded-circle border-0" id="sidebarToggle" style="opacity: 0.5"></button>
         </div>
     </ul>
     <!-- /Sidebar -->

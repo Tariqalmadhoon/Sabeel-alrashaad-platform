@@ -52,7 +52,7 @@
     .modal-title {
       font-size: 26px;
       font-weight: 600;
-      color: #55311c;
+      color: #16A34A;
       margin-bottom: 10px;
     }
     .modal-desc {
@@ -72,7 +72,7 @@
       font-size: 12px;
       font-weight: bold;
       margin-bottom: 5px;
-      color: #8c7569;
+      color: #16A34A;
     }
     .input-block input {
       font-size: 14px;
@@ -83,7 +83,7 @@
       padding: 10px 15px;
       border: none;
       color: #fff;
-      background: #8c7569;
+      background: #16A34A;
       border-radius: 4px;
       cursor: pointer;
       transition: 0.3s;
@@ -91,7 +91,7 @@
       font-size: 16px;
     }
     .input-button:hover {
-      background: #55311c;
+      background: #63b364;
     }
     .error {
       font-size: 13px;
