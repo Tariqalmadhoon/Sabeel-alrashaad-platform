@@ -148,7 +148,8 @@
 </head>
 
 <body>
-    <!-- Sidebar -->
+
+     <!-- Sidebar -->
     @include('teacher.sidebar')
 
     <!-- Main Content -->
