@@ -33,7 +33,7 @@
         :root {
             --primary-color: #2e7d32;
             --secondary-color: #1b5e20;
-            --accent-color: #c8e6c9;
+            --accent-color: #4A4A4A;
             --sidebar-width: 280px;
             --transition-speed: 0.3s;
         }
@@ -41,18 +41,23 @@
         body {
             background-color: #f8fafc;
             font-family: Cairo;
-            color: #333;
+            color: #4A4A4A;
             overflow-x: hidden;
         }
 
         .sidebar {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+          background: linear-gradient(
+           to bottom, 
+         #26B45A 30%,
+         #2EB560 38%,
+         #16A34A 53%,
+         #116A32 100% );
             min-height: 100vh;
             width: var(--sidebar-width);
             position: fixed;
             top: 0;
             right: 0;
-            color: white;
+            color: #4A4A4A;
             box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
             transition: all var(--transition-speed) ease;
             z-index: 1000;
@@ -64,7 +69,7 @@
 }
 
         .sidebar a {
-            color: white !important;
+            color: #4A4A4A;
             transition: all var(--transition-speed) ease;
         }
 

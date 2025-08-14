@@ -9,8 +9,8 @@
     </div>
 
     {{-- Quick Add --}}
-    <div class="p-3 border-bottom border-white border-opacity-10">
-      <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
+    <div class="p-3 border-bottom border-opacity-10">
+      <button style="color: #4A4A4A;" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
         <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
       </button>
     </div>
@@ -29,7 +29,7 @@
 
         {{-- Students --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : '' }}"
              href="{{ route('teacher.students.index') }}">
             <i class="fas fa-user-graduate me-2"></i><span>الطلاب</span>
           </a>
@@ -37,7 +37,7 @@
 
         {{-- Groups --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.groups.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.groups.*') ? 'active' : '' }}"
              href="#">
             <i class="fas fa-users me-2"></i><span>المجموعات</span>
           </a>
@@ -50,7 +50,7 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $attActive ? 'active' : 'text-white-50' }}"
+                        {{ $attActive ? 'active' : '' }}"
                   data-bs-toggle="collapse" data-bs-target="#attCollapse" aria-expanded="{{ $attActive ? 'true' : 'false' }}">
             <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
             @if($pendingAttendance>0)
@@ -81,7 +81,7 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $memActive ? 'active' : 'text-white-50' }}"
+                        {{ $memActive ? 'active' : '' }}"
                   data-bs-toggle="collapse" data-bs-target="#memCollapse" aria-expanded="{{ $memActive ? 'true' : 'false' }}">
             <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
           </button>
@@ -111,7 +111,7 @@
 
         {{-- Evaluations --}}
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : '' }}"
              href="{{ route('teacher.evaluations.index') }}">
             <i class="fas fa-star me-2"></i><span>التقييمات</span>
           </a>
@@ -119,13 +119,13 @@
 
         {{-- Assignments / Sessions (optional) --}}
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : '' }}"
              href="#">
             <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
           </a>
         </li>
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : '' }}"
              href="#">
             <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
           </a>
@@ -134,7 +134,7 @@
         {{-- Notifications --}}
         @php $unread = $notificationsUnreadCount ?? 0; @endphp
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : '' }}"
              href="#">
             <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
             @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
@@ -143,7 +143,7 @@
 
         {{-- Reports --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : '' }}"
              href="#">
             <i class="fas fa-file-export me-2"></i><span>التقارير</span>
           </a>
@@ -155,7 +155,7 @@
     {{-- Footer --}}
     <div class="mt-auto p-3 border-top border-white border-opacity-10">
       <div class="d-flex justify-content-between align-items-center">
-        <a href="#" class="text-white-50 small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
+        <a href="#" class=" small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
         <form action="{{ route('logout') }}" method="POST" class="m-0">@csrf
           <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> خروج</button>
         </form>
@@ -170,6 +170,7 @@
   .sidebar .nav-link.active { background: rgba(255,255,255,.08);  color: #4A4A4A; ; border-radius: .5rem; }
   .sidebar .nav-link:hover {  color: #4A4A4A !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
+  .nav-link{color: #4A4A4A}
 </style>
 
 {{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}
