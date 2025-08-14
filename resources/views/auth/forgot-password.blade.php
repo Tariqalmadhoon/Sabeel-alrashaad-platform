@@ -6,7 +6,7 @@
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
    
-    * { box-sizing: border-box; }
+     * { box-sizing: border-box; }
     body {
       font-family: "Nunito", sans-serif;
       color: rgba(0, 0, 0, 0.7);
@@ -42,7 +42,7 @@
    .modal-left {
             flex: 1.5;
             padding: 60px 30px 40px;
-            border: 2px solid #81C784; 
+            border: 2px solid #16A34A; 
             margin: 50px;
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -63,7 +63,7 @@
     .modal-title {
       font-size: 26px;
       font-weight: 600;
-      color: #4E944F;
+      color: #16A34A;
       margin-bottom: 10px;
       font-family: cairo;
     }
@@ -80,7 +80,7 @@
             display: flex;
             flex-direction: column;
             padding: 10px;
-            border: 2px solid #a8d59d;
+            border: 2px solid #16A34A;
             border-radius: 7px;
             border-width: 3px;
             margin-bottom: 30px;
@@ -93,7 +93,7 @@
             left: 15px;
             background-color: #fff;
             padding: 0 5px;
-            color: #4E944F;
+            color: #16A34A;
             font-family: 'Nunito', sans-serif;
             font-weight: 400;
             font-size: 15px;
@@ -113,16 +113,16 @@
             color: #ccc;
         }
         .input-block:focus-within {
-            border-color: #4E944F;
+            border-color: #16A34A;
         }
         .input-block:focus-within .input-label {
-            color: #4E944F;
+            color: #;
         }
     .input-button {
       padding: 10px 15px;
       border: none;
       color: #fff;
-      background: #4E944F;
+      background: #16A34A;
       border-radius: 4px;
       cursor: pointer;
       transition: 0.3s;
@@ -170,7 +170,7 @@
          
                <div class="input-block">
                     <label for="name" class="input-label">Email</label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Email" required>
+                    <input type="email" name="name" id="name" value="{{ old('name') }}" placeholder="Email" required>
                 </div>
           @error('email')
             <div class="error">{{ $message }}</div>

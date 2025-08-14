@@ -133,6 +133,7 @@
                 <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
             </a>
 
+
             <!-- Divider -->
             <hr class="sidebar-divider my-0">
 
@@ -149,7 +150,7 @@
             <hr class="sidebar-divider">
 
 
-                <!-- Nav Item - إدارة المستخدمين -->
+            <!-- Nav Item - إدارة المستخدمين -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="true" aria-controls="collapseUsers">
@@ -158,11 +159,14 @@
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('supervisor.users.index') }}">{{ __('supervisor.userslist') }}</a>
-                        <a class="collapse-item" href="{{ route('supervisor.users.create') }}">{{ __('supervisor.addUser') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('supervisor.users.index') }}">{{ __('supervisor.userslist') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('supervisor.users.create') }}">{{ __('supervisor.addUser') }}</a>
                     </div>
                 </div>
             </li>
+
 
 
 
@@ -315,8 +319,13 @@
 
 
                     <!-- Topbar Navbar -->
-                    <ul class="navbar-nav ml-auto">
-
+                    <ul class="navbar-nav   ml-auto">
+                        <li class="nav-item d-flex align-items-center ml-auto">
+                            <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
+                                <i class="fas fa-university mr-1"></i>
+                                {{ Auth::user()->center->name }}
+                            </span>
+                        </li>
                         <!-- Nav Item - Search Dropdown (Visible Only XS) -->
                         <li class="nav-item dropdown no-arrow d-sm-none">
                             <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
@@ -559,7 +568,7 @@
     <!-- Custom scripts for all pages-->
     <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
     @yield('js')
- {{-- script Data Table --}}
+    {{-- script Data Table --}}
     <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
 
@@ -593,7 +602,7 @@
             $('#datatable').DataTable({
                 "pagingType": "simple_numbers",
                 "language": languageOptions,
-                 "ordering": false
+                "ordering": false
             });
         });
     </script>

@@ -5,7 +5,7 @@
   <title>Confirm Password</title>
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+     * { box-sizing: border-box; }
     body {
       font-family: "Nunito", sans-serif;
       margin: 0;
@@ -35,10 +35,11 @@
       padding: 40px 30px;
     }
     .modal-title {
-      font-size: 24px;
-      font-weight: bold;
-      color: #55311c;
+      font-size: 26px;
+      font-weight: 600;
+      color: #16A34A;
       margin-bottom: 20px;
+      font-family: cairo;
     }
     .modal-desc {
       font-size: 14px;
@@ -57,7 +58,7 @@
       font-size: 12px;
       font-weight: bold;
       margin-bottom: 5px;
-      color: #8c7569;
+      color: #16A34A;
     }
     .input-block input {
       font-size: 14px;
@@ -68,7 +69,7 @@
       padding: 10px 15px;
       border: none;
       color: #fff;
-      background: #8c7569;
+      background: #16A34A;
       border-radius: 6px;
       cursor: pointer;
       transition: 0.3s;
@@ -76,7 +77,7 @@
       font-size: 15px;
     }
     .input-button:hover {
-      background: #55311c;
+      background: #63b364;
     }
     .error {
       font-size: 13px;

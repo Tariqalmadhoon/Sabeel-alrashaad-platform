@@ -37,7 +37,7 @@
     .modal-title {
       font-size: 24px;
       font-weight: bold;
-      color: #55311c;
+      color: #16A34A;
       margin-bottom: 10px;
     }
     .modal-desc {
@@ -61,7 +61,7 @@
     }
     .btn {
       padding: 10px 20px;
-      background: #8c7569;
+      background: #16A34A;
       color: white;
       border: none;
       border-radius: 6px;
@@ -70,7 +70,7 @@
       transition: 0.3s;
     }
     .btn:hover {
-      background: #55311c;
+      background: #63b364;
     }
     .link-button {
       background: transparent;

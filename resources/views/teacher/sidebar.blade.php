@@ -9,8 +9,8 @@
     </div>
 
     {{-- Quick Add --}}
-    <div class="p-3 border-bottom border-opacity-10">
-      <button style="color: #4A4A4A;" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
+    <div class="p-3 border-bottom border-white border-opacity-10">
+      <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
         <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
       </button>
     </div>
@@ -50,7 +50,7 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $attActive ? 'active' : '' }}"
+                        {{ $attActive ? 'active' : 'text-white-50' }}"
                   data-bs-toggle="collapse" data-bs-target="#attCollapse" aria-expanded="{{ $attActive ? 'true' : 'false' }}">
             <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
             @if($pendingAttendance>0)
@@ -81,7 +81,7 @@
         @endphp
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-                        {{ $memActive ? 'active' : '' }}"
+                        {{ $memActive ? 'active' : 'text-white-50' }}"
                   data-bs-toggle="collapse" data-bs-target="#memCollapse" aria-expanded="{{ $memActive ? 'true' : 'false' }}">
             <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
           </button>
@@ -188,4 +188,9 @@
       el.addEventListener('hidden.bs.collapse', ()=>{ saved[id] = false; localStorage.setItem(key, JSON.stringify(saved)); });
     });
   })();
+
+
+
+
+
 </script>

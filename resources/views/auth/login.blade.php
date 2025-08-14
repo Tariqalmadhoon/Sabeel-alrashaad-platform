@@ -54,7 +54,7 @@
             font-size: 25px;
             margin: 0;
             font-weight: 700;
-            color: #4E944F;
+            color: #16A34A;
             font-family: Cairo;
             
              }
@@ -68,7 +68,7 @@
         .modal-left {
             flex: 1.5;
             padding: 60px 30px 40px;
-            border: 2px solid #81C784; 
+            border: 2px solid #16A34A; 
             margin: 50px;
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -95,7 +95,7 @@
         }
 
         .sign-up a {
-            color: #4E944F;
+            color: #16A34A;
             text-decoration: underline;
         }
 
@@ -105,7 +105,7 @@
             border: 0;
             color: #fff;
             border-radius: 4px;
-            background: #4E944F;
+            background: #16A34A;
             font-family: "Nunito", sans-serif;
             transition: 0.3s;
             cursor: pointer;
@@ -122,7 +122,7 @@
             display: flex;
             flex-direction: column;
             padding: 10px;
-            border: 2px solid #a8d59d;
+            border: 2px solid #16A34A;
             border-radius: 7px;
             border-width: 3px;
             margin-bottom: 20px;
@@ -137,14 +137,13 @@
             left: 15px;
             background-color: #fff;
             padding: 0 5px;
-            color: #4E944F;
-            /* التعديلات هنا: تطبيق التنسيقات الجديدة */
+            color: #16A34A;
             font-family: 'Instrument Sans', sans-serif;
             font-weight: 400;
             font-size: 15px;
             line-height: 100%;
             letter-spacing: 0;
-            text-transform: none; /* إزالة تحويل النص لأحرف كبيرة */
+            text-transform: none; 
         }
 
         .input-block input {
@@ -161,11 +160,11 @@
         }
 
         .input-block:focus-within {
-            border-color: #4E944F;
+            border-color: #16A34A;
         }
 
         .input-block:focus-within .input-label {
-            color: #4E944F;
+            color: #16A34A;
         }
 
         .modal-right {

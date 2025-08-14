@@ -5,7 +5,7 @@
   <title>Register page</title>
   <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+   * { box-sizing: border-box; }
 
     body {
       font-family: "Nunito", sans-serif;
@@ -54,7 +54,7 @@
       font-size: 26px;
       margin: 0;
       font-weight: 400;
-      color: #4E944F;
+      color: #16A34A;
       font-family: Cairo;
     }
 
@@ -129,7 +129,7 @@
     }
 
     .sign-up a {
-      color: #4E944F;
+      color: #16A34A;
     }
 
     .input-button {
@@ -138,7 +138,7 @@
       border: 0;
       color: #fff;
       border-radius: 4px;
-      background: #4E944F;
+      background: #16A34A;
       font-family: "Nunito", sans-serif;
       transition: 0.3s;
       cursor: pointer;
@@ -152,7 +152,7 @@
             display: flex;
             flex-direction: column;
             padding: 10px;
-            border: 2px solid #a8d59d;
+            border: 2px solid #16A34A;
             border-radius: 7px;
             border-width: 3px;
             margin-bottom: 30px;
@@ -166,7 +166,7 @@
             left: 15px;
             background-color: #fff;
             padding: 0 5px;
-            color: #4E944F;
+            color: #16A34A;
             font-family: 'Nunito', sans-serif;
             font-weight: 400;
             font-size: 15px;
@@ -189,11 +189,11 @@
         }
 
         .input-block:focus-within {
-            border-color: #4E944F;
+            border-color: #16A34A;
         }
 
         .input-block:focus-within .input-label {
-            color: #4E944F;
+            color: #16A34A;
         }
 
     @media (max-width: 750px) {

@@ -9,6 +9,9 @@
         <a class="navbar-brand fw-bold"  style="color: #4E944F;" href="{{ route('teacher.dashboard') }}">
             <i class="fas fa-chalkboard-teacher me-2"></i>
             <span class="d-none d-md-inline">لوحة تحكم المعلم</span>
+
+                <div>{{Auth::user()->group->center->name ?? 'غير مرتبط بمركز'}}</div>
+
         </a>
 
         <!-- Right Side Navbar -->
