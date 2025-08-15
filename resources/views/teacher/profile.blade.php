@@ -1,5 +1,5 @@
 @extends('teacher.master')
-
+@section('title' , 'الصفحة الشخصية')
 @section('css')
 <style>
     .prev-img {
@@ -51,7 +51,7 @@
 
 @section('content')
 <!-- Page Heading -->
-<h1 class="h3 mb-4 text-gray-800">Profile Page</h1>
+<h1 class="h3 mb-4 text-gray-800">الصفحة الشخصية </h1>
 
 <form action="{{ route('teacher.profile_data') }}" method="POST" enctype="multipart/form-data">
 @csrf
