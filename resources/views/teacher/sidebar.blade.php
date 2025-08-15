@@ -125,7 +125,7 @@
         </li>
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
-             href="#">
+             href="{{ route('teacher.remote-sessions.index') }}">
             <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
           </a>
         </li>
