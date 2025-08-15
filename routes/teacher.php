@@ -1,6 +1,7 @@
 <?php
 
- use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RemoteSessionController;
+use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Teacher\StudentController;
 use App\Http\Controllers\Teacher\RevisionController;
@@ -68,6 +69,7 @@ Route::prefix(LaravelLocalization::setLocale())
             Route::resource('memorization', MemorizationController::class);
         Route::resource('revisions', RevisionController::class);
         Route::resource('evaluations', EvaluationController::class);
+        Route::resource('remote-sessions', RemoteSessionController::class);
 
 
 
