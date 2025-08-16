@@ -138,12 +138,13 @@
             background-color: #fff;
             padding: 0 5px;
             color: #16A34A;
+            /* التعديلات هنا: تطبيق التنسيقات الجديدة */
             font-family: 'Instrument Sans', sans-serif;
             font-weight: 400;
             font-size: 15px;
             line-height: 100%;
             letter-spacing: 0;
-            text-transform: none; 
+            text-transform: none; /* إزالة تحويل النص لأحرف كبيرة */
         }
 
         .input-block input {

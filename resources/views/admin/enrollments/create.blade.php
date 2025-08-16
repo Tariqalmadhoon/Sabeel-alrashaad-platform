@@ -41,7 +41,8 @@
 
         <div class="form-group">
         <label>المركز</label>
-        <select name="group_id" class="form-control" required>
+        <select name="center_id" id="center_id" class="form-control" required  onchange="console.log($(this).val())">
+            <option value="" selected disabled>اختر مركزاً</option>
             @foreach($centers as $center)
                 <option value="{{ $center->id }}">{{ $center->name }}</option>
             @endforeach
@@ -50,10 +51,8 @@
 
     <div class="form-group">
         <label>المجموعة</label>
-        <select name="group_id" class="form-control" required>
-            @foreach($groups as $group)
-                <option value="{{ $group->id }}">{{ $group->name }}</option>
-            @endforeach
+        <select id="group_id" name="group_id" class="form-control" required>
+
         </select>
     </div>
 
@@ -78,4 +77,32 @@
 
     <button type="submit" class="btn btn-primary">تسجيل</button>
 </form>
+@endsection
+@section('js')
+    <script>
+        $(document).ready(function() {
+            $('#center_id').on('change', function() {
+                var CenterId = $(this).val();
+                if (CenterId) {
+                    $.ajax({
+                        url: "{{ URL::to('admin/centers/groups') }}/" + CenterId,
+                        type: "GET",
+                        dataType: "json",
+                        success: function(data) {
+                            $('#group_id').empty();
+                            $.each(data, function(key, value) {
+                                $('#group_id').append('<option value="' +
+                                    key + '">' + value + '</option>');
+                            });
+                        },
+                    });
+
+                } else {
+                    console.log('AJAX load did not work');
+                }
+            });
+
+        });
+
+    </script>
 @endsection
