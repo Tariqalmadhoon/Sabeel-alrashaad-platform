@@ -3,21 +3,31 @@
 @section('title', 'قائمة الطلاب')
 
 @section('content')
-<body class="bg-light-green" style="background-color: #f5fef5;">
+<body class="bg-light-green" style="background-color: #EEEEEE;">
 
     <div class="container py-4">
         <div class="card shadow-sm" style="border: none; border-radius: 12px; overflow: hidden;">
             <div class="card-header d-flex justify-content-between align-items-center"
-                 style="background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%); color: white; border-bottom: none;">
-                <h4 class="mb-0">
+                 style="background: #D8D8D8; color: white; border-bottom: none;">
+                <h4 class="mb-0" style="color: #16A34A">
                     <i class="fas fa-users mr-2"></i> قائمة الطلاب
                 </h4>
-                <a href="{{route('teacher.students.create')}}" class="btn btn-light btn-sm"
-                   style="background-color: rgba(255,255,255,0.2); border: none; color: white;">
+                <a href="{{route('teacher.students.create')}}" class="btn btn-light btn-lg"
+                   style="background-color: #16A34A; border: none; border-radius: 15px; color: #4A4A4A;">
                     <i class="fas fa-plus-circle mr-1"></i> إضافة طالب جديد
                 </a>
             </div>
-
+{{-- Search & Controls --}}
+<div class="p-4" style="background-color: #f8fbf8;">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" class="form-control" placeholder="بحث بالاسم أو البريد" 
+               style="text-align: right; border-radius:10px; border-width: 4px; border-color: #EFEFEF; background-color: #F5F5F5; color: #9E9E9E;">
+        <span class="input-group-text" 
+              style="background-color: #9E9E9E; border-radius: 10px; border-color: #ccc; cursor: pointer;">
+            <i class="fas fa-search" style="color: white;"></i>
+        </span>
+    </div>
+</div>
             <div class="card-body" style="background-color: #f8fbf8;">
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show"
@@ -32,14 +42,14 @@
                 <div class="table-responsive">
                     <table class="table table-hover" style="border: none;" id="datatable">
                         <thead>
-                            <tr style="background: linear-gradient(to right, #e8f5e9, #c8e6c9);">
-                                <th width="5%" style="border: none; color: #1b5e20;">#</th>
-                                <th style="border: none; color: #1b5e20;">اسم الطالب</th>
-                                <th style="border: none; color: #1b5e20;">رقم الهاتف</th>
-                                <th style="border: none; color: #1b5e20;">تاريخ الميلاد</th>
-                                <th style="border: none; color: #1b5e20;">الجنس</th>
-                                <th style="border: none; color: #1b5e20;">العنوان</th>
-                                <th width="15%" style="border: none; color: #1b5e20;">الإجراءات</th>
+                            <tr>
+                                <th width="6%" style="border: none;">#</th>
+                                <th style="border: none;">اسم الطالب</th>
+                                <th style="border: none; ">رقم الهاتف</th>
+                                <th style="border: none;">تاريخ الميلاد</th>
+                                <th style="border: none;">الجنس</th>
+                                <th style="border: none;">العنوان</th>
+                                <th width="15%" style="border: none;">الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -96,7 +106,7 @@
 
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Cairo;
         }
         .table-hover tbody tr:hover {
             background-color: #f1f8e9 !important;
