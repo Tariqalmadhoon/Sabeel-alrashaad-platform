@@ -10,7 +10,6 @@
     </div>
 
 
-
     {{-- Menu --}}
     <nav class="flex-grow-1 py-3">
       <ul class="nav flex-column">
@@ -169,6 +168,13 @@
   .sidebar .nav-link.active { background: rgba(255,255,255,.08); color: #fff !important; border-radius: .5rem; }
   .sidebar .nav-link:hover { color: #fff !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
+
+  .nav-link{color: #4A4A4A}
+  .quick-add-btn:hover {
+  background-color: #127A3A;
+}
+
+
 </style>
 
 {{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}
