@@ -43,7 +43,7 @@
                     <table class="table table-hover" style="border: none;" id="datatable">
                         <thead>
                             <tr>
-                                <th width="5%" style="border: none;">#</th>
+                                <th width="6%" style="border: none;">#</th>
                                 <th style="border: none;">اسم الطالب</th>
                                 <th style="border: none; ">رقم الهاتف</th>
                                 <th style="border: none;">تاريخ الميلاد</th>
