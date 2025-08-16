@@ -10,7 +10,7 @@
 
     {{-- Quick Add --}}
     <div class="p-3 border-bottom border-opacity-10">
-      <button style="color: #4A4A4A;" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
+      <button style="color: #4A4A4A; background: #16A34A; " class="btn w-100" data-bs-toggle="modal" data-bs-target="#quickAddModal">
         <i class="fas fa-plus-circle me-1"></i> إضافة سريعة
       </button>
     </div>
@@ -171,6 +171,9 @@
   .sidebar .nav-link:hover {  color: #4A4A4A !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
   .nav-link{color: #4A4A4A}
+  .quick-add-btn:hover {
+  background-color: #127A3A;
+}
 </style>
 
 {{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}
