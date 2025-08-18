@@ -1,25 +1,31 @@
+
+
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container-fluid">
         <!-- Sidebar Toggle Button for Mobile -->
         <button id="sidebarToggle" class="btn btn-link me-3 d-lg-none">
             <i class="fas fa-bars fa-lg text-success"></i>
+
         </button>
 
         <!-- Brand Logo -->
-        <a class="navbar-brand fw-bold"  style="color: #16A34A;" href="{{ route('teacher.dashboard') }}">
+        <a class="navbar-brand fw-bold" style="color: #16A34A;" href="{{ route('teacher.dashboard') }}">
             <i class="fas fa-chalkboard-teacher me-2"></i>
             <span class="d-none d-md-inline">لوحة تحكم المعلم</span>
 
-                <div>{{Auth::user()->group->center->name ?? 'غير مرتبط بمركز'}}</div>
-
         </a>
+
+        <div class="center-info" style="color: #fff; background-color:#16A34A; padding:5px; border-radius:5px;">
+            {{ Auth::user()->group->center->name ?? 'غير مرتبط بمركز' }}
+        </div>
+
 
         <!-- Right Side Navbar -->
         <div class="d-flex align-items-center">
             <!-- Notifications Dropdown -->
             <div class="dropdown me-3">
                 <a class="nav-link position-relative" href="#" role="button" id="notificationsDropdown"
-                   data-bs-toggle="dropdown" aria-expanded="false">
+                    data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fas fa-bell fa-lg text-muted"></i>
                     <span class="notification-badge">3</span>
                 </a>
@@ -40,7 +46,9 @@
                             </div>
                         </a>
                     </li>
-                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
                     <li>
                         <a class="dropdown-item text-center text-success" href="#">
                             عرض جميع الإشعارات
@@ -51,15 +59,15 @@
 
             <!-- User Profile Dropdown -->
             <div class="dropdown">
-                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
-                   id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     @php
-            if($teacher->image) {
-                $src = asset('images/'.$teacher->image->path);
-            }else {
-                $src = 'https://ui-avatars.com/api/?background=random&name='.$teacher->name;
-            }
-            @endphp
+                        if ($teacher->image) {
+                            $src = asset('images/' . $teacher->image->path);
+                        } else {
+                            $src = 'https://ui-avatars.com/api/?background=random&name=' . $teacher->name;
+                        }
+                    @endphp
 
                     <img src="{{ $src }}" class="profile-img me-2" alt="صورة الملف الشخصي">
                     {{-- <span class="d-none d-md-inline fw-bold">{{ $userName }}</span> --}}
@@ -82,7 +90,9 @@
                             الإعدادات
                         </a>
                     </li>
-                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
                     <li>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf

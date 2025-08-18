@@ -68,8 +68,6 @@ Route::group([
         Route::put('/st_profile/{id}', [StudentController::class, 'st_profile_data'])->name('st_profile_data');
 
         Route::resource('attendances', AttendanceController::class);
-        Route::resource('memorization', MemorizationController::class);
-        Route::resource('revisions', RevisionController::class);
         Route::resource('evaluations', EvaluationController::class);
     });
 });
