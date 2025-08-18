@@ -20,35 +20,24 @@
         }
 
         .modal {
-            position: relative;
-            left: 50%;
-            top: 50px;
-            transform: translateX(-50%);
-            width: fit-content;
-            height: auto;
-            background: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: none;
-        }
-
-        .modal-container {
-            display: flex;
-            max-width: 920px;
-            height: 550px;
-            width: 100%;
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-            opacity: 1;
-            pointer-events: auto;
-            transition: none;
-            background: #fff;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
-            transform: none;
-        }
+      position: fixed;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-container {
+      display: flex;
+      flex-direction: row;
+      max-width: 920px;
+      height: 550px;
+      width: 100%;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
 
         .modal-title {
             font-size: 25px;
