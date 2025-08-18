@@ -7,11 +7,12 @@
   <style>
    
      * { box-sizing: border-box; }
-    body {
-      font-family: "Nunito", sans-serif;
-      color: rgba(0, 0, 0, 0.7);
-      margin: 0;
-    }
+        body {
+            font-family: "Nunito", sans-serif;
+            color: rgba(0, 0, 0, 0.7);
+            margin: 0;
+            background-color: #f8f9fa;
+        }
     .container {
       height: 100vh;
       background-image: url('');
@@ -23,7 +24,6 @@
       position: fixed;
       left: 0; top: 0;
       width: 100%; height: 100%;
-      background: rgba(51, 51, 51, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
