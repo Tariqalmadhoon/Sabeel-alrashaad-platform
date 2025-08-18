@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\RemoteSession;
-use Illuminate\Http\Request;
-use MacsiDigital\Zoom\Facades\Zoom;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
+use App\Models\RemoteSession;
+use MacsiDigital\Zoom\Facades\Zoom;
+use App\Http\Controllers\Controller;
 
 class RemoteSessionController extends Controller
 {
@@ -15,7 +16,7 @@ class RemoteSessionController extends Controller
 
             $sessions = RemoteSession::where('teacher_id', $u->id)
                 ->latest()->paginate(20);
-      
+
 
         return view('remote_sessions.index', compact('sessions'));
     }

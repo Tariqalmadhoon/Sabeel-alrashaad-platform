@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container mt-4">
-    <h2 class="mb-4 text-center">📖 سجل تسميع الطلاب في مجموعاتك</h2>
+    <h2 class="mb-4 text-center">سجل تسميع الطلاب في مجموعاتك</h2>
 
     <div class="card">
         <div class="card-header text-center">قائمة سجلات التسميع</div>

@@ -65,7 +65,6 @@
 
     <div class="container card-container animate__animated animate__fadeIn">
 
-        {{Auth::user()->center->groups[0]->id}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h4 class="fw-bold text-muted">قائمة التسجيلات</h4>
             <a href="{{ route('supervisor.enrollments.create') }}" class="btn btn-success">تسجيل طالب جديد</a>

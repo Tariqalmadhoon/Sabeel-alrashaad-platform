@@ -14,8 +14,9 @@
         }
 
         .table th {
-            background-color: #12a632 !important;
+            background-color: #26b45a !important;
             color: white;
+            border-radius: 5px
         }
 
         .badge-time {
