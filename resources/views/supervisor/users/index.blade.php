@@ -6,7 +6,7 @@
     <div class="container-fluid mt-4">
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                <h4 class="m-0 font-weight-bold text-primary">قائمة المعلمين</h4>
+                <h4 class="m-0 font-weight-bold">قائمة المعلمين</h4>
                 <a href="{{ route('supervisor.users.create') }}" class="btn btn-success">
                     <i class="fas fa-plus-circle"></i> إضافة مستخدم جديد
                 </a>
@@ -54,8 +54,8 @@
                                     <td>{{ $user->email }}</td>
                                     <td>
                                         <span
-                                            class="badge {{ $user->role == 'supervisor' ? 'badge-primary' : 'badge-secondary' }}">
-                                            {{ $user->role == 'supervisor' ? 'مدير' : 'مستخدم' }}
+                                            class="badge badge-primary">
+                                            {{ $user->role == 'teacher' ? 'محفظ' : 'مستخدم' }}
                                         </span>
                                     </td>
                                     <td>{{ $user->gender ? ($user->gender == 'male' ? 'ذكر' : 'أنثى') : '-' }}</td>
@@ -77,7 +77,7 @@
                                                 method="POST" class="d-inline mr-2">
                                                 @csrf
                                                 @method('DELETE')
-                                              
+
                                             </form>
                                         </div>
                                     </td>

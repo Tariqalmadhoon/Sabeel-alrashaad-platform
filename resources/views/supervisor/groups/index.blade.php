@@ -360,6 +360,7 @@
         <div class="card mx-lg-4 mx-2 animate__animated animate__fadeInUp">
             <div class="card-body">
                 <div class="table-responsive">
+
                     <table class="table table-hover m-0" id="datatable">
                         <thead>
                             <tr>

@@ -1,4 +1,5 @@
 {{-- Teacher Sidebar --}}
+
 <div class="sidebar bg-dark text-white" id="teacherSidebar" style="width: 280px; min-height: 100vh;">
   <div class="d-flex flex-column h-100">
 
@@ -7,7 +8,6 @@
       <h5 class="fw-bold mb-0"><i class="fas fa-chalkboard-teacher me-2"></i> لوحة المعلّم</h5>
       <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
     </div>
-
 
 
     {{-- Menu --}}
@@ -30,13 +30,7 @@
           </a>
         </li>
 
-        {{-- Groups --}}
-        <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.groups.*') ? 'active' : 'text-white-50' }}"
-             href="#">
-            <i class="fas fa-users me-2"></i><span>المجموعات</span>
-          </a>
-        </li>
+
 
         {{-- Attendance (collapsible) --}}
         @php
@@ -130,7 +124,7 @@
         </li>
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
-             href="#">
+             href="{{ route('teacher.remote-sessions.index') }}">
             <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
           </a>
         </li>
@@ -174,6 +168,13 @@
   .sidebar .nav-link.active { background: rgba(255,255,255,.08); color: #fff !important; border-radius: .5rem; }
   .sidebar .nav-link:hover { color: #fff !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
+
+  .nav-link{color: #4A4A4A}
+  .quick-add-btn:hover {
+  background-color: #127A3A;
+}
+
+
 </style>
 
 {{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}

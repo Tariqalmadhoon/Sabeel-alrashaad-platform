@@ -18,7 +18,10 @@ class EnrollmentController extends Controller
      */
     public function index()
     {
-        $enrollments = Enrollment::all();
+
+        $groupId=Auth::user()->center->groups[0]->id;
+
+        $enrollments = Enrollment::where('group_id' , $groupId)->get();
         return view('supervisor.enrollments.index', compact('enrollments'));
     }
 
@@ -27,7 +30,9 @@ class EnrollmentController extends Controller
      */
     public function create()
     {
-        $groups = Group::all();
+
+        $centerId = Auth::user()->center->id;
+        $groups = Group::where('center_id' , $centerId)->get();
         $enrollments = Group::all();
         $centers = Center::all();
         return view('supervisor.enrollments.create', compact('groups', 'enrollments', 'centers'));
