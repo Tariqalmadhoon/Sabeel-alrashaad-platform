@@ -30,13 +30,14 @@
          #116A32 100% );
         color: #4A4A4A;
          }
-        .btn-primary{border:none;background-color:#8ebc3d;}
+        .btn-primary{border:none;background-color:#16A34A;}
         .btn-primary:hover{background-color:#3caa35}
         .topbar .dropdown-list .dropdown-header{background-image:linear-gradient(135deg,#1ac31a,#125d0d);border:none;}
         .sidebar-heading{ text-transform:none; font-weight:700; font-size:.9rem; color:#4A4A4A; padding:.75rem 1rem; }
         a {color: #4A4A4A;  }
         a:hover {color: #323131;}
         .nav-link:hover{color: #323131;}
+        .collapse-item{}
         /* RTL tweaks (بدون شرط Blade داخل <style>) */
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
@@ -87,7 +88,7 @@
                 <span>{{ __('admin.centers') }}</span>
             </a>
             <div id="collapseCenters" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.centers.index') }}">{{ __('admin.center_list') }}</a>
                     <a class="collapse-item" href="{{ route('admin.centers.create') }}">{{ __('admin.add_center') }}</a>
                 </div>
@@ -101,7 +102,7 @@
                 <span>{{ __('admin.usermanege') }}</span>
             </a>
             <div id="collapseUsers" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.users.index') }}">{{ __('admin.userslist') }}</a>
                     <a class="collapse-item" href="{{ route('admin.users.create') }}">{{ __('admin.addUser') }}</a>
                 </div>
@@ -115,7 +116,7 @@
                 <span>Roles & Permissions</span>
             </a>
             <div id="collapseRoles" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="#">{{ __('قائمة الأدوار') }}</a>
                     <a class="collapse-item" href="#">{{ __('إضافة دور') }}</a>
                 </div>
@@ -142,7 +143,7 @@
                 <span>{{ __('admin.groups') }}</span>
             </a>
             <div id="collapseGroups" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.groups.index') }}">{{ __('admin.group_list') }}</a>
                     <a class="collapse-item" href="{{ route('admin.groups.create') }}">{{ __('admin.add_group') }}</a>
                 </div>
@@ -156,7 +157,7 @@
                 <span>{{ __('admin.students') }}</span>
             </a>
             <div id="collapseStudents" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.enrollments.index') }}">{{ __('admin.student_list') }}</a>
                     <a class="collapse-item" href="{{ route('admin.enrollments.create') }}">{{ __('admin.add_student') }}</a>
                 </div>
@@ -170,7 +171,7 @@
                 <span>{{ __('admin.attendance') }}</span>
             </a>
             <div id="collapseAttendance" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.attendances.index') }}">{{ __('admin.attendance_log') }}</a>
                     <a class="collapse-item" href="{{ route('admin.attendances.create') }}">{{ __('admin.add_attendance') }}</a>
                 </div>
@@ -184,7 +185,7 @@
                 <span>{{ __('admin.tasmie') }}</span>
             </a>
             <div id="collapseTasmie" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.memorizations.index') }}">{{ __('admin.tasmie_list') }}</a>
                     <a class="collapse-item" href="{{ route('admin.memorizations.create') }}">{{ __('admin.add_tasmie') }}</a>
                 </div>
@@ -198,7 +199,7 @@
                 <span>{{ __('admin.review') }}</span>
             </a>
             <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.revisions.index') }}">{{ __('admin.review_schedule') }}</a>
                     <a class="collapse-item" href="{{ route('admin.revisions.create') }}">{{ __('admin.review_add') }}</a>
                 </div>
@@ -212,7 +213,7 @@
                 <span>{{ __('admin.evaluation') }}</span>
             </a>
             <div id="collapseEvaluation" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="#">{{ __('admin.evaluation_results') }}</a>
                 </div>
             </div>
@@ -238,7 +239,7 @@
                 <span>{{ __('admin.notifications') }}</span>
             </a>
             <div id="collapseNotifications" class="collapse" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
+                <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="#">{{ __('admin.notification_box') }}</a>
                 </div>
             </div>
@@ -364,7 +365,7 @@
         <footer class="sticky-footer bg-white">
             <div class="container my-auto">
                 <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; Your Website 2020</span>
+                    <span>Copyright &copy; </span>
                 </div>
             </div>
         </footer>
