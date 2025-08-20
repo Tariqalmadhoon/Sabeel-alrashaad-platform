@@ -60,7 +60,7 @@
     }
 
     .modal-desc {
-      font-family: Cairo;
+      font-family: Cairo;ر
       margin: 6px 0 30px 0;
     }
 
