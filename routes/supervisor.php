@@ -69,5 +69,12 @@ Route::group([
 
         Route::resource('attendances', AttendanceController::class);
         Route::resource('evaluations', EvaluationController::class);
+
+
+
+
+        Route::get('groups/{group}', [GroupsController::class, 'show'])->name('groups.show');
+
     });
+
 });

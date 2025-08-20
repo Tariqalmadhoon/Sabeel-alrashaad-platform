@@ -88,9 +88,19 @@ public function store(Request $request)
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Group $group)
     {
-        //
+             // حمّل العلاقات لسرعة العرض
+        $group->load([
+            'teacher:id,name',
+            'center:id,name',
+            'students' => function($q){
+                $q->select('users.id','users.name','users.phone')
+                  ->withPivot('enrollment_date','status');
+            }
+        ]);
+
+        return view('supervisor.groups.show', compact('group'));
     }
 
     /**

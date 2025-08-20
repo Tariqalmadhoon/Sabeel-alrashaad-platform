@@ -116,6 +116,8 @@ public function center()
     }
 
 
+
+
 public function groupsAsTeacher()
 {
     return $this->hasMany(Group::class, 'teacher_id');
@@ -129,6 +131,7 @@ public function groupsAsStudent()
 public function group() {
     return $this->hasOne(Group::class, 'teacher_id');
 }
+
 
 
 

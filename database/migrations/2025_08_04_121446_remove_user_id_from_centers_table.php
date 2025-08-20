@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::table('centers', function (Blueprint $table) {
                 Schema::table('centers', function (Blueprint $table) {
             if (Schema::hasColumn('centers', 'user_id')) {
-                $table->dropForeign(['user_id']); // إذا كان فيه foreign key
-                $table->dropColumn('user_id');
+                 $table->dropColumn('user_id');
             }
         });
         });
