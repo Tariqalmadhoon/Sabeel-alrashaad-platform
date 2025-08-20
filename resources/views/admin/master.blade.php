@@ -20,12 +20,10 @@
     @yield('css')
 
     <style>
-body {
-    font-family: 'Tajawal', sans-serif;
-}
+        body{font-family:'Cairo';}
       .bg-gradient-green {
           background: linear-gradient(
-           to bottom,
+           to bottom, 
          #26B45A 30%,
          #2EB560 38%,
          #16A34A 53%,
@@ -39,25 +37,17 @@ body {
         a {color: #4A4A4A;  }
         a:hover {color: #323131;}
         .nav-link:hover{color: #323131;}
-        .collapse-item{}
+        .collapse-item:hover {background-color: rgba(255, 255, 255, 0.15) !important;}
+        
         /* RTL tweaks (بدون شرط Blade داخل <style>) */
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
         html[lang="ar"] .sidebar{padding:0}
-        html[lang="ar"] .sidebar .nav-item .nav-link{text-align:right; color: #dadfdc}
+        html[lang="ar"] .sidebar .nav-item .nav-link{text-align:right;}
         html[lang="ar"] .sidebar .nav-item .nav-link[data-toggle=collapse]::after{float:left; transform:rotate(180deg)}
         html[lang="ar"] .ml-auto, html[lang="ar"] .mx-auto{margin-left:unset!important; margin-right:auto!important;}
         @media (max-width:767px){
             html[lang="ar"] .sidebar .nav-item .collapse{ right:111px; }
-        }
-
-
-        .sidebar .nav-item .nav-link {
-            color: #dadfdc;
-        }
-
-        .sidebar-heading{
-            color: white;
         }
     </style>
 </head>
@@ -70,10 +60,8 @@ body {
 
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon rotate-n-15"></div>
-            <div class="sidebar-brand-text mx-1" style="color: white">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
-
-
+            <div class="sidebar-brand-icon"><img src="{{asset('assets/icon/quran.png')}}" alt="site icon" width="50" height="50"></div>
+            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
 
         </a>
 
@@ -82,7 +70,7 @@ body {
         <!-- Dashboard -->
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.index') }}">
-                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <img src="{{asset('assets/icon/speedometer.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.dashboard') }}</span>
             </a>
         </li>
@@ -95,7 +83,7 @@ body {
         <!-- المراكز -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters" aria-expanded="false" aria-controls="collapseCenters">
-                <i class="fas fa-building"></i>
+               <img src="{{asset('assets/icon/building.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.centers') }}</span>
             </a>
             <div id="collapseCenters" class="collapse" data-parent="#accordionSidebar">
@@ -109,7 +97,8 @@ body {
         <!-- المستخدمون -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers" aria-expanded="false" aria-controls="collapseUsers">
-                <i class="fas fa-users"></i>
+          <img src="{{asset('assets/icon/profile.png')}}" alt="site icon" width="40" height="40">
+
                 <span>{{ __('admin.usermanege') }}</span>
             </a>
             <div id="collapseUsers" class="collapse" data-parent="#accordionSidebar">
@@ -150,7 +139,7 @@ body {
         <!-- المجموعات -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups" aria-expanded="false" aria-controls="collapseGroups">
-                <i class="fas fa-layer-group"></i>
+              <img src="{{asset('assets/icon/people.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.groups') }}</span>
             </a>
             <div id="collapseGroups" class="collapse" data-parent="#accordionSidebar">
@@ -164,7 +153,7 @@ body {
         <!-- تسجيل الطلاب -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents" aria-expanded="false" aria-controls="collapseStudents">
-                <i class="fas fa-user-plus"></i>
+             <img src="{{asset('assets/icon/add-user.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.students') }}</span>
             </a>
             <div id="collapseStudents" class="collapse" data-parent="#accordionSidebar">
@@ -178,7 +167,7 @@ body {
         <!-- الحضور -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
-                <i class="fas fa-calendar-check"></i>
+               <img src="{{asset('assets/icon/attendant-list.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.attendance') }}</span>
             </a>
             <div id="collapseAttendance" class="collapse" data-parent="#accordionSidebar">
@@ -192,7 +181,7 @@ body {
         <!-- التسميع -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie" aria-expanded="false" aria-controls="collapseTasmie">
-                <i class="fas fa-book-reader"></i>
+               <img src="{{asset('assets/icon/quran2.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.tasmie') }}</span>
             </a>
             <div id="collapseTasmie" class="collapse" data-parent="#accordionSidebar">
@@ -206,7 +195,7 @@ body {
         <!-- المراجعة -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview" aria-expanded="false" aria-controls="collapseReview">
-                <i class="fas fa-repeat"></i>
+                <img src="{{asset('assets/icon/documents.png')}}" alt="review icon" width="30" height="30">
                 <span>{{ __('admin.review') }}</span>
             </a>
             <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">
@@ -246,7 +235,7 @@ body {
         <!-- الإشعارات -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseNotifications" aria-expanded="false" aria-controls="collapseNotifications">
-                <i class="fas fa-bell"></i>
+                <img src="{{asset('assets/icon/bell.png')}}" alt="site icon" width="40" height="40">
                 <span>{{ __('admin.notifications') }}</span>
             </a>
             <div id="collapseNotifications" class="collapse" data-parent="#accordionSidebar">
@@ -374,12 +363,12 @@ body {
 
         <!-- Footer -->
         <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; </span>
-                </div>
-            </div>
-        </footer>
+    <div class="container my-auto">
+        <div class="copyright text-center my-auto">
+            <span>Copyright &copy; Sabeel Alrashaad {{ date('Y') }}</span>
+        </div>
+    </div>
+</footer>
     </div>
 </div>
 
