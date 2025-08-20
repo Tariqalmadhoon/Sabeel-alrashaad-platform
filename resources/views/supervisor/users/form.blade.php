@@ -6,14 +6,31 @@
     @endforeach
 </select> --}}
 
+
+@php
+    $isEdit = $isEdit ?? (isset($user) && $user?->exists);
+@endphp
+
+
+
 <div class="form-group">
     <label>الاسم</label>
-    <input type="text" name="name" class="form-control" value="{{ old('name', $user->name ?? '') }}" required>
+    <input type="text"
+           name="name"
+           class="form-control"
+           value="{{ old('name', $user->name ?? '') }}"
+           required
+           @disabled($isEdit) >
 </div>
 
 <div class="form-group">
     <label>البريد الإلكتروني</label>
-    <input type="email" name="email" class="form-control" value="{{ old('email', $user->email ?? '') }}" required>
+    <input type="email"
+           name="email"
+           class="form-control"
+           value="{{ old('email', $user->email ?? '') }}"
+           required
+           @disabled($isEdit) >
 </div>
 
 <div class="form-group">

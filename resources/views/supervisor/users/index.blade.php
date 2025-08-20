@@ -7,8 +7,8 @@
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h4 class="m-0 font-weight-bold">قائمة المعلمين</h4>
-                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success">
-                    <i class="fas fa-plus-circle"></i> إضافة مستخدم جديد
+                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success"  style="background-color: #377936">
+                    <i class="fas fa-plus-circle"></i> إضافة معلم جديد
                 </a>
             </div>
 

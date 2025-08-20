@@ -124,7 +124,7 @@
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-green sidebar sidebar-dark accordion" id="accordionSidebar">
 
-            <!-- Sidebar - Brand -->
+             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
                 href="{{ route('supervisor.index') }}">
                 <div class="sidebar-brand-icon rotate-n-15">
@@ -161,8 +161,7 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.users.index') }}">{{ __('supervisor.userslist') }}</a>
-                        <a class="collapse-item"
-                            href="{{ route('supervisor.users.create') }}">{{ __('supervisor.addUser') }}</a>
+
                     </div>
                 </div>
             </li>
@@ -200,8 +199,7 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.enrollments.index') }}">{{ __('supervisor.student_list') }}</a>
-                        <a class="collapse-item"
-                            href="{{ route('supervisor.enrollments.create') }}">{{ __('supervisor.add_student') }}</a>
+
                     </div>
                 </div>
             </li>
