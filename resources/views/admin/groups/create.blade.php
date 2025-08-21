@@ -3,6 +3,18 @@
 @section('title', 'إضافة مجموعة')
 
 @section('content')
+
+
+       @if($errors->any())
+    <div class="alert alert-danger animate__animated animate__shakeX">
+        <ul class="mb-0">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="container">
     <h2>إضافة مجموعة جديدة</h2>
     <form method="POST" action="{{ route('admin.groups.store') }}">
@@ -22,14 +34,18 @@
             </select>
         </div>
 
-        <div class="form-group">
-            <label>المعلم</label>
-            <select name="teacher_id" class="form-control" required>
-                @foreach($teachers as $teacher)
-                    <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
-                @endforeach
-            </select>
-        </div>
+<div class="form-group">
+    <label>المعلم</label>
+    <select name="teacher_id" class="form-control" required>
+        @if($teachers->isEmpty())
+            <option disabled>لا يوجد معلم متاح حالياً، كل المعلمين مرتبطين بمجموعة أخرى</option>
+        @else
+            @foreach($teachers as $teacher)
+                <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
+            @endforeach
+        @endif
+    </select>
+</div>
 
         <div class="form-group">
             <label>المستوى</label>

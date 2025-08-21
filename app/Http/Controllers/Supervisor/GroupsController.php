@@ -17,7 +17,9 @@ class GroupsController extends Controller
      */
     public function index()
     {
-        $groups =Group::all();
+
+        $centerId=Auth::user()->center->id;
+        $groups =Group::where('center_id' , $centerId)->get();
         $supervisor =Auth::user();
         return view('supervisor.groups.index',compact('groups' ,'supervisor'));
     }

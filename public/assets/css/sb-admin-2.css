@@ -10342,7 +10342,7 @@ a:focus {
 .sidebar .nav-item .nav-link span {
   font-size: 0.65rem;
   display: block;
-}
+ }
 
 .sidebar .nav-item.active .nav-link {
   font-weight: 700;
@@ -10478,6 +10478,7 @@ a:focus {
   padding: 0 1rem;
   font-weight: 800;
   font-size: 0.65rem;
+
 }
 
 .sidebar .sidebar-card {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,7 @@
     <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
-   {{-- css Data Table --}}
+    {{-- css Data Table --}}
     <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
 
 
@@ -33,67 +34,79 @@
         :root {
             --primary-color: #2e7d32;
             --secondary-color: #1b5e20;
-            --accent-color: #4A4A4A;
+            --accent-color: #c8e6c9;
             --sidebar-width: 280px;
             --transition-speed: 0.3s;
         }
 
         body {
             background-color: #f8fafc;
-            font-family: Cairo;
-            color: #4A4A4A;
+            font-family: 'Tajawal', sans-serif;
+            color: #333;
             overflow-x: hidden;
         }
 
+        /* بدّل تعريف .sidebar بهذا */
         .sidebar {
-          background: linear-gradient(
-           to bottom, 
-         #26B45A 30%,
-         #2EB560 38%,
-         #16A34A 53%,
-         #116A32 100% );
-            min-height: 100vh;
-            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             position: fixed;
             top: 0;
             right: 0;
-            color: #4A4A4A;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            bottom: 0;
+            /* يخلي الارتفاع يملأ الشاشة */
+            width: var(--sidebar-width);
+            color: #fff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, .1);
             transition: all var(--transition-speed) ease;
             z-index: 1000;
+
+            /* المهمين */
+            height: 100dvh;
+            /* بديل أدق من 100vh على الجوال */
+            overflow-y: auto;
+            /* يفعّل السكرول */
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            /* سلاسة على iOS */
+            scrollbar-width: thin;
+            /* فايرفوكس */
         }
 
-/* لو بتستخدم وضع مطوي */
-.sidebar-collapsed {
-  right: calc(-1 * var(--sidebar-width) + 60px);
-}
-
-        .sidebar a {
-            color: #4A4A4A;
-            transition: all var(--transition-speed) ease;
+        /* لو بتستخدم وضع مطوي */
+        .sidebar-collapsed {
+            right: calc(-1 * var(--sidebar-width) + 60px);
         }
 
-        .sidebar .nav-link {
-            border-radius: 6px;
-            margin: 2px 0;
-            padding: 10px 15px;
+        /* تحسين شكل الشريط (اختياري) */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
         }
 
-        .sidebar .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.15);
-            transform: translateX(-5px);
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .08);
         }
 
-        .sidebar .nav-link.active {
-            background-color: rgba(255, 255, 255, 0.2);
-            border-right: 3px solid var(--accent-color);
-            font-weight: 500;
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .25);
+            border-radius: 8px;
         }
 
-        .sidebar .nav-link i {
-            width: 24px;
-            text-align: center;
+        /* على الشاشات الصغيرة خلي السايدبار يغطي بدون ما يكسر السكرول */
+        @media (max-width: 992px) {
+            .sidebar {
+                right: -100%;
+            }
+
+            .sidebar.show {
+                right: 0;
+                z-index: 9999;
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
         }
+
 
         .main-content {
             margin-right: var(--sidebar-width);
@@ -146,19 +159,18 @@
 
             .sidebar.show {
                 right: 0;
-                z-index: 9999   ;
+                z-index: 9999;
             }
 
             .main-content {
                 margin-right: 0;
             }
         }
-
-
     </style>
 </head>
 
 <body>
+
     <!-- Sidebar -->
     @include('teacher.sidebar')
 
@@ -175,7 +187,8 @@
     </div>
 
     <!-- Back to Top Button -->
-    <button id="backToTop" class="btn btn-success btn-floating shadow" style="position: fixed; bottom: 20px; left: 20px; display: none;">
+    <button id="backToTop" class="btn btn-success btn-floating shadow"
+        style="position: fixed; bottom: 20px; left: 20px; display: none;">
         <i class="fas fa-arrow-up"></i>
     </button>
 
@@ -198,7 +211,9 @@
             });
 
             $('#backToTop').click(function() {
-                $('html, body').animate({scrollTop: 0}, 'smooth');
+                $('html, body').animate({
+                    scrollTop: 0
+                }, 'smooth');
                 return false;
             });
 
@@ -227,10 +242,15 @@
 
 
 
-   @yield('js')
- {{-- script Data Table --}}
+    @yield('js')
+    {{-- script Data Table --}}
     <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <!-- ===== JS (رتيب مضبوط) ===== -->
+    <script src="{{ asset('assets/vendor/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+    <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
 
     <script>
         $(document).ready(function() {
@@ -262,9 +282,10 @@
             $('#datatable').DataTable({
                 "pagingType": "simple_numbers",
                 "language": languageOptions,
-                 "ordering": false
+                "ordering": false
             });
         });
     </script>
 </body>
+
 </html>

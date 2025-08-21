@@ -8,8 +8,7 @@ use App\Models\Enrollment;
 use App\Models\User;
 use App\Models\Center;
 use App\Models\Group;
-
-
+use Illuminate\Support\Facades\Hash;
 
 class EnrollmentController extends Controller
 {
@@ -47,7 +46,7 @@ class EnrollmentController extends Controller
   $student = \App\Models\User::create([
     'name' => $validated['name'],
     'email' => $validated['email'],
-    'password' => \Hash::make('123456789'),
+    'password' => Hash::make('123456789'),
     'role' => 'student',
     'gender' => $validated['gender'],
     'phone' => $validated['phone'],
@@ -91,5 +90,9 @@ $enrollment = Enrollment::create([
     {
         $enrollment->delete();
         return redirect()->route('admin.enrollments.index')->with('success', 'تم الحذف بنجاح');
+    }
+    public function getGroup($id){
+        $groups=Group::where('center_id',$id)->pluck('name','id');
+        return $groups;
     }
 }
