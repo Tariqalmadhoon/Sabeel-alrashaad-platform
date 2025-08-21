@@ -37,8 +37,6 @@
         a {color: #4A4A4A;  }
         a:hover {color: #323131;}
         .nav-link:hover{color: #323131;}
-        .collapse-item:hover {background-color: rgba(255, 255, 255, 0.15) !important;}
-        
         /* RTL tweaks (بدون شرط Blade داخل <style>) */
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
@@ -60,8 +58,10 @@
 
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon"><img src="{{asset('assets/icon/quran.png')}}" alt="site icon" width="50" height="50"></div>
-            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
+            <div class="sidebar-brand-icon rotate-n-15"></div>
+            <div class="sidebar-brand-text mx-1" style="color: white">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
+
+
 
         </a>
 
@@ -416,7 +416,7 @@
     var current = window.location.href.replace(/\/+$/, '');
     $('.sidebar a.collapse-item, .sidebar a.nav-link').each(function(){
         var link = this.href ? this.href.replace(/\/+$/, '') : '';
-        if (link && current.indexOf(link) !== -1) {
+        if (link && current === link) {
             $(this).addClass('active');
             var parent = $(this).closest('.collapse');
             if (parent.length){ parent.addClass('show'); }
