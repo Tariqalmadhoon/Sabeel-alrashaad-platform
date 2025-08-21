@@ -8,14 +8,14 @@
    * { box-sizing: border-box; }
 
     body {
-      font-family: "Nunito", sans-serif;
-      color: rgba(0, 0, 0, 0.7);
-      margin: 0;
-    }
+            font-family: "Nunito", sans-serif;
+            color: rgba(0, 0, 0, 0.7);
+            margin: 0;
+            background-color: #f8f9fa;
+        }
 
     .container {
       height: 100vh;
-      background-image: url('https://images.unsplash.com/photo-1538137524007-21e48fa42f3f?ixlib=rb-0.3.5&auto=format&fit=crop&w=1834&q=80');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -27,7 +27,6 @@
       bottom: 0;
       width: 100%;
       height: 60px;
-      background: rgba(51, 51, 51, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -47,6 +46,8 @@
       pointer-events: none;
       transition: 0.3s;
       background: #fff;
+      overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
       transform: translateY(100px);
     }
 
@@ -59,7 +60,7 @@
     }
 
     .modal-desc {
-      font-family: Cairo;
+      font-family: Cairo;ر
       margin: 6px 0 30px 0;
     }
 
@@ -89,7 +90,6 @@
 
     .modal.is-open {
       height: 100%;
-      background: rgba(51, 51, 51, 0.85);
     }
 
     .modal.is-open .modal-container {

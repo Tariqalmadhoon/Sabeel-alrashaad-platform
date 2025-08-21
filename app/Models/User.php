@@ -20,11 +20,11 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
-    // علاقة المعلم مع المجموعات
-    public function teachingGroups()
-    {
-        return $this->hasMany(Group::class, 'teacher_id');
-    }
+    // // علاقة المعلم مع المجموعات
+    // public function teachingGroups()
+    // {
+    //     return $this->hasMany(Group::class, 'teacher_id');
+    // }
 
 // علاقة المشرف مع المركز المشرف عليه (One to One)
 public function center()
@@ -116,6 +116,8 @@ public function center()
     }
 
 
+
+
 public function groupsAsTeacher()
 {
     return $this->hasMany(Group::class, 'teacher_id');
@@ -129,6 +131,9 @@ public function groupsAsStudent()
 public function group() {
     return $this->hasOne(Group::class, 'teacher_id');
 }
+
+
+
 
 
 public function centerGroups()

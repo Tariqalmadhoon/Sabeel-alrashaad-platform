@@ -146,15 +146,15 @@
 
 
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
 
     @if (session('success'))
@@ -210,14 +210,14 @@
                                             <span class="dayName gradient-badge"></span>
                                         </div>
                                     </td>
-                                   <td>
-    <select class="form-control" name="data[{{ $student->id }}][surah]">
-        <option value="">-- اختر السورة --</option>
-        @foreach (config('quran.surahs') as $surah)
-            <option value="{{ $surah }}">{{ $surah }}</option>
-        @endforeach
-    </select>
-</td>
+                                    <td>
+                                        <select class="form-control" name="data[{{ $student->id }}][surah]">
+                                            <option value="">-- اختر السورة --</option>
+                                            @foreach (config('quran.surahs') as $surah)
+                                                <option value="{{ $surah }}">{{ $surah }}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
 
 
 

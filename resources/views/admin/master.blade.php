@@ -20,12 +20,10 @@
     @yield('css')
 
     <style>
-body {
-    font-family: 'Tajawal', sans-serif;
-}
+        body{font-family:'Cairo';}
       .bg-gradient-green {
           background: linear-gradient(
-           to bottom,
+           to bottom, 
          #26B45A 30%,
          #2EB560 38%,
          #16A34A 53%,
@@ -39,33 +37,15 @@ body {
         a {color: #4A4A4A;  }
         a:hover {color: #323131;}
         .nav-link:hover{color: #323131;}
-        .collapse-item:hover {background-color: rgba(255, 255, 255, 0.15) !important;}
-        .sidebar .collapse-item.active {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white !important;
-}
-
-.sidebar .nav-link.active {
-    color: white !important;
-}
         /* RTL tweaks (بدون شرط Blade داخل <style>) */
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
         html[lang="ar"] .sidebar{padding:0}
-        html[lang="ar"] .sidebar .nav-item .nav-link{text-align:right; color: #dadfdc}
+        html[lang="ar"] .sidebar .nav-item .nav-link{text-align:right;}
         html[lang="ar"] .sidebar .nav-item .nav-link[data-toggle=collapse]::after{float:left; transform:rotate(180deg)}
         html[lang="ar"] .ml-auto, html[lang="ar"] .mx-auto{margin-left:unset!important; margin-right:auto!important;}
         @media (max-width:767px){
             html[lang="ar"] .sidebar .nav-item .collapse{ right:111px; }
-        }
-
-
-        .sidebar .nav-item .nav-link {
-            color: #dadfdc;
-        }
-
-        .sidebar-heading{
-            color: white;
         }
     </style>
 </head>
@@ -79,7 +59,9 @@ body {
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
             <div class="sidebar-brand-icon rotate-n-15"></div>
-            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
+            <div class="sidebar-brand-text mx-1" style="color: white">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
+
+
 
         </a>
 

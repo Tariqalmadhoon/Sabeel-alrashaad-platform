@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Supervisor;
 
-use App\Http\Controllers\Controller;
+use App\Models\Center;
+use App\Models\Memorization;
+
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class MemorizationsController extends Controller
 {
@@ -12,7 +15,16 @@ class MemorizationsController extends Controller
      */
     public function index()
     {
-        //
+    $supervisorId = auth()->id();
+
+    $memorizations = \App\Models\Memorization::query()
+        ->with(['student:id,name', 'teacher:id,name'])
+        ->forSupervisor($supervisorId)
+        ->latest('date')
+        ->distinct()          // لتفادي التكرار إن تحققت المسارين معًا
+        ->paginate(20);
+
+    return view('supervisor.memorizations.index', compact('memorizations'));
     }
 
     /**

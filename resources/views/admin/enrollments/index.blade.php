@@ -20,7 +20,7 @@
                     <td>{{ $enrollment->student->name }}</td>
                     <td>{{ $enrollment->group->name }}</td>
                     <td>{{ $enrollment->enrollment_date }}</td>
-                    
+
                     @if ($enrollment->status == 'active')
                         <td><span class="badge badge-pill badge-success">{{ $enrollment->status }}</span>
                         </td>

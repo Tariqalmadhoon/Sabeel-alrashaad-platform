@@ -48,7 +48,12 @@
 
         /* بدّل تعريف .sidebar بهذا */
         .sidebar {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(
+           to bottom, 
+         #26B45A 30%,
+         #2EB560 38%,
+         #16A34A 53%,
+         #116A32 100% );
             position: fixed;
             top: 0;
             right: 0;

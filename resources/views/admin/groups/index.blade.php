@@ -14,6 +14,7 @@
         .table th {
             background-color: #169e51 !important;
             color: white;
+            border-radius: 5px
         }
 
         .badge-time {
@@ -41,6 +42,7 @@
             </button>
         </div>
     @endif
+
 
     <div class="container-fluid">
         <h1 class="h3 mb-4 text text-center fw-bold">قائمة المجموعات</h1>

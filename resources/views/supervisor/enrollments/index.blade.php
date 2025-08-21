@@ -63,12 +63,22 @@
         }
     </style>
 
+
+    @if($errors->any())
+        <div class="alert alert-danger animate__animated animate__shakeX">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="container card-container animate__animated animate__fadeIn">
 
-        {{Auth::user()->center->groups[0]->id}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h4 class="fw-bold text-muted">قائمة التسجيلات</h4>
-            <a href="{{ route('supervisor.enrollments.create') }}" class="btn btn-success">تسجيل طالب جديد</a>
+            <a href="{{ route('supervisor.enrollments.create') }}" class="btn btn-success" style="background-color: #3b823b">تسجيل طالب جديد</a>
         </div>
 
         <div class="mb-3">
