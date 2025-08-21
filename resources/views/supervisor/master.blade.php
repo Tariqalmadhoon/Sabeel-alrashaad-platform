@@ -30,6 +30,8 @@
             font-family: 'Tajawal', sans-serif;
         }
 
+
+
         .bg-gradient-green {
             background-image: linear-gradient(135deg, #3e873e, #1f4b1c);
             color: #fff;
@@ -321,7 +323,12 @@
                         <li class="nav-item d-flex align-items-center ml-auto">
                             <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
                                 <i class="fas fa-university mr-1"></i>
+                                @if (Auth::user() && Auth::user()->center)
                                 {{ Auth::user()->center->name }}
+                                @else
+                                <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
+                                @endif
+
                             </span>
                         </li>
                         <!-- Nav Item - Search Dropdown (Visible Only XS) -->

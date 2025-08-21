@@ -22,6 +22,15 @@
             @endif
 
             <div class="card-body">
+                <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+    <a href="{{ route('supervisor.users.export.excel') }}" class="btn btn-sm btn-success ml-2">
+        <i class="bi bi-file-earmark-excel"></i> تصدير Excel
+    </a>
+    <a href="{{ route('supervisor.users.export.pdf') }}" class="btn btn-sm btn-danger">
+        <i class="bi bi-filetype-pdf"></i> تصدير PDF
+    </a>
+</div>
+
                 <div class="table-responsive">
                     <div class="row mb-3">
                         <div class="col-md-6">
@@ -42,6 +51,7 @@
                                 <th>البريد الإلكتروني</th>
                                 <th>الدور</th>
                                 <th>الجنس</th>
+                                <th>رقم الهوية </th>
                                 <th>الهاتف</th>
                                 <th>تاريخ الميلاد</th>
                                 <th>التحكم</th>
@@ -59,6 +69,7 @@
                                         </span>
                                     </td>
                                     <td>{{ $user->gender ? ($user->gender == 'male' ? 'ذكر' : 'أنثى') : '-' }}</td>
+                                    <td>{{$user->identity_number}}</td>
                                     <td>{{ $user->phone ?? '-' }}</td>
                                     <td>{{ $user->birth_date ? \Carbon\Carbon::parse($user->birth_date)->format('d/m/Y') : '-' }}
                                     </td>

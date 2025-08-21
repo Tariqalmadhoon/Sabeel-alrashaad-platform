@@ -75,6 +75,13 @@ Route::group([
 
         Route::get('groups/{group}', [GroupsController::class, 'show'])->name('groups.show');
 
+
+
+
+ Route::get('users/export/excel', [UsersController::class, 'exportExcel'])->name('users.export.excel');
+Route::get('users/export/pdf', [UsersController::class, 'exportPdf'])->name('users.export.pdf');
+
+
     });
 
 });

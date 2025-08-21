@@ -15,14 +15,25 @@ class GroupsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+public function index()
+{
+    $user = Auth::user();
 
-        $centerId=Auth::user()->center->id;
-        $groups =Group::where('center_id' , $centerId)->get();
-        $supervisor =Auth::user();
-        return view('supervisor.groups.index',compact('groups' ,'supervisor'));
+    if ($user && $user->center) {
+        $centerId = $user->center->id;
+        $groups = Group::where('center_id', $centerId)->get();
+        return view('supervisor.groups.index', compact('groups', 'user'));
+    } else {
+        // إضافة رسالة في الجلسة
+        session()->flash('alert', 'لا يوجد مجموعات أو أن المستخدم الحالي لا يملك مركز');
+
+        // إعادة التوجيه إلى صفحة أخرى
+        return redirect()->route('supervisor.index');
     }
+}
+
+
+
 
     /**
      * Show the form for creating a new resource.
