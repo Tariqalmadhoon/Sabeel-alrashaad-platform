@@ -20,24 +20,28 @@
     @yield('css')
 
     <style>
-        body{font-family:'Cairo';}
+        body{font-family: 'Tajawal', sans-serif;}
       .bg-gradient-green {
           background: linear-gradient(
-           to bottom, 
+           to bottom,
          #26B45A 30%,
          #2EB560 38%,
          #16A34A 53%,
          #116A32 100% );
-        color: #4A4A4A;
+        color: white;
          }
         .btn-primary{border:none;background-color:#16A34A;}
         .btn-primary:hover{background-color:#3caa35}
         .topbar .dropdown-list .dropdown-header{background-image:linear-gradient(135deg,#1ac31a,#125d0d);border:none;}
-        .sidebar-heading{ text-transform:none; font-weight:700; font-size:.9rem; color:#4A4A4A; padding:.75rem 1rem; }
-        a {color: #4A4A4A;  }
-        a:hover {color: #323131;}
-        .nav-link:hover{color: #323131;}
-        /* RTL tweaks (بدون شرط Blade داخل <style>) */
+        .sidebar-heading{ text-transform:none; font-weight:700; font-size:.9rem; color:white; padding:.75rem 1rem; }
+        a { color: white;transition: color 0.3s;}
+        a:hover {color: rgba(255, 255, 255, 0.8);}
+        .nav-link:hover { color: rgba(255, 255, 255, 0.8);}
+        .collapse-item{color: white !important;}
+        .collapse-item:hover {background-color: rgba(255, 255, 255, 0.15) !important;}
+        .sidebar .collapse-item.active { background-color: rgba(255, 255, 255, 0.2); color: white !important;}
+        .sidebar .nav-link.active { color: white !important;}
+
         html[lang="ar"] body{direction:rtl; text-align:right;}
         html[lang="ar"] .topbar .dropdown .dropdown-menu{right:5%;}
         html[lang="ar"] .sidebar{padding:0}
@@ -58,10 +62,8 @@
 
         <!-- Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
-            <div class="sidebar-brand-icon rotate-n-15"></div>
-            <div class="sidebar-brand-text mx-1" style="color: white">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
-
-
+            <div class="sidebar-brand-icon"><img src="{{asset('assets/icon/quran.png')}}" alt="site icon" width="50" height="50"></div>
+            <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}</div>
 
         </a>
 
@@ -70,7 +72,7 @@
         <!-- Dashboard -->
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.index') }}">
-                <img src="{{asset('assets/icon/speedometer.png')}}" alt="site icon" width="40" height="40">
+                <img src="{{asset('assets/icon/speedometer.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.dashboard') }}</span>
             </a>
         </li>
@@ -83,7 +85,7 @@
         <!-- المراكز -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters" aria-expanded="false" aria-controls="collapseCenters">
-               <img src="{{asset('assets/icon/building.png')}}" alt="site icon" width="40" height="40">
+               <img src="{{asset('assets/icon/building.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.centers') }}</span>
             </a>
             <div id="collapseCenters" class="collapse" data-parent="#accordionSidebar">
@@ -97,7 +99,7 @@
         <!-- المستخدمون -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers" aria-expanded="false" aria-controls="collapseUsers">
-          <img src="{{asset('assets/icon/profile.png')}}" alt="site icon" width="40" height="40">
+          <img src="{{asset('assets/icon/profile.png')}}" alt="site icon" width="26" height="26">
 
                 <span>{{ __('admin.usermanege') }}</span>
             </a>
@@ -139,7 +141,7 @@
         <!-- المجموعات -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups" aria-expanded="false" aria-controls="collapseGroups">
-              <img src="{{asset('assets/icon/people.png')}}" alt="site icon" width="40" height="40">
+              <img src="{{asset('assets/icon/people.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.groups') }}</span>
             </a>
             <div id="collapseGroups" class="collapse" data-parent="#accordionSidebar">
@@ -153,7 +155,7 @@
         <!-- تسجيل الطلاب -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents" aria-expanded="false" aria-controls="collapseStudents">
-             <img src="{{asset('assets/icon/add-user.png')}}" alt="site icon" width="40" height="40">
+             <img src="{{asset('assets/icon/add-user.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.students') }}</span>
             </a>
             <div id="collapseStudents" class="collapse" data-parent="#accordionSidebar">
@@ -167,7 +169,7 @@
         <!-- الحضور -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
-               <img src="{{asset('assets/icon/attendant-list.png')}}" alt="site icon" width="40" height="40">
+               <img src="{{asset('assets/icon/attendant-list.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.attendance') }}</span>
             </a>
             <div id="collapseAttendance" class="collapse" data-parent="#accordionSidebar">
@@ -181,7 +183,7 @@
         <!-- التسميع -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie" aria-expanded="false" aria-controls="collapseTasmie">
-               <img src="{{asset('assets/icon/quran2.png')}}" alt="site icon" width="40" height="40">
+               <img src="{{asset('assets/icon/quran2.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.tasmie') }}</span>
             </a>
             <div id="collapseTasmie" class="collapse" data-parent="#accordionSidebar">
@@ -195,7 +197,7 @@
         <!-- المراجعة -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview" aria-expanded="false" aria-controls="collapseReview">
-                <img src="{{asset('assets/icon/documents.png')}}" alt="review icon" width="30" height="30">
+                <img src="{{asset('assets/icon/documents.png')}}" alt="review icon" width="26" height="26">
                 <span>{{ __('admin.review') }}</span>
             </a>
             <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">
@@ -235,7 +237,7 @@
         <!-- الإشعارات -->
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseNotifications" aria-expanded="false" aria-controls="collapseNotifications">
-                <img src="{{asset('assets/icon/bell.png')}}" alt="site icon" width="40" height="40">
+                <img src="{{asset('assets/icon/bell.png')}}" alt="site icon" width="26" height="26">
                 <span>{{ __('admin.notifications') }}</span>
             </a>
             <div id="collapseNotifications" class="collapse" data-parent="#accordionSidebar">
@@ -392,15 +394,15 @@
     var lang = '{{ app()->getLocale() }}';
     var languageOptions = (lang === 'ar')
         ? {
-            info: "عرض _START_ إلى _END_ من إجمالي _TOTAL_ سجل",
+            info: "عرض START إلى END من إجمالي TOTAL سجل",
             search: "بحث:",
-            lengthMenu: "عرض _MENU_ سجل",
+            lengthMenu: "عرض MENU سجل",
             paginate: { next: "التالي", previous: "السابق" }
         }
         : {
-            info: "Showing _START_ to _END_ of _TOTAL_ entries",
+            info: "Showing START to END of TOTAL entries",
             search: "Search:",
-            lengthMenu: "Show _MENU_ records",
+            lengthMenu: "Show MENU records",
             paginate: { next: "Next", previous: "Previous" }
         };
 

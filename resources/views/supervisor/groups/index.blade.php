@@ -17,7 +17,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', 'Tajawal', sans-serif;
+            font-family: 'Tajawal', sans-serif;
             background-color: #f5f7fa;
             font-size: 1.05rem;
         }

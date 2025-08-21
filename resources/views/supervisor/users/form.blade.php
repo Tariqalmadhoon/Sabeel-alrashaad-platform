@@ -66,10 +66,15 @@
 </div>
 
 <div class="form-group">
+    <label>رقم الهوية</label>
+    <input type="text" name="identity_number" class="form-control" value="{{ old('identity_number', $user->identity_number ?? '') }}">
+</div>
+
+
+<div class="form-group">
     <label>رقم الهاتف</label>
     <input type="text" name="phone" class="form-control" value="{{ old('phone', $user->phone ?? '') }}">
 </div>
-
 <div class="form-group">
     <label>العنوان</label>
     <input type="text" name="address" class="form-control" value="{{ old('address', $user->address ?? '') }}">
