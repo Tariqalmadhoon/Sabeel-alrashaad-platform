@@ -4,16 +4,22 @@ namespace App\Http\Controllers\Supervisor; // تأكد من تطابق اسم ا
 
 use App\Models\User;
 use App\Models\Center;
+use App\Exports\UsersExport;
 use Illuminate\Http\Request;
+use App\Exports\TeachersExport;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
-use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Auth;
  use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
 
 
-use App\Exports\UsersExport;
+use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
+
+use Maatwebsite\Excel\Excel as ExcelFormat;
+
+ use App\Exports\TeachersPdfExport;
+
 
 
 class UsersController extends Controller
@@ -161,21 +167,43 @@ class UsersController extends Controller
 
 
 
-    public function exportExcel()
+public function exportTeachersExcel()
 {
-    return Excel::download(new UsersExport, 'users.xlsx');
+    return Excel::download(new TeachersExport, 'teachers.xlsx');
 }
 
 
 
 
 
-public function exportPdf()
-{
-    $users = User::all(); // أو يمكنك تحديد المستخدمين حسب الحاجة
-    $pdf = PDF::loadView('pdf.users', compact('users'));
+// public function exportPdf()
+// {
+//     $users = User::all(); // أو يمكنك تحديد المستخدمين حسب الحاجة
+//     $pdf = PDF::loadView('pdf.users', compact('users'));
 
-    return $pdf->download('users.pdf');
+//     return $pdf->download('users.pdf');
+// }
+
+
+public function exportTeachersPdf()
+{
+    $centerId = auth()->user()->center_id ?? auth()->user()->center?->id;
+
+    $teachers = \App\Models\User::where('role', 'teacher') // أو 'محفظ' حسب عندك
+        ->where('center_id', $centerId)
+        ->orderBy('name')
+        ->get();
+
+    $pdf = \PDF::loadView('pdf.teachers', compact('teachers'));
+
+    // نزّل الملف
+    return $pdf->download('teachers.pdf');
+    // أو للعرض داخل المتصفح:
+    // return $pdf->inline('teachers.pdf');
 }
+
+
+
+
 
 }

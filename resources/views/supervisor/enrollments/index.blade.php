@@ -99,8 +99,8 @@
                 <tbody>
                     @foreach ($enrollments as $enrollment)
                         <tr>
-                            <td>{{ $enrollment->student->name }}</td>
-                            <td>{{ $enrollment->group->name }}</td>
+                            <td>{{  $enrollment->student?->name ?? '—' }}</td>
+                            <td>{{ $enrollment->group->name ?? '—' }}</td>
                             <td>{{ $enrollment->enrollment_date }}</td>
                             <td>{{ $enrollment->status }}</td>
                             <td>
