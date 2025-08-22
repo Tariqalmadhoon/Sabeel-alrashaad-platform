@@ -160,7 +160,13 @@
 
                 <div class="table-responsive">
                     <table class="table table-hover" id="memor-table">
-                        <h1>{{ Auth::user()->center->memorization }}</h1>
+
+                        {{-- أمثلة بديلة آمنة --}}
+<h1 class="h5">
+    مركز: {{ Auth::user()->supervisedCenter?->name ?? 'غير مُعيَّن' }}
+</h1>
+{{-- أو عدّاد التسميعات --}}
+<h1 class="h5">إجمالي التسميعات: {{ $memorizations->total() }}</h1>
                         <thead>
                             <tr>
                                 <th>#</th>

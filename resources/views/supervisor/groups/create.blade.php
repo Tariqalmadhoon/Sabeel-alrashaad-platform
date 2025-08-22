@@ -26,12 +26,22 @@
 
             <div class="form-group">
                 <label>المركز</label>
+
+                     @if ($centers->isEmpty())
+                    <select name="" class="form-control" required>
+                        <option value="" style="color: red">لايوجد مركز
+                        </option>
+
+                    </select>
+                @else
                 <select name="center_id" class="form-control" required>
                     @foreach ($centers as $center)
                         <option value="{{ $center->id }}">{{ $center->name }}</option>
                     @endforeach
                 </select>
+                 @endif
             </div>
+
 
             <div class="form-group">
                 <label>المعلم</label>
