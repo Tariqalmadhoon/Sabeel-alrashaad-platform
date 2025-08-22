@@ -67,12 +67,12 @@
 
     <div class="form-group">
         <label>الحالة</label>
-        {{-- <input type="text" name="status" class="form-control" required> --}}
         <select name="status" class="form-control" required>
             <option value="1">active</option>
             <option value="2">inactive</option>
 
         </select>
+    </div>
 
 
     <button type="submit" class="btn btn-primary">تسجيل</button>

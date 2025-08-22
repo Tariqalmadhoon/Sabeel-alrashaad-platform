@@ -20,7 +20,7 @@
                     <td>{{ $enrollment->student->name }}</td>
                     <td>{{ $enrollment->group->name }}</td>
                     <td>{{ $enrollment->enrollment_date }}</td>
-                    
+
                     @if ($enrollment->status == 'active')
                         <td><span class="badge badge-pill badge-success">{{ $enrollment->status }}</span>
                         </td>
@@ -30,9 +30,9 @@
                     @endif
                         <td>
                             <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}"
-                                class="btn btn-sm btn-primary">تعديل</a>
+                                class="btn btn-sm btn-outline-success">تعديل</a>
 
-                            <button type="button" class="btn btn-sm btn-danger" data-toggle="modal"
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
                                 data-target="#delete{{ $enrollment->id }}" title="حذف">حذف</button>
 
 

@@ -68,15 +68,13 @@ $enrollment = Enrollment::create([
 
     public function edit(Enrollment $enrollment)
     {
-        $students = User::where('role', 'student')->get();
         $groups = Group::all();
-        return view('admin.enrollments.edit', compact('enrollment', 'students', 'groups'));
+        return view('admin.enrollments.edit', compact('enrollment','groups'));
     }
 
     public function update(Request $request, Enrollment $enrollment)
     {
         $request->validate([
-            'student_id' => 'required|exists:users,id',
             'group_id' => 'required|exists:groups,id',
             'enrollment_date' => 'required|date',
             'status' => 'required|string',
