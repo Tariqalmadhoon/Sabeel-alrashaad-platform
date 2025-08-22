@@ -15,11 +15,14 @@ class EnrollmentController extends Controller
     /**
      * Display a listing of the resource.
      */
-     public function index()
-    {
-        $enrollments = Enrollment::with(['student', 'group'])->get();
-        return view('admin.enrollments.index', compact('enrollments'));
-    }
+public function index()
+{
+    $enrollments = Enrollment::with(['student','group'])->latest()->paginate(15);
+    return view('admin.enrollments.index', compact('enrollments'));
+}
+
+
+
 
     public function create()
     {

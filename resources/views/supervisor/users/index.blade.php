@@ -7,7 +7,7 @@
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h4 class="m-0 font-weight-bold">قائمة المعلمين</h4>
-                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success"  style="background-color: #377936">
+                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success" style="background-color: #377936">
                     <i class="fas fa-plus-circle"></i> إضافة معلم جديد
                 </a>
             </div>
@@ -23,13 +23,18 @@
 
             <div class="card-body">
                 <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
-    <a href="{{ route('supervisor.users.export.excel') }}" class="btn btn-sm btn-success ml-2">
-        <i class="bi bi-file-earmark-excel"></i> تصدير Excel
-    </a>
-    <a href="{{ route('supervisor.users.export.pdf') }}" class="btn btn-sm btn-danger">
-        <i class="bi bi-filetype-pdf"></i> تصدير PDF
-    </a>
-</div>
+                    <a href="{{ route('supervisor.teachers.export.excel') }}" class="btn btn-success">
+                        تصدير Excel
+                    </a>
+
+
+
+                    <a href="{{ route('supervisor.teachers.export.pdf') }}" class="btn btn-danger">
+                        تصدير PDF
+                    </a>
+
+
+                </div>
 
                 <div class="table-responsive">
                     <div class="row mb-3">
@@ -63,13 +68,12 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td>
-                                        <span
-                                            class="badge badge-primary">
+                                        <span class="badge badge-primary">
                                             {{ $user->role == 'teacher' ? 'محفظ' : 'مستخدم' }}
                                         </span>
                                     </td>
                                     <td>{{ $user->gender ? ($user->gender == 'male' ? 'ذكر' : 'أنثى') : '-' }}</td>
-                                    <td>{{$user->identity_number}}</td>
+                                    <td>{{ $user->identity_number }}</td>
                                     <td>{{ $user->phone ?? '-' }}</td>
                                     <td>{{ $user->birth_date ? \Carbon\Carbon::parse($user->birth_date)->format('d/m/Y') : '-' }}
                                     </td>
@@ -93,7 +97,7 @@
                                         </div>
                                     </td>
                                 </tr>
-                                  <!-- delete_modal_User -->
+                                <!-- delete_modal_User -->
                                 <div class="modal fade" id="delete{{ $user->id }}" tabindex="-1" role="dialog"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog" role="document">
@@ -112,8 +116,8 @@
                                                     @method('DELETE')
                                                     <div class="modal-body">
                                                         <p>هل انت متاكد من عملية الحذف ؟</p><br>
-                                                        <input class="form-control"
-                                                            type="text" value="{{ $user->name }}" readonly>
+                                                        <input class="form-control" type="text"
+                                                            value="{{ $user->name }}" readonly>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"
