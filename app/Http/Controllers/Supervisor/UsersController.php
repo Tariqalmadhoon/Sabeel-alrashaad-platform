@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 use Maatwebsite\Excel\Facades\Excel;
-use Barryvdh\DomPDF\Facade\Pdf;
+ use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
+
 
 use App\Exports\UsersExport;
 

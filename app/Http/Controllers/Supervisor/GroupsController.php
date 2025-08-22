@@ -19,18 +19,22 @@ public function index()
 {
     $user = Auth::user();
 
-    if ($user && $user->center) {
-        $centerId = $user->center->id;
-        $groups = Group::where('center_id', $centerId)->get();
-        return view('supervisor.groups.index', compact('groups', 'user'));
-    } else {
-        // إضافة رسالة في الجلسة
-        session()->flash('alert', 'لا يوجد مجموعات أو أن المستخدم الحالي لا يملك مركز');
+    // التحقق من وجود مركز للمستخدم
+    $centerId = optional($user->center)->id;
 
-        // إعادة التوجيه إلى صفحة أخرى
-        return redirect()->route('supervisor.index');
+    if ($centerId) {
+        // إذا كان للمستخدم مركز، استرجاع المجموعات التي تنتمي إلى هذا المركز
+        $groups = Group::where('center_id', $centerId)->get();
+    } else {
+        // إذا لم يكن للمستخدم مركز، عرض صفحة المجموعات الفارغة مع رسالة تنبيه
+        $groups = []; // المجموعات ستكون فارغة هنا
+        // session()->flash('alert', 'لا يمكنك عرض المجموعات لأنك لا تمتلك مركزًا مرتبطًا بحسابك.');
     }
+
+    // عرض الصفحة سواء كانت المجموعات موجودة أم لا
+    return view('supervisor.groups.index', compact('groups', 'user'));
 }
+
 
 
 
