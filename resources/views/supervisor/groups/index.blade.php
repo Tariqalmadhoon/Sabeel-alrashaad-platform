@@ -167,6 +167,20 @@
         <div class="card mx-lg-4 mx-2 animate__animated animate__fadeInUp">
             <div class="card-body">
 
+                       <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+                    <a href="{{ route('supervisor.groups.export.excel') }}" class="btn btn-success">
+                        تصدير Excel
+                    </a>
+
+
+
+                    <a href="{{ route('supervisor.groups.export.pdf') }}" class="btn btn-danger">
+                        تصدير PDF
+                    </a>
+
+
+                </div>
+
                 <div class="table-wrap">
                     <table class="table table-hover" id="datatable">
                         <thead>

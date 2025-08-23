@@ -83,14 +83,35 @@ Route::get('users/export/pdf', [UsersController::class, 'exportPdf'])->name('use
 
 
 
+
+//Teachers pdf & excel
     Route::get('/teachers/export/excel',
         [UsersController::class, 'exportTeachersExcel']
     )->name('teachers.export.excel');
 
     Route::get('/teachers/export/pdf',
     [App\Http\Controllers\Supervisor\UsersController::class, 'exportTeachersPdf']
-)->name('teachers.export.pdf');
+    )->name('teachers.export.pdf');
+
+
+
+
+    //Groups pdf & excel
+           Route::get('/groups/export/excel',
+        [GroupsController::class, 'exportGroupsExcel']
+    )->name('groups.export.excel');
+
+    Route::get('/groups/export/pdf',
+    [App\Http\Controllers\Supervisor\GroupsController::class, 'exportGroupsPdf']
+    )->name('groups.export.pdf');
+
+
+
 
     });
+
+
+
+
 
 });

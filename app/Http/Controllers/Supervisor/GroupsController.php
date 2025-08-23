@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Supervisor;
 
-use App\Http\Controllers\Controller;
-use App\Models\Group;
 use App\Models\User;
+use App\Models\Group;
 use App\Models\Center;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+ use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
+
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\GroupsExportSupervisor;
 
 
 class GroupsController extends Controller
@@ -190,4 +194,52 @@ public function update(Request $request, string $id)
 
 
     }
+
+
+
+
+
+
+
+public function exportGroupsExcel()
+{
+    $user = Auth::user();
+
+    // التحقق من وجود مركز للمستخدم
+    $centerId = optional($user->center)->id;
+
+    if ($centerId) {
+        // إذا كان للمستخدم مركز، استرجاع المجموعات التي تنتمي إلى هذا المركز
+        $groups = Group::where('center_id', $centerId)->get();
+    } else {
+        $groups = [];
+    }
+
+    // تمرير المجموعات إلى الكلاس وتصديرها
+    return Excel::download(new GroupsExportSupervisor($groups), 'supervisorGroups.xlsx');
+}
+
+
+
+
+public function exportGroupsPdf()
+{
+    $centerId = auth()->user()->center_id ?? auth()->user()->center?->id;
+
+    // استرجاع المجموعات التي تخص المركز
+    $groups = \App\Models\Group::where('center_id', $centerId)
+        ->with(['teacher', 'center']) // تحميل المعلم والمركز مع البيانات
+        ->orderBy('name')
+        ->get();
+
+    // تحميل الـ view وتصدير الـ PDF
+    $pdf = \PDF::loadView('pdf.groups', compact('groups'));
+
+    // تنزيل الملف
+    return $pdf->download('groupsSupervisor.pdf');
+    // أو للعرض داخل المتصفح:
+    // return $pdf->inline('groups.pdf');
+}
+
+
 }
