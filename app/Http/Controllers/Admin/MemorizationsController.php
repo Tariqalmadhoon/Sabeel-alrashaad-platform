@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\MemorizationsExport;
 use App\Http\Controllers\Controller;
 use App\Models\Memorization;
 use App\Models\User;
+use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
 
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class MemorizationsController extends Controller
 {
@@ -124,5 +127,20 @@ class MemorizationsController extends Controller
         return redirect()->route('admin.memorizations.index')->with('danger', 'تم حذف التسميع بنجاح.');
 
     }
-    
+    public function exportExcel()
+{
+    return Excel::download(new MemorizationsExport, 'memorizations.xlsx');
+}
+public function exportPdf()
+{
+    $memorizations = Memorization::with(['student', 'teacher'])->get();
+
+    $pdf = PDF::loadView('pdf.memorizations', compact('memorizations'));
+
+
+    return $pdf->download('memorizations.pdf');
+
+}
+
+
 }

@@ -75,6 +75,8 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
 
      Route::get('groups/export/excel', [GroupsController::class, 'exportExcel'])->name('groups.export.excel');
     Route::get('groups/export/pdf',   [GroupsController::class, 'exportPdf'])->name('groups.export.pdf');
+     Route::get('memorizations/export/excel', [MemorizationsController::class, 'exportExcel'])->name('memorizations.export.excel');
+    Route::get('memorizations/export/pdf',   [MemorizationsController::class, 'exportPdf'])->name('memorizations.export.pdf');
 
 
 
