@@ -44,6 +44,15 @@
 
         <div class="card border-success shadow">
             <div class="card-body">
+                   <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+
+                <a href="{{ route('admin.memorizations.export.excel') }}" class="btn btn-sm btn-success ml-2">
+                    <i class="bi bi-file-earmark-excel"></i> تصدير Excel
+                </a>
+                <a href="{{ route('admin.memorizations.export.pdf') }}" class="btn btn-sm btn-danger">
+                    <i class="bi bi-filetype-pdf"></i> تصدير PDF
+                </a>
+                </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-hover m-0 text-center" id="datatable">
                         <thead>

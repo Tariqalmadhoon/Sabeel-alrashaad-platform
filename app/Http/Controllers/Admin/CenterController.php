@@ -93,14 +93,13 @@ $center->save();
 
 public function exportPdf()
 {
-    $centers = \App\Models\Center::with('supervisor')->get();
+    $centers = Center::with('supervisor')->get();
 
     $pdf = PDF::loadView('pdf.centers', compact('centers'));
 
-    // نزّل الملف
+
     return $pdf->download('centers.pdf');
-    // أو للعرض داخل المتصفح:
-    // return $pdf->inline('centers.pdf');
+
 }
 
 public function exportExcel()
