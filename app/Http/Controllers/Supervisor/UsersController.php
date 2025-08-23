@@ -12,11 +12,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
  use niklasravnsborg\LaravelPdf\Facades\Pdf as PDF;
 
-
-use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Hash;
 
-use Maatwebsite\Excel\Excel as ExcelFormat;
+
 
  use App\Exports\TeachersPdfExport;
 
@@ -174,15 +173,6 @@ public function exportTeachersExcel()
 
 
 
-
-
-// public function exportPdf()
-// {
-//     $users = User::all(); // أو يمكنك تحديد المستخدمين حسب الحاجة
-//     $pdf = PDF::loadView('pdf.users', compact('users'));
-
-//     return $pdf->download('users.pdf');
-// }
 
 
 public function exportTeachersPdf()
