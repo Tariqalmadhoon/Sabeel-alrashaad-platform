@@ -5,13 +5,13 @@
 @section('content')
 
     <div class="container">
-        @if($errors->any())
-    <div class="alert alert-danger">
-        @foreach ($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
         <h2>إضافة مركز تحفيظ</h2>
         <form method="POST" action="{{ route('admin.centers.store') }}">
@@ -24,7 +24,7 @@
 
             <div class="form-group">
                 <label>المشرف المسؤول عن المركز</label>
-                <select name="supervisor_id" class="form-control" >
+                <select name="supervisor_id" class="form-control">
                     <option value="">اختر مشرفاً</option>
                     @foreach ($supervisors as $supervisor)
                         <option value="{{ $supervisor->id }}">{{ $supervisor->name }}</option>

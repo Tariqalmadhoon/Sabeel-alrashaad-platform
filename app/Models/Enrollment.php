@@ -26,6 +26,12 @@ public function group()
     return $this->belongsTo(\App\Models\Group::class, 'group_id');
 }
 
+    // علاقة الطالب مع الحضور
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class, 'student_id');
+    }
+
 
 
 }

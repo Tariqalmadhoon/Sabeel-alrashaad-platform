@@ -161,7 +161,6 @@
             <div id="collapseStudents" class="collapse" data-parent="#accordionSidebar">
                 <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.enrollments.index') }}">{{ __('admin.student_list') }}</a>
-                    <a class="collapse-item" href="{{ route('admin.enrollments.create') }}">{{ __('admin.add_student') }}</a>
                 </div>
             </div>
         </li>
@@ -175,7 +174,6 @@
             <div id="collapseAttendance" class="collapse" data-parent="#accordionSidebar">
                 <div class=" py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('admin.attendances.index') }}">{{ __('admin.attendance_log') }}</a>
-                    <a class="collapse-item" href="{{ route('admin.attendances.create') }}">{{ __('admin.add_attendance') }}</a>
                 </div>
             </div>
         </li>

@@ -1,10 +1,7 @@
 <div class="form-group">
     <label>الطالب</label>
-    <select name="student_id" class="form-control" required>
-        @foreach($students as $student)
-            <option value="{{ $student->id }}" {{ isset($enrollment) && $enrollment->student_id == $student->id ? 'selected' : '' }}>{{ $student->name }}</option>
-        @endforeach
-    </select>
+    <input type="text" class="form-control" value="{{ $enrollment->student->name  }}" readonly>
+
 </div>
 
 <div class="form-group">
@@ -23,7 +20,12 @@
 
 <div class="form-group">
     <label>الحالة</label>
-    <input type="text" name="status" class="form-control" value="{{ $enrollment->status ?? old('status') }}" required>
+    <select name="status" class="form-control" required>
+        <option value="" disabled selected>{{ $enrollment->status }}</option>
+            <option value="1">active</option>
+            <option value="2">inactive</option>
+
+        </select>
 </div>
 
 <button type="submit" class="btn btn-primary">حفظ</button>

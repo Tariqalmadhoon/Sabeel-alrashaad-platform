@@ -14,7 +14,7 @@ class Center extends Model
     // علاقة المركز مع المجموعات
     public function groups()
     {
-        return $this->hasMany(Group::class);
+        return $this->hasMany(Group::class, 'center_id');
     }
 
     public function supervisor()

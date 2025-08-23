@@ -21,7 +21,7 @@ return new class extends Migration
     $table->enum('status', ['new', 'memorized', 'review'])->default('new');
     $table->text('notes')->nullable();
     $table->date('date');
-    $table->integer('evaluation')->nullable(); // تقييم من 1 إلى 5
+    $table->enum('evaluation',['good', 'verygood', 'excellent', 'weak'])->nullable(); // تقييم من 1 إلى 10
     $table->timestamps();
 });
     }

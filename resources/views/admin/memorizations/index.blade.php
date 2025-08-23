@@ -22,6 +22,22 @@
         }
     </style>
 
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show text-center mt-3" role="alert">
+            {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
+    @if (session('danger'))
+        <div class="alert alert-danger alert-dismissible fade show text-center mt-3" role="alert">
+            {{ session('danger') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
     <div class="container-fluid">
         <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة التسميع</h1>
 
@@ -89,7 +105,7 @@
                                                     @method('DELETE')
                                                     <div class="modal-body">
                                                         <p>هل انت متاكد من عملية الحذف ؟</p><br>
-                                                        
+
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"

@@ -47,7 +47,7 @@ public function create()
 
 $center = new Center();
 $center->name = $request->name;
-$center->supervisor_id = $request->supervisor_id; // ✅ هذا هو العمود الصح
+$center->supervisor_id = $request->supervisor_id;
 $center->location = $request->location;
 $center->description = $request->description;
 $center->contact_phone = $request->contact_phone;
