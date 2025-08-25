@@ -85,7 +85,14 @@ if ($validated['role'] === 'teacher') {
     public function edit($id)
     {
         $user = User::findOrFail($id);
-        return view('admin.users.edit', compact('user'));
+          $roles = [
+    'admin' => 'مشرف عام',
+    'supervisor' => 'مشرف مركز',
+    'teacher' => 'معلم',
+    'student' => 'طالب',
+];
+$centers=Center::all();
+        return view('admin.users.edit', compact('user','roles' , 'centers'));
     }
 
     public function update(Request $request, $id)

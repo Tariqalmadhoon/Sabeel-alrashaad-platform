@@ -32,32 +32,32 @@ public function create()
     return view('admin.centers.create', compact('supervisors'));
 }
 
-    public function store(Request $request)
-    {
-        // dd($request->all());
-     $request->validate([
-    'name' => 'required',
-    'supervisor_id' => 'required|exists:users,id',
-    'location' => 'required|string|max:255',
-    'contact_phone' => 'required|string|max:10',
-    'opening_time' => 'required|date_format:H:i',
-    'closing_time' => 'required|date_format:H:i|after:opening_time',
-    'contact_email' => 'required|email|max:255|unique:centers,contact_email',
-]);
+        public function store(Request $request)
+        {
+            // dd($request->all());
+        $request->validate([
+        'name' => 'required',
+        'supervisor_id' => 'required|exists:users,id',
+        'location' => 'required|string|max:255',
+        'contact_phone' => 'required|string|max:10',
+        'opening_time' => 'required|date_format:H:i',
+        'closing_time' => 'required|date_format:H:i|after:opening_time',
+        'contact_email' => 'required|email|max:255|unique:centers,contact_email',
+    ]);
 
-$center = new Center();
-$center->name = $request->name;
-$center->supervisor_id = $request->supervisor_id;
-$center->location = $request->location;
-$center->description = $request->description;
-$center->contact_phone = $request->contact_phone;
-$center->contact_email = $request->contact_email;
-$center->opening_time = $request->opening_time;
-$center->closing_time = $request->closing_time;
-$center->save();
+    $center = new Center();
+    $center->name = $request->name;
+    $center->supervisor_id = $request->supervisor_id; // ✅ هذا هو العمود الصح
+    $center->location = $request->location;
+    $center->description = $request->description;
+    $center->contact_phone = $request->contact_phone;
+    $center->contact_email = $request->contact_email;
+    $center->opening_time = $request->opening_time;
+    $center->closing_time = $request->closing_time;
+    $center->save();
 
-        return redirect()->route('admin.centers.index')->with('success', 'تمت إضافة المركز بنجاح');
-    }
+            return redirect()->route('admin.centers.index')->with('success', 'تمت إضافة المركز بنجاح');
+        }
 
 
 
@@ -93,13 +93,14 @@ $center->save();
 
 public function exportPdf()
 {
-    $centers = Center::with('supervisor')->get();
+    $centers = \App\Models\Center::with('supervisor')->get();
 
     $pdf = PDF::loadView('pdf.centers', compact('centers'));
 
-
+    // نزّل الملف
     return $pdf->download('centers.pdf');
-
+    // أو للعرض داخل المتصفح:
+    // return $pdf->inline('centers.pdf');
 }
 
 public function exportExcel()
