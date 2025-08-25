@@ -28,18 +28,18 @@ class Memorization extends Model
 
 
 
-    public function scopeForSupervisor(Builder $q, int $supervisorId): Builder
-{
-    return $q->where(function ($w) use ($supervisorId) {
-        // عبر الطالب المسجّل في جروبات مركز يشرف عليه هذا المشرف
-        $w->whereHas('student.groupsAsStudent.center', function ($c) use ($supervisorId) {
-            $c->where('supervisor_id', $supervisorId);
-        })
-        // أو عبر المعلّم الذي يدرّس في جروبات هذا المركز
-        ->orWhereHas('teacher.groupsAsTeacher.center', function ($c) use ($supervisorId) {
-            $c->where('supervisor_id', $supervisorId);
+        public function scopeForSupervisor(Builder $q, int $supervisorId): Builder
+    {
+        return $q->where(function ($w) use ($supervisorId) {
+            // عبر الطالب المسجّل في جروبات مركز يشرف عليه هذا المشرف
+            $w->whereHas('student.groupsAsStudent.center', function ($c) use ($supervisorId) {
+                $c->where('supervisor_id', $supervisorId);
+            })
+            // أو عبر المعلّم الذي يدرّس في جروبات هذا المركز
+            ->orWhereHas('teacher.groupsAsTeacher.center', function ($c) use ($supervisorId) {
+                $c->where('supervisor_id', $supervisorId);
+            });
         });
-    });
-}
+    }
 
 }
