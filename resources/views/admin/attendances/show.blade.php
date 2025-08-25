@@ -101,7 +101,7 @@
                                 </label>
 
                                 <label class="ml-4 block text-gray-500 font-semibold">
-                                    <input name="attendences[{{ $student->istudent_id }}]" class="leading-tight" type="radio"
+                                    <input name="attendences[{{ $student->student_id }}]" class="leading-tight" type="radio"
                                         value="absent">
                                     <span class="text-danger">غياب</span>
                                 </label>
