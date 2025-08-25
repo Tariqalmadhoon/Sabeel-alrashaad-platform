@@ -78,6 +78,7 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
      Route::get('memorizations/export/excel', [MemorizationsController::class, 'exportExcel'])->name('memorizations.export.excel');
     Route::get('memorizations/export/pdf',   [MemorizationsController::class, 'exportPdf'])->name('memorizations.export.pdf');
 
+    Route::get('teachers',[AdminController::class, 'getTeachers'])->name('getTeachers');
 
 
     });

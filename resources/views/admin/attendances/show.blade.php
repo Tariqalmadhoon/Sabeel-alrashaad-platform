@@ -75,39 +75,39 @@
 
                             @if (isset($student->attendances()->where('date', date('Y-m-d'))->first()->student_id))
                                 <label class="block text-gray-500 font-semibold sm:border-r sm:pr-4">
-                                    <input name="attendences[{{ $student->id }}]" disabled
+                                    <input name="attendences[{{ $student->student_id }}]" disabled
                                         {{ $student->attendances()->first()->status === 'present' ? 'checked' : '' }}
                                         class="leading-tight" type="radio" value="present">
                                     <span class="text-success">حضور</span>
                                 </label>
 
                                 <label class="ml-4 block text-gray-500 font-semibold">
-                                    <input name="attendences[{{ $student->id }}]" disabled
+                                    <input name="attendences[{{ $student->student_id }}]" disabled
                                         {{ $student->attendances()->first()->status === 'absent' ? 'checked' : '' }}
                                         class="leading-tight" type="radio" value="absent">
                                     <span class="text-danger">غياب</span>
                                 </label>
                                 <label class="ml-4 block text-gray-500 font-semibold">
-                                    <input name="attendences[{{ $student->id }}]" disabled
+                                    <input name="attendences[{{ $student->student_id }}]" disabled
                                         {{ $student->attendances()->first()->status === 'excused' ? 'checked' : '' }}
                                         class="leading-tight" type="radio" value="excused">
                                     <span class="text-warning">تأخير</span>
                                 </label>
                             @else
                                 <label class="block text-gray-500 font-semibold sm:border-r sm:pr-4">
-                                    <input name="attendences[{{ $student->id }}]" class="leading-tight" type="radio"
+                                    <input name="attendences[{{ $student->student_id }}]" class="leading-tight" type="radio"
                                         value="present">
                                     <span class="text-success">حضور</span>
                                 </label>
 
                                 <label class="ml-4 block text-gray-500 font-semibold">
-                                    <input name="attendences[{{ $student->id }}]" class="leading-tight" type="radio"
+                                    <input name="attendences[{{ $student->student_id }}]" class="leading-tight" type="radio"
                                         value="absent">
                                     <span class="text-danger">غياب</span>
                                 </label>
 
                                 <label class="ml-4 block text-gray-500 font-semibold">
-                                    <input name="attendences[{{ $student->id }}]" class="leading-tight" type="radio"
+                                    <input name="attendences[{{ $student->student_id }}]" class="leading-tight" type="radio"
                                         value="excused">
                                     <span class="text-warning">تأخير</span>
                                 </label>
