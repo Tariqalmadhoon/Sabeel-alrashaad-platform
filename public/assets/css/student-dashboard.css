@@ -1,0 +1,77 @@
+:root{
+  --primary-color:#26B45A;
+  --secondary-color:#116A32;
+  --accent-color:#c8e6c9;
+  --sidebar-width:280px;
+  --transition-speed:.3s;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  background-color:#f8fafc;
+  font-family:'Tajawal',sans-serif;
+  color:#333;
+  overflow-x:hidden;
+}
+
+/* Sidebar */
+.sidebar{
+  background:linear-gradient(180deg,var(--primary-color) 0%,#2EB560 35%,#16A34A 65%,var(--secondary-color) 100%);
+  position:fixed; top:0; right:0; bottom:0; width:var(--sidebar-width);
+  color:#fff; box-shadow:2px 0 10px rgba(0,0,0,.08);
+  transition:transform var(--transition-speed) ease, width var(--transition-speed) ease;
+  z-index:1000; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+.sidebar .logo-container{ text-align:right }
+.sidebar .nav-link{
+  color:#fff; border-radius:10px; margin-bottom:6px; padding:.65rem .9rem;
+  transition:background var(--transition-speed) ease, color var(--transition-speed) ease;
+  display:flex; align-items:center;
+}
+.sidebar .nav-link i{ width:22px; text-align:center; margin-left:.5rem }
+.sidebar .nav-link:hover, .sidebar .nav-link.active{
+  background:rgba(255,255,255,.9); color:#14532d;
+}
+.sidebar .badge{ float:left }
+
+/* Sidebar collapsed (للموبايل) */
+.sidebar-collapsed{ transform:translateX(100%) }
+.sidebar.show{ transform:translateX(0) }
+
+/* Main content */
+.main-content{
+  margin-right:var(--sidebar-width);
+  transition:margin var(--transition-speed) ease;
+}
+
+/* Navbar */
+.navbar{ box-shadow:0 2px 8px rgba(0,0,0,.06); }
+.img-profile{ width:40px; height:40px; object-fit:cover; border:2px solid var(--accent-color) }
+.notification-badge{
+  position:absolute; top:-6px; right:-6px; font-size:11px; background:#ff4757; color:#fff;
+  border-radius:999px; min-width:18px; height:18px; display:flex; align-items:center; justify-content:center;
+}
+
+/* Cards */
+.dashboard-card{
+  border-radius:14px; padding:20px; color:#fff;
+  background:linear-gradient(135deg,var(--primary-color), var(--secondary-color));
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+.dashboard-card .card-title{ color:#fff; }
+
+/* Progress */
+.progress-bar-container .progress{ height:12px; background:#e9ecef; border-radius:999px; overflow:hidden }
+.progress-bar-container .progress-bar{ background:#0ea5a5 } /* لون ثانوي خفيف */
+
+/* Messages */
+.message-list .msg-snippet{ line-height:1.5 }
+.message-list .list-group-item{ border-color:#f1f5f9 }
+
+/* Responsive */
+@media (max-width: 992px){
+  .main-content{ margin-right:0 }
+  .sidebar{ transform:translateX(100%); width:80vw; max-width:320px }
+  .sidebar.show{ transform:translateX(0) }
+}

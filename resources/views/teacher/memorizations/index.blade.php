@@ -40,7 +40,7 @@
                             <td>{{ $record->from_verse }}</td>
                             <td>{{ $record->to_verse }}</td>
                             <td>{{ $record->status == 'new' ? 'جديد' : 'محفوظ' }}</td>
-                            <td>{{ $record->evaluation }}</td>
+                            <td>{{ $record->evaluation_label }}</td>
                             <td>{{ $record->notes }}</td>
                             <td>{{ \Carbon\Carbon::parse($record->date)->format('Y-m-d') }}</td>
                             <td>{{ \Carbon\Carbon::parse($record->date)->translatedFormat('l') }}</td>

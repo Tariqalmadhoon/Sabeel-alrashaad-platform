@@ -5,7 +5,7 @@
 
 @section('content')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  
+
     <div class="row">
         <div class="col-xl-3 col-lg-6 col-md-6 mb-30">
             <div class="card card-statistics h-100">

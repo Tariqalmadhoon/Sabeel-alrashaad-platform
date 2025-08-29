@@ -13,6 +13,29 @@ class Memorization extends Model
         'status', 'notes', 'date', 'evaluation'
     ];
 
+
+
+
+    public const EVALUATION_LABELS = [
+        'excellent' => 'ممتاز',
+        'verygood'  => 'جيد جدًا',
+        'good'      => 'جيد',
+        'acceptable'=> 'مقبول',
+        'weak'      => 'ضعيف',
+    ];
+
+
+
+
+      // Accessor لعرض النص العربي
+    public function getEvaluationLabelAttribute(): string
+    {
+        return self::EVALUATION_LABELS[$this->evaluation] ?? $this->evaluation;
+    }
+
+
+
+
     // علاقة الحفظ مع الطالب
     public function student()
     {
