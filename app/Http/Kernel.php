@@ -76,6 +76,8 @@ class Kernel extends HttpKernel
         'is_admin' =>  isAdmin::class ,
         'is_teacher' => \App\Http\Middleware\Is_Teacher::class,
         'is_supervisor' => \App\Http\Middleware\Is_Supervisor::class,
+        'is_student' => \App\Http\Middleware\IsStudent::class,
+
 
 
 

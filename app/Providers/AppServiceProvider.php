@@ -38,6 +38,11 @@ class AppServiceProvider extends ServiceProvider
     });
 
 
+      View::composer('student.*' ,function($view){
+        $student=auth()->user();
+        $view->with('student' ,$student);
+    });
+
 
 
     }
