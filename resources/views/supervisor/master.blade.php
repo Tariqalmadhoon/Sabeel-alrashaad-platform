@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -120,11 +122,24 @@
 
 <body id="page-top">
 
+    {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
+    <script>
+  window.CURRENT_USER_ID = {{ auth()->id() }};
+</script>
+
+
+
+
+
+
     <!-- Page Wrapper -->
     <div id="wrapper">
 
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-green sidebar sidebar-dark accordion" id="accordionSidebar">
+
+
+
 
              <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
@@ -394,6 +409,23 @@
                                 <a class="dropdown-item text-center small text-gray-500" href="#">X</a>
                             </div>
                         </li>
+
+
+                                      <li style="background-color: black" class="nav-item">
+                <a   class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}"> {{-- بدّل prefix حسب اللوحة --}}
+                    <i class="fas fa-comments"></i>
+                    @if (($chat_unread ?? 0) > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ $chat_unread }}
+                        </span>
+                    @endif
+                </a>
+            </li>
+
+
+
+
+
 
 
                         <!-- Nav Item - Alerts -->

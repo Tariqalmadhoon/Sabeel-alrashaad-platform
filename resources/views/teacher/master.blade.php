@@ -49,7 +49,7 @@
         /* بدّل تعريف .sidebar بهذا */
         .sidebar {
             background: linear-gradient(
-           to bottom, 
+           to bottom,
          #26B45A 30%,
          #2EB560 38%,
          #16A34A 53%,
@@ -175,6 +175,9 @@
 </head>
 
 <body>
+
+
+
 
     <!-- Sidebar -->
     @include('teacher.sidebar')

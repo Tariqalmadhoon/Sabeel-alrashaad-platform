@@ -55,6 +55,7 @@ class EnrollmentController extends Controller
         return view('supervisor.enrollments.create', compact('groups'));
     }
 
+
     /**
      * Store a newly created resource in storage.
      */

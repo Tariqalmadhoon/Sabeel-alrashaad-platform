@@ -28,7 +28,10 @@ return [
     'review_schedule'=> 'Review Schedule',
     'evaluation_results' => 'Evaluation Results',
     'notification_box' => 'Notification Box',
-    'out'              => 'Log Out'
+    'out'              => 'Log Out',
+    'channels' => 'channels_management',
+    'channel_list'     => 'channel List',
+
 
 
 ];

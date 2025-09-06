@@ -12,6 +12,11 @@ use App\Http\Controllers\Teacher\MemorizationController;
 use App\Http\Controllers\Teacher\ProfileController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
+
+
+use App\Http\Controllers\Chat\ConversationController as ChatConv;
+use App\Http\Controllers\Chat\MessageController as ChatMsg;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -70,6 +75,21 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::resource('revisions', RevisionController::class);
         Route::resource('evaluations', EvaluationController::class);
         Route::resource('remote-sessions', RemoteSessionController::class);
+
+
+
+
+
+
+
+
+
+
+Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');
+Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show');
+Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
+Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
+
 
 
 
