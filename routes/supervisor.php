@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Supervisor\RemoteSessionController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Supervisor\GroupsController;
@@ -73,6 +74,7 @@ Route::group([
 
         Route::resource('attendances', AttendanceController::class);
         Route::resource('evaluations', EvaluationController::class);
+        Route::resource('remote-sessions', RemoteSessionController::class);
 
 
 

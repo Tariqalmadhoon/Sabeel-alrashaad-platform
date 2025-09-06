@@ -274,6 +274,13 @@
                     </div>
                 </div>
             </li>
+            {{-- Nav Item - جلسات عن بعد --}}
+              <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center"
+             href="{{ route('supervisor.remote-sessions.index') }}">
+            <i class="fas fa-video me-2"></i><span>{{ __('supervisor.session') }}</span>
+          </a>
+        </li>
 
             <!-- Nav Item - التقييمات -->
             <li class="nav-item">
