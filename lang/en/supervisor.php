@@ -12,6 +12,7 @@ return [
     'attendance'     => 'Attendance',
     'tasmie'         => 'Tasmie',
     'review'         => 'Review',
+    'session'       => 'session',
     'evaluation'     => 'Evaluations',
     'notifications'  => 'Notifications',
     'center_list'    => 'Center List',
@@ -25,7 +26,7 @@ return [
     'tasmie_list'    => 'Tasmie List',
     'add_tasmie'     => 'Add Tasmie',
     'review_add'     => 'Add Review',
-    'review_schedule'=> 'Review Schedule',
+    'review_schedule' => 'Review Schedule',
     'evaluation_results' => 'Evaluation Results',
     'notification_box' => 'Notification Box',
     'out'              => 'Log Out'
