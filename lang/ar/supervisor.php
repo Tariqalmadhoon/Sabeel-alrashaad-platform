@@ -12,6 +12,7 @@ return [
     'attendance'     => 'الحضور',
     'tasmie'         => 'التسميع',
     'review'         => 'المراجعة',
+    'session'       =>'جلسات عن بعد',
     'evaluation'     => 'التقييمات',
     'notifications'  => 'الإشعارات',
     'center_list'    => 'قائمة المراكز',
