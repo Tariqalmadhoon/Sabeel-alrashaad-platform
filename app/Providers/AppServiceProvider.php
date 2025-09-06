@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Conversation;
 use Illuminate\Support\Facades\View;
+use App\Models\ConversationParticipant;
+use Illuminate\Support\ServiceProvider;
 
 
 class AppServiceProvider extends ServiceProvider
@@ -43,6 +45,36 @@ class AppServiceProvider extends ServiceProvider
         $view->with('student' ,$student);
     });
 
+
+
+
+      View::composer('student.*' ,function($view){
+
+    $convs = Conversation::forUser(auth()->id())
+        ->with(['participants.user:id,name', 'messages' => fn($q) => $q->latest()->limit(1)])
+        ->latest()
+        ->get();
+
+        $view->with('convs' ,$convs);
+    });
+
+
+
+
+
+     View::composer('*', function ($view) {
+        if (!auth()->check()) return;
+      $unread = ConversationParticipant::query()
+    ->where('conversation_participants.user_id', auth()->id())
+    ->leftJoin('messages', 'messages.conversation_id', '=', 'conversation_participants.conversation_id')
+    ->where(function ($q) {
+        $q->whereColumn('messages.created_at', '>', 'conversation_participants.last_read_at')
+          ->orWhereNull('conversation_participants.last_read_at');
+    })
+    ->count('messages.id');
+
+        $view->with('chat_unread', $unread);
+    });
 
 
     }

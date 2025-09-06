@@ -28,6 +28,8 @@ return [
     'review_schedule'=> 'جدول المراجعة',
     'evaluation_results' => 'نتائج التقييم',
     'notification_box' => 'صندوق الإشعارات',
-    'out'              => 'تسجيل الخروح'
+    'out'              => 'تسجيل الخروح',
+    'channels' => 'ادارة القنوات',
+    'channel_list'     => 'قائمة القنوات ',
 
 ];
