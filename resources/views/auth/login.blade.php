@@ -24,12 +24,12 @@
             align-items: center;
         }
 
-        /* إضافة أنيميشين للنصوص والصورة عند تحميل الصفحة */
+        
         @keyframes fadeIn {
             0% {
                 opacity: 0;
                 transform: translateY(30px);
-                /* تجعل العناصر تبدأ من الأسفل */
+              
             }
 
             100% {
@@ -38,25 +38,22 @@
             }
         }
 
-        /* إضافة تأثير zoom out للصورة */
+        
         @keyframes zoomOut {
             0% {
                 transform: scale(1.2);
-                /* تبدأ الصورة أكبر */
+           
             }
 
             100% {
                 transform: scale(1);
-                /* تعود الصورة إلى حجمها الطبيعي */
             }
         }
 
         .modal {
             opacity: 0;
             animation: fadeIn 0.2s ease-out forwards;
-            /* تأثير fade-in مع حركة */
             animation-delay: 0.2s;
-            /* تأخير بسيط */
         }
 
         .modal-container {
@@ -71,7 +68,6 @@
             background: #fff;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
             transform: scale(0.95);
-            /* يجعل العناصر تظهر بشكل أصغر قليلاً */
             animation: fadeIn 1.2s ease-out forwards;
         }
 
@@ -85,7 +81,6 @@
             animation: fadeIn 1s ease-out forwards;
             opacity: 0;
             animation-delay: 0.3s;
-            /* تأخير بسيط */
         }
 
         .modal-title {
@@ -133,7 +128,9 @@
             text-decoration: none;
             font-size: 15px;
         }
-
+         .modal-buttons a:hover {
+            text-decoration: underline;
+        }
         .sign-up {
             margin-top: 60px;
             font-size: 14px;
@@ -160,8 +157,9 @@
         }
 
         .input-button:hover {
-            background: #63b364;
-        }
+          transform: translateY(-3px);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                 }
 
         .input-block {
             position: relative;
