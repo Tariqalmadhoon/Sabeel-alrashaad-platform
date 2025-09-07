@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -124,8 +122,8 @@
 
     {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
     <script>
-  window.CURRENT_USER_ID = {{ auth()->id() }};
-</script>
+        window.CURRENT_USER_ID = {{ auth()->id() }};
+    </script>
 
 
 
@@ -141,7 +139,7 @@
 
 
 
-             <!-- Sidebar - Brand -->
+            <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
                 href="{{ route('supervisor.index') }}">
                 <div class="sidebar-brand-icon rotate-n-15">
@@ -339,9 +337,9 @@
                             <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
                                 <i class="fas fa-university mr-1"></i>
                                 @if (Auth::user() && Auth::user()->center)
-                                {{ Auth::user()->center->name }}
+                                    {{ Auth::user()->center->name }}
                                 @else
-                                <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
+                                    <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
                                 @endif
 
                             </span>
@@ -404,16 +402,17 @@
                         </li>
 
 
-                                      <li style="background-color: black" class="nav-item">
-                <a   class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}"> {{-- بدّل prefix حسب اللوحة --}}
-                    <i class="fas fa-comments"></i>
-                    @if (($chat_unread ?? 0) > 0)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                            {{ $chat_unread }}
-                        </span>
-                    @endif
-                </a>
-            </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}">
+                                {{-- بدّل prefix حسب اللوحة --}}
+                                <i class="fas fa-comments"></i>
+                                @if (($chat_unread ?? 0) > 0)
+                                    <span class="badge badge-danger badge-counter"> {{ $chat_unread }}</span>
+
+                                    </span>
+                                @endif
+                            </a>
+                        </li>
 
 
 
