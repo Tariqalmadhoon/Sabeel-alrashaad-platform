@@ -22,7 +22,7 @@
             <li class="nav-item mt-2">
                 <div class="text-white-50 small mb-2">الحِفْظ</div>
                 <a class="nav-link {{ request()->routeIs('student.memorization.index') ? 'active' : '' }}"
-                    href="#">
+                    href="{{route('student.memorization')}}">
                     <i class="fa-solid fa-book-quran me-2"></i> محفوظاتي
                 </a>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
@@ -37,18 +37,7 @@
                 </a>
             </li>
 
-            <li class="nav-item mt-3">
-                <div class="text-white-50 small mb-2">التواصل</div>
-                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-solid fa-envelope me-2"></i> الرسائل
-                    @if (($unreadMessagesCount ?? 0) > 0)
-                        <span class="badge bg-danger rounded-pill me-2">{{ $unreadMessagesCount }}</span>
-                    @endif
-                </a>
-                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-regular fa-bell me-2"></i> الإشعارات
-                </a>
-            </li>
+
 
             <li class="nav-item mt-3">
                 <div class="text-white-50 small mb-2">الحساب</div>

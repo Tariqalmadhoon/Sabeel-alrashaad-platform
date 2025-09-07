@@ -26,6 +26,7 @@
 </head>
 <body>
 
+
     {{-- Sidebar --}}
     @include('student.partials.sidebar')
 

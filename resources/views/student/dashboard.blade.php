@@ -79,19 +79,10 @@
                 </div>
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
-                        @forelse(($upcomingTasks ?? []) as $task)
-                            <li class="list-group-item d-flex align-items-center">
-                                <i class="fas fa-calendar-alt me-2 text-primary"></i>
-                                <div>
-                                    <div class="fw-semibold">{{ $task->title }}</div>
-                                    <small class="text-muted">
-                                        {{ \Carbon\Carbon::parse($task->due_at)->format('Y-m-d H:i') }}
-                                    </small>
-                                </div>
-                            </li>
-                        @empty
-                            <li class="list-group-item text-muted">لا توجد مهام حالية.</li>
-                        @endforelse
+
+                        @foreach ($sessions as $ses )
+                           <a href=" {{$ses->join_url}}">انضم لجلسة الحفظ </a>
+                        @endforeach
                     </ul>
                 </div>
             </div>

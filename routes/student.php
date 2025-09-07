@@ -3,7 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\student\ProfileController;
 use App\Http\Controllers\Student\StudentController;
+use App\Http\Controllers\student\SessionsController;
+
+
+
+use App\Http\Controllers\student\MemorizationController;
+use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use App\Http\Controllers\Chat\ConversationController as ChatConv;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,11 +32,29 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_student'
     Route::get('/dashboard', [StudentController::class, 'dashboard'])->name('dashboard');
     Route::get('/progress', [StudentController::class, 'progress'])->name('progress');
 
+//    Route::get('sessions' , [SessionsController::class , 'index'])->name('sessions');
+
+        Route::get('/memorization' , [MemorizationController::class , 'index'])->name('memorization');
 
 
         Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'profile_data'])->name('profile_data');
         Route::post('/check-password', [ProfileController::class, 'check_password'])->name('check_password');
+
+
+
+
+
+
+
+
+
+
+
+        Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');
+Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show');
+Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
+Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
 
 
     });

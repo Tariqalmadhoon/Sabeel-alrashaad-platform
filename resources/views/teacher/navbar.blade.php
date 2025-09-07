@@ -1,7 +1,9 @@
 
 
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+
     <div class="container-fluid">
+
         <!-- Sidebar Toggle Button for Mobile -->
         <button id="sidebarToggle" class="btn btn-link me-3 d-lg-none">
             <i class="fas fa-bars fa-lg text-success"></i>
@@ -15,21 +17,43 @@
 
         </a>
 
+
+
         <div class="center-info" style="color: #fff; background-color:#16A34A; padding:5px; border-radius:5px;">
             {{ Auth::user()->group->center->name ?? 'غير مرتبط بمركز' }}
         </div>
 
-
+     <li class="nav-item">
+                <a class="nav-link position-relative" href="{{ route('teacher.chat.index') }}"> {{-- بدّل prefix حسب اللوحة --}}
+                    <i class="fas fa-comments"></i>
+                    @if (($chat_unread ?? 0) > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ $chat_unread }}
+                        </span>
+                    @endif
+                </a>
+            </li>
         <!-- Right Side Navbar -->
         <div class="d-flex align-items-center">
+
+
             <!-- Notifications Dropdown -->
             <div class="dropdown me-3">
+
                 <a class="nav-link position-relative" href="#" role="button" id="notificationsDropdown"
                     data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fas fa-bell fa-lg text-muted"></i>
                     <span class="notification-badge">3</span>
                 </a>
+
                 <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" aria-labelledby="notificationsDropdown">
+
+
+
+
+
+
+
                     <li>
                         <h6 class="dropdown-header text-center border-bottom pb-2">
                             الإشعارات
@@ -54,8 +78,17 @@
                             عرض جميع الإشعارات
                         </a>
                     </li>
+
+
+
                 </ul>
+
+
+
+
             </div>
+
+
 
             <!-- User Profile Dropdown -->
             <div class="dropdown">
@@ -103,6 +136,7 @@
                         </form>
                     </li>
                 </ul>
+
             </div>
         </div>
     </div>

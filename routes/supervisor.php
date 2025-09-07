@@ -18,6 +18,10 @@ use App\Http\Controllers\Supervisor\UsersController;
 use App\Http\Controllers\Supervisor\MemorizationsController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
+
+use App\Http\Controllers\Chat\ConversationController as ChatConv;
+use App\Http\Controllers\Chat\MessageController as ChatMsg;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -86,6 +90,16 @@ Route::get('users/export/pdf', [UsersController::class, 'exportPdf'])->name('use
 
 
 
+Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');
+Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show');
+Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
+Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
+
+
+
+
+
+
 //Teachers pdf & excel
     Route::get('/teachers/export/excel',
         [UsersController::class, 'exportTeachersExcel']
@@ -111,7 +125,6 @@ Route::get('users/export/pdf', [UsersController::class, 'exportPdf'])->name('use
 
 
     });
-
 
 
 
