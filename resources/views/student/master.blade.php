@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>@yield('title', 'لوحة الطالب')</title>
 
     <link rel="icon" href="{{ asset('assets/images/favicon.ico') }}" type="image/x-icon">
@@ -26,7 +28,6 @@
 </head>
 <body>
 
-
     {{-- Sidebar --}}
     @include('student.partials.sidebar')
 
@@ -45,7 +46,7 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    {{-- Offcanvas: رسائل (يُستدعى من النافبار/الموبايل) --}}
+    {{-- Offcanvas: رسائل --}}
     <div class="offcanvas offcanvas-start" tabindex="-1" id="messagesOffcanvas" aria-labelledby="messagesOffcanvasLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="messagesOffcanvasLabel">الرسائل</h5>
@@ -56,15 +57,22 @@
         </div>
     </div>
 
-    {{-- jQuery (اختياري لسكربتات بسيطة) --}}
+    {{-- jQuery + Bootstrap --}}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    {{-- Bootstrap Bundle --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    {{-- Custom JS --}}
+    {{-- ملفك --}}
     <script src="{{ asset('assets/js/student-dashboard.js') }}"></script>
 
+    {{-- Pusher + Laravel Echo --}}
+    <script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+<meta name="csrf-token" content="{{ csrf_token() }}"> {{-- في <head> --}}
+
+<script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+
     @yield('js')
+
 </body>
 </html>

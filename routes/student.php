@@ -11,6 +11,8 @@ use App\Http\Controllers\student\MemorizationController;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
+use App\Http\Controllers\Student\DrillController as StudentDrill;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +46,13 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_student'
 
 
 
-
+Route::prefix('drills')->name('drills.')->group(function () {
+    Route::get('/', [StudentDrill::class, 'index'])->name('index');
+    Route::get('/{drill}/start', [StudentDrill::class, 'start'])->name('start');
+    Route::post('/{drill}/submit', [StudentDrill::class, 'submit'])->name('submit');
+    Route::get('/attempts/history', [StudentDrill::class, 'history'])->name('history'); // اختياري
+    Route::get('/attempts/{attempt}', [StudentDrill::class, 'showAttempt'])->name('attempt.show'); // اختياري
+});
 
 
 
