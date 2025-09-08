@@ -21,7 +21,7 @@ body{
   position:fixed; top:0; right:0; bottom:0; width:var(--sidebar-width);
   color:#fff; box-shadow:2px 0 10px rgba(0,0,0,.08);
   transition:transform var(--transition-speed) ease, width var(--transition-speed) ease;
-  z-index:1000; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  z-index:5000; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
 }
 .sidebar .logo-container{ text-align:right }
 .sidebar .nav-link{
@@ -49,7 +49,7 @@ body{
 .navbar{ box-shadow:0 2px 8px rgba(0,0,0,.06); }
 .img-profile{ width:40px; height:40px; object-fit:cover; border:2px solid var(--accent-color) }
 .notification-badge{
-  position:absolute; top:-6px; right:-6px; font-size:11px; background:#ff4757; color:#fff;
+  position:absolute; top:10px; right:-3px; font-size:11px; background:#ff4757; color:#fff;
   border-radius:999px; min-width:18px; height:18px; display:flex; align-items:center; justify-content:center;
 }
 
@@ -74,4 +74,56 @@ body{
   .main-content{ margin-right:0 }
   .sidebar{ transform:translateX(100%); width:80vw; max-width:320px }
   .sidebar.show{ transform:translateX(0) }
+}
+
+
+
+
+
+
+    /* 1) منع أي قصّ محتوى حول الأيقونات */
+.navbar.sticky-top,
+.navbar .container-fluid,
+#topbar-actions{
+  overflow: visible !important;
+}
+
+    /* أعلى من أي عناصر لاصقة */
+
+/* 3) تحسين لمساحة النقر والمحاذاة */
+#topbar-actions{ flex-wrap: nowrap !important; gap: .5rem; }
+#topbar-actions .nav-link{
+  min-height: 56px;
+  display: flex; align-items: center;
+  padding-inline: .5rem;
+}
+
+/* 4) الشارة (لو مش موجودة عندك) */
+
+
+/* 5) الوضع الذكي على الشاشات الصغيرة (اجعل القوائم مثبتة ولا تدفع المحتوى) */
+@media (max-width: 991.98px){ /* نفس breakpoint تبع navbar-expand-lg */
+  .navbar .dropdown-menu{
+    position: fixed !important;
+    top: var(--navbar-height, 56px);        /* يتم ضبطها بالـ JS أدناه */
+    inset-inline-end: 8px;                  /* RTL/LTR */
+    left: auto;                             /* احتياط */
+    width: min(420px, 94vw);
+    max-height: calc(100vh - var(--navbar-height, 56px) - 16px);
+    overflow: auto;
+    border-radius: .75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    right: 22px;
+  }
+
+  /* لو القائمة طويلة جداً، لا تتجاوز الشاشة */
+  .navbar .dropdown-menu .p-0 > div{
+    max-height: calc(100vh - var(--navbar-height, 56px) - 80px);
+    overflow: auto;
+  }
+}
+
+/* 6) لا تسمح لأزرار داخل القائمة أنها تغيّر عرض الصفحة عند اللمس */
+.dropdown-menu{
+  -webkit-overflow-scrolling: touch;
 }

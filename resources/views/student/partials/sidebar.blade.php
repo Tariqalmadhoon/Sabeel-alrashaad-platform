@@ -6,7 +6,7 @@
     <div class="logo-container px-3 py-4 border-bottom border-white border-opacity-25">
         <a href="{{ route('student.dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
             <img src="{{ asset('assets/images/logo.svg') }}" alt="Logo" width="36" height="36" class="ms-2">
-            <span class="fs-5 fw-bold">مركز التحفيظ</span>
+            <span class="fs-5 fw-bold">{{env('APP_NAME')}}</span>
         </a>
     </div>
 
