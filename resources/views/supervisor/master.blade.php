@@ -49,7 +49,36 @@
         .btn-primary:hover {
             background-color: #3caa35
         }
+         a {
+            color: white;
+            transition: color 0.3s;
+        }
 
+        a:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .collapse-item {
+            color: white !important;
+        }
+
+        .collapse-item:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .sidebar .collapse-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white !important;
+        }
+
+        .sidebar .nav-link.active {
+            color: white !important;
+        }
+        
         .sidebar .nav-item img {
          width: 26px;
          height: 26px;
@@ -107,6 +136,7 @@
             .mx-auto {
                 margin-left: unset !important;
                 margin-right: auto !important;
+               
             }
 
             @media (max-width: 767px) {
@@ -159,7 +189,7 @@
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('supervisor.index') }}">
-                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="Dashboard icon">
                     <span>{{ __('supervisor.dashboard') }} <b>' المشرف '</b> </span>
 
                 </a>
@@ -173,7 +203,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="true" aria-controls="collapseUsers">
-                    <i class="fas fa-users"></i>
+                    <img src="{{ asset('assets/icon/training.png') }}" alt="trainer icon">
                     <span>{{ __('supervisor.usermanege') }}</span>
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
@@ -192,7 +222,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
                     aria-expanded="true" aria-controls="collapseGroups">
-                    <img src="{{ asset('assets/icon/people.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/people.png') }}" alt="people icon">
                     <span>{{ __('supervisor.groups') }}</span>
                 </a>
                 <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
@@ -210,7 +240,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
                     aria-expanded="true" aria-controls="collapseStudents">
-                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="add icon">
                     <span>{{ __('supervisor.students') }}</span>
                 </a>
                 <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
@@ -245,7 +275,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
                     aria-expanded="true" aria-controls="collapseTasmie">
-                    <img src="{{ asset('assets/icon/quran2.png') }}" alt="quran icon">
+                    <img src="{{ asset('assets/icon/voice.png') }}" alt="voice icon">
                     <span>{{ __('supervisor.tasmie') }}</span>
                 </a>
                 <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
@@ -346,8 +376,8 @@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
-                            <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
-                                <i class="fas fa-university mr-1"></i>
+                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;  margin-left: 300px; background-color: #16A34A;">
+                                
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
                                 @else
@@ -569,7 +599,7 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2020</span>
+                        <span>Copyright &copy; Sabeel Alrashaad {{ date('Y') }}</span>
                     </div>
                 </div>
             </footer>

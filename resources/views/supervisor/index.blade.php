@@ -5,7 +5,7 @@
 <div class="container">
     <style>
         .hero-stats {
-            background: #3e873e;
+            background:  #16A34A;;
             border-radius: 1rem
         }
 
@@ -72,12 +72,14 @@
         <div class="col-xl-3 col-md-6">
             <div class="stat-tile d-flex align-items-center justify-content-between p-3">
                 <div class="text-end w-100 me-3">
-                    <div class="stat-label">المعلّمون</div>
+                    
+                    
+                    <div class="stat-label"><img src="{{ asset('assets/icon/teacher.png') }}" alt="trainer icon" width="30" height="30">
+                        <span style="font-size: 18px">المعلمون</span>
+
+                    </div>
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="stat-value">{{ $teachersCount }}</div>
-                        <div class="icon-shape grad-pink ms-3">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
                     </div>
 
                 </div>
@@ -88,12 +90,13 @@
         <div class="col-xl-3 col-md-6">
             <div class="stat-tile d-flex align-items-center justify-content-between p-3">
                 <div class="text-end w-100 me-3">
-                    <div class="stat-label">الطلاب</div>
+                    <div class="stat-label">
+                        <img src="{{ asset('assets/icon/reading.png') }}" alt="trainer icon" width="30" height="30">
+                        <span style="font-size: 18px">الطلاب</span>
+                    </div>
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="stat-value">{{ $studentsCount }}</div>
-                        <div class="icon-shape grad-cyan ms-3">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
+                        
                     </div>
 
                 </div>
@@ -107,12 +110,12 @@
         <div class="col-xl-3 col-md-6">
             <div class="stat-tile d-flex align-items-center justify-content-between p-3">
                 <div class="text-end w-100 me-3">
-                    <div class="stat-label">نسبة الحضور</div>
+                    <div class="stat-label">
+                        <img src="{{ asset('assets/icon/percentage.png') }}" alt="trainer icon" width="30" height="30">
+                        <span style="font-size: 18px">نسبة الحضور</span>
+                    </div>
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="stat-value">{{ $monthlyAttendanceRatePresent }}%</div>
-                        <div class="icon-shape grad-coral ms-3">
-                            <i class="fas fa-percent"></i>
-                        </div>
                     </div>
 
                 </div>
@@ -122,13 +125,13 @@
         <div class="col-xl-3 col-md-6">
             <div class="stat-tile d-flex align-items-center justify-content-between p-3">
                 <div class="text-end w-100 me-3">
-                    <div class="stat-label">نسبة الغياب</div>
+                    <div class="stat-label">
+                        <img src="{{ asset('assets/icon/percentage.png') }}" alt="trainer icon" width="30" height="30">
+                        
+                        <span style="font-size: 18px">نسبة الغياب</span>
+                    </div>
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="stat-value">{{ $monthlyAttendanceRateAbsent }}%</div>
-                        <div class="icon-shape grad-orange ms-3">
-                            <i class="fas fa-percent"></i>
-
-                        </div>
                     </div>
                 </div>
             </div>
