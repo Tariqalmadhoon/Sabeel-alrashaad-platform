@@ -33,8 +33,12 @@
 
 
         .bg-gradient-green {
-            background-image: linear-gradient(135deg, #3e873e, #1f4b1c);
-            color: #fff;
+            background: linear-gradient(to bottom,
+                    #26B45A 30%,
+                    #2EB560 38%,
+                    #16A34A 53%,
+                    #116A32 100%);
+            color: white;
         }
 
         .btn-primary {
@@ -46,11 +50,11 @@
             background-color: #3caa35
         }
 
-        /* .dropdown-header{
-         background-image: linear-gradient(135deg, #1ac31a, #125d0d);
-         border:#125d0d;
-
-        } */
+        .sidebar .nav-item img {
+         width: 26px;
+         height: 26px;
+         margin-left: 10px;
+           }
 
         .topbar .dropdown-list .dropdown-header {
             background-image: linear-gradient(135deg, #1ac31a, #125d0d);
@@ -142,8 +146,8 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
                 href="{{ route('supervisor.index') }}">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-book"></i>
+                <div class="sidebar-brand-icon">
+                   <img src="{{ asset('assets/icon/quran.png') }}" alt="site icon" width="50" height="50">
                 </div>
                 <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
             </a>
@@ -155,7 +159,7 @@
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('supervisor.index') }}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="site icon" width="26" height="26">
                     <span>{{ __('supervisor.dashboard') }} <b>' المشرف '</b> </span>
 
                 </a>
@@ -188,7 +192,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
                     aria-expanded="true" aria-controls="collapseGroups">
-                    <i class="fas fa-layer-group"></i>
+                    <img src="{{ asset('assets/icon/people.png') }}" alt="site icon" width="26" height="26">
                     <span>{{ __('supervisor.groups') }}</span>
                 </a>
                 <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
@@ -206,7 +210,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
                     aria-expanded="true" aria-controls="collapseStudents">
-                    <i class="fas fa-user-plus"></i>
+                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="site icon" width="26" height="26">
                     <span>{{ __('supervisor.students') }}</span>
                 </a>
                 <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
@@ -223,7 +227,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance"
                     aria-expanded="true" aria-controls="collapseAttendance">
-                    <i class="fas fa-calendar-check"></i>
+                  <img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">
                     <span>{{ __('supervisor.attendance') }}</span>
                 </a>
                 <div id="collapseAttendance" class="collapse" aria-labelledby="headingAttendance"
@@ -241,7 +245,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
                     aria-expanded="true" aria-controls="collapseTasmie">
-                    <i class="fas fa-book-reader"></i>
+                    <img src="{{ asset('assets/icon/quran2.png') }}" alt="quran icon">
                     <span>{{ __('supervisor.tasmie') }}</span>
                 </a>
                 <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
@@ -259,7 +263,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="true" aria-controls="collapseReview">
-                    <i class="fas fa-repeat"></i>
+                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
                     <span>{{ __('supervisor.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" aria-labelledby="headingReview"
@@ -276,7 +280,8 @@
               <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center"
              href="{{ route('supervisor.remote-sessions.index') }}">
-            <i class="fas fa-video me-2"></i><span>{{ __('supervisor.session') }}</span>
+                                <img src="{{ asset('assets/icon/camcorder.png') }}" alt="site icon" width="26" height="26">
+<span>{{ __('supervisor.session') }}</span>
           </a>
         </li>
 
@@ -284,7 +289,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseEvaluation" aria-expanded="true" aria-controls="collapseEvaluation">
-                    <i class="fas fa-star"></i>
+                    <img src="{{ asset('assets/icon/star.png') }}" alt="star">
                     <span>{{ __('supervisor.evaluation') }}</span>
                 </a>
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
@@ -299,7 +304,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
-                    <i class="fas fa-bell"></i>
+                 <img src="{{ asset('assets/icon/bell.png') }}" alt="site icon" width="26" height="26">
                     <span>{{ __('supervisor.notifications') }}</span>
                 </a>
                 <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
