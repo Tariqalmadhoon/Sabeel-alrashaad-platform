@@ -107,6 +107,17 @@
           </div>
         </li>
 
+
+
+        {{-- Drills --}}
+<li class="nav-item mt-3">
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
+     href="{{ route('teacher.drills.index') }}">
+    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+  </a>
+</li>
+
+
         {{-- Evaluations --}}
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"

@@ -1,58 +1,5 @@
 
 
-<style>
-
-
-
-    /* 1) منع أي قصّ محتوى حول الأيقونات */
-.navbar.sticky-top,
-.navbar .container-fluid,
-#topbar-actions{
-  overflow: visible !important;
-}
-
-    /* أعلى من أي عناصر لاصقة */
-
-/* 3) تحسين لمساحة النقر والمحاذاة */
-#topbar-actions{ flex-wrap: nowrap !important; gap: .5rem; }
-#topbar-actions .nav-link{
-  min-height: 56px;
-  display: flex; align-items: center;
-  padding-inline: .5rem;
-}
-
-/* 4) الشارة (لو مش موجودة عندك) */
-
-
-/* 5) الوضع الذكي على الشاشات الصغيرة (اجعل القوائم مثبتة ولا تدفع المحتوى) */
-@media (max-width: 991.98px){ /* نفس breakpoint تبع navbar-expand-lg */
-  .navbar .dropdown-menu{
-    position: fixed !important;
-    top: var(--navbar-height, 56px);        /* يتم ضبطها بالـ JS أدناه */
-    inset-inline-end: 8px;                  /* RTL/LTR */
-    left: auto;                             /* احتياط */
-    width: min(420px, 94vw);
-    max-height: calc(100vh - var(--navbar-height, 56px) - 16px);
-    overflow: auto;
-    border-radius: .75rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,.12);
-  }
-
-  /* لو القائمة طويلة جداً، لا تتجاوز الشاشة */
-  .navbar .dropdown-menu .p-0 > div{
-    max-height: calc(100vh - var(--navbar-height, 56px) - 80px);
-    overflow: auto;
-  }
-}
-
-/* 6) لا تسمح لأزرار داخل القائمة أنها تغيّر عرض الصفحة عند اللمس */
-.dropdown-menu{
-  -webkit-overflow-scrolling: touch;
-}
-
-</style>
-
-
 @php
     $studentUser = auth()->user();
     $student = isset($student) ? $student : $studentUser; // fallback
@@ -98,6 +45,10 @@
           <li><hr class="dropdown-divider"></li>
           <li><a class="dropdown-item text-center py-2" href="#">عرض كل الإشعارات</a></li>
         </ul>
+
+
+
+
       </li>
 
       {{-- الرسائل --}}

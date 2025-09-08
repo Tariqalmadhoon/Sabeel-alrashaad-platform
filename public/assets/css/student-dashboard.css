@@ -21,7 +21,7 @@ body{
   position:fixed; top:0; right:0; bottom:0; width:var(--sidebar-width);
   color:#fff; box-shadow:2px 0 10px rgba(0,0,0,.08);
   transition:transform var(--transition-speed) ease, width var(--transition-speed) ease;
-  z-index:5000; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  z-index:1033; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
 }
 .sidebar .logo-container{ text-align:right }
 .sidebar .nav-link{
