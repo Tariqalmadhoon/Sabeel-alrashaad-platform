@@ -585,7 +585,7 @@ body {
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
                 <div class="sidebar-brand-icon"><img src="{{ asset('assets/icon/quran.png') }}" alt="site icon"
                         width="50" height="50"></div>
-                <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold"">{{ \App\Models\Setting::get('site_name', 'سبيل الرشاد') }}
                 </div>
 
             </a>
@@ -878,7 +878,7 @@ body {
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('admin.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <i class="fas fa-comments"></i>
+                                <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter">{{ $chat_unread }}</span>
                                 @endif
@@ -889,7 +889,7 @@ body {
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown">
-                                <i class="fas fa-bell fa-fw"></i>
+                                <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
                                 <span class="badge badge-danger badge-counter">3+</span>
                             </a>
                             <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"

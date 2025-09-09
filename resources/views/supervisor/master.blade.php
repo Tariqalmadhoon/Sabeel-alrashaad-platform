@@ -91,6 +91,7 @@
 
 
         }
+        
     </style>
 
     @if (App::getLocale() == 'ar')
@@ -142,6 +143,7 @@
             @media (max-width: 767px) {
                 .sidebar .nav-item .collapse {
                     right: 111px;
+                  
                 }
             }
         </style>
@@ -179,7 +181,7 @@
                 <div class="sidebar-brand-icon">
                    <img src="{{ asset('assets/icon/quran.png') }}" alt="site icon" width="50" height="50">
                 </div>
-                <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold">سبيل الرشاد</div>
             </a>
 
 
@@ -310,8 +312,8 @@
               <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center"
              href="{{ route('supervisor.remote-sessions.index') }}">
-                                <img src="{{ asset('assets/icon/camcorder.png') }}" alt="site icon" width="26" height="26">
-<span>{{ __('supervisor.session') }}</span>
+                                <img src="{{ asset('assets/icon/camcorder.png') }}" alt="site icon">
+           <span>{{ __('supervisor.session') }}</span>
           </a>
         </li>
 
@@ -319,7 +321,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseEvaluation" aria-expanded="true" aria-controls="collapseEvaluation">
-                    <img src="{{ asset('assets/icon/star.png') }}" alt="star">
+                    <img src="{{ asset('assets/icon/star.png') }}" alt="star icon">
                     <span>{{ __('supervisor.evaluation') }}</span>
                 </a>
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
@@ -331,10 +333,11 @@
             </li>
 
             <!-- Nav Item - الإشعارات -->
+            
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
-                 <img src="{{ asset('assets/icon/bell.png') }}" alt="site icon" width="26" height="26">
+                 <img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">
                     <span>{{ __('supervisor.notifications') }}</span>
                 </a>
                 <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
@@ -376,12 +379,13 @@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
-                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;  margin-left: 300px; background-color: #16A34A;">
+                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center; 
+                             margin-left: 300px; background-color: #16A34A;   border-radius: 13px;">
                                 
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
                                 @else
-                                    <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
+                                    <p class="mt-2">لا يوجد مركز مرتبط بهذا المستخدم</p>
                                 @endif
 
                             </span>
@@ -447,11 +451,12 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <i class="fas fa-comments"></i>
+                             <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
+
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter"> {{ $chat_unread }}</span>
 
-                                    </span>
+                                    
                                 @endif
                             </a>
                         </li>
@@ -466,7 +471,7 @@
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-bell fa-fw"></i>
+                              <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
                                 <!-- Counter - Alerts -->
                                 <span class="badge badge-danger badge-counter">3+</span>
                             </a>

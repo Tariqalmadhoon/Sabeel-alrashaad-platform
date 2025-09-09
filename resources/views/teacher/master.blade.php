@@ -95,7 +95,11 @@
             background: rgba(255, 255, 255, .25);
             border-radius: 8px;
         }
-
+.sidebar .nav-item img {
+         width: 26px;
+         height: 26px;
+         margin-left: 10px;
+           }
         /* على الشاشات الصغيرة خلي السايدبار يغطي بدون ما يكسر السكرول */
         @media (max-width: 992px) {
             .sidebar {
