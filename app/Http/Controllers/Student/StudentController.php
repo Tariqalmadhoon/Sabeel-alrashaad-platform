@@ -17,6 +17,10 @@ public function dashboard()
 {
     $student = Auth::user();
 
+
+    $drills = \App\Models\Drill::visibleFor($student)->latest()->paginate(1);
+
+
     $memorization = Memorization::where('student_id', $student->id)
         ->latest('created_at')->first();
 
@@ -107,7 +111,7 @@ public function dashboard()
     $groups  = $student->groupsAsStudent;
 
     return view('student.dashboard', compact(
-        'student','memorization','convs','sessions','progress','centers','groups'
+        'student','memorization','convs','sessions','progress','centers','groups' ,'drills'
     ));
 }
 
