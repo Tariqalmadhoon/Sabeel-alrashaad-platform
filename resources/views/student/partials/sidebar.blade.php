@@ -28,6 +28,15 @@
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
                     <i class="fa-solid fa-rotate me-2"></i> المراجعة
                 </a>
+
+
+                {{-- Drills --}}
+<li class="nav-item mt-3">
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : 'text-white-50' }}"
+     href="{{ route('student.drills.index') }}">
+    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+  </a>
+</li>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
                     <i class="fa-solid fa-chalkboard-user me-2"></i> الجلسات
                 </a>

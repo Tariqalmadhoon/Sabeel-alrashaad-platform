@@ -294,6 +294,90 @@
             });
         });
     </script>
+
+
+
+
+
+
+
+
+
+<script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+<script src="{{ asset('js/echo.iife.min.js') }}"></script> {{-- إن ما عندك، استخدم CDN للـ Echo IIFE --}}
+
+<script>
+  // إعداد Echo مع Pusher
+  window.Echo = new Echo({
+    broadcaster: 'pusher',
+    key: '{{ config('broadcasting.connections.pusher.key') }}',
+    cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+    forceTLS: true,
+    // لو بتستخدم auth للقنوات الخاصة:
+    authorizer: (channel, options) => ({
+      authorize: (socketId, callback) => {
+        fetch("/broadcasting/auth", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+          },
+          body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+        })
+        .then(res => res.json())
+        .then(data => callback(false, data))
+        .catch(err => callback(true, err));
+      }
+    })
+  });
+
+  // اشترك بقناة إشعارات المستخدم الحالية
+  const userId = {{ auth()->id() }};
+  window.Echo.private(`App.Models.User.${userId}`)
+    .notification((notification) => {
+      // notification = نفس toArray() اللي رجعناه من النوتيفيكيشن
+      // مثال: اعرض Toast وبادج، وأضف عنصر في قائمة الإشعارات
+      console.log('New notification:', notification);
+
+      // Toast بسيط (Bootstrap)
+      const msg = notification.message + ' — ' + notification.title;
+      if (window.bootstrap && document.getElementById('toastArea')) {
+        const html = `
+          <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert">
+            <div class="d-flex">
+              <div class="toast-body">
+                ${msg}
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+          </div>`;
+        const area = document.getElementById('toastArea');
+        area.insertAdjacentHTML('beforeend', html);
+        const toastEl = area.lastElementChild;
+        (new bootstrap.Toast(toastEl)).show();
+      } else {
+        alert(msg);
+      }
+
+      // حدّث عدّاد الإشعارات إن عندك Badge
+      const badge = document.getElementById('notifBadge');
+      if (badge) { badge.innerText = (parseInt(badge.innerText||'0',10)+1); }
+
+      // (اختياري): أضف سطر للقائمة المنسدلة للإشعارات
+      const list = document.getElementById('notifList');
+      if (list) {
+        list.insertAdjacentHTML('afterbegin',
+          `<li class="dropdown-item small">
+             <a href="${notification.url}">${notification.title}</a>
+             <div class="text-muted">${notification.message}</div>
+           </li>`);
+      }
+    });
+</script>
+
+{{-- مكان لعرض التوستات --}}
+<div id="toastArea" class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index:1080"></div>
+
 </body>
 
 </html>

@@ -17,6 +17,8 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
 
+use App\Http\Controllers\Teacher\DrillController as TeacherDrill;
+use App\Http\Controllers\Teacher\DrillAttemptController as TeacherDrillAttempt;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -76,6 +78,18 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::resource('evaluations', EvaluationController::class);
         Route::resource('remote-sessions', RemoteSessionController::class);
 
+
+
+
+        Route::prefix('drills')->name('drills.')->group(function () {
+    Route::get('/', [TeacherDrill::class, 'index'])->name('index');
+    Route::get('/create', [TeacherDrill::class, 'create'])->name('create');
+    Route::post('/', [TeacherDrill::class, 'store'])->name('store');
+
+    Route::get('/{drill}/attempts', [TeacherDrillAttempt::class, 'index'])->name('attempts.index');
+    Route::get('/attempts/{attempt}', [TeacherDrillAttempt::class, 'show'])->name('attempts.show');
+    Route::post('/attempts/{attempt}/grade', [TeacherDrillAttempt::class, 'grade'])->name('attempts.grade');
+});
 
 
 
