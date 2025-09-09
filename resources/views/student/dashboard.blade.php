@@ -144,13 +144,11 @@
             </div>
             <div class="card-body">
                 @php
-                    // أقرب جلسة قادمة
                     $latestSession = $sessions
                         ->where('start_time', '>=', now())
                         ->sortBy('start_time')
                         ->first();
 
-                    // لو ما في قادمة، رجّع آخر جلسة ماضية
                     if (!$latestSession) {
                         $latestSession = $sessions->sortByDesc('start_time')->first();
                     }
@@ -185,64 +183,95 @@
                         لا توجد جلسات متاحة حاليًا من معلّميك.
                     </div>
                 @endif
-
             </div>
         </div>
     </div>
 
     {{-- مساحة قابلة للتوسيع لودجات أخرى --}}
-    <div class="col-lg-6">
-        {{-- ضع هنا ودجت رسائل أو أي محتوى إضافي لاحقاً --}}
+<div class="col-lg-6">
+  <div class="card shadow-sm h-100">
+    <div class="card-header bg-white d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <span class="soft-dot"></span>
+        <h5 class="mb-0">التمارين القصيرة</h5>
+      </div>
+      <span class="badge count-badge">{{ $drills->count() }}</span>
     </div>
-</div>
 
-<script>
-  window.CONVERSATION_IDS = @json($conversationIds);
+    <div class="card-body">
 
-  console.log('CONVERSATION_IDS =', window.CONVERSATION_IDS);
+      @if(session('ok'))
+        <div class="alert alert-success py-2 mb-3">{{ session('ok') }}</div>
+      @endif
 
-  if (window.Echo && Array.isArray(window.CONVERSATION_IDS) && window.CONVERSATION_IDS.length) {
-    window.CONVERSATION_IDS.forEach((id) => {
-      const ch = `conversation.${id}`;
-      console.log('🔐 subscribing to', ch);
+      @php
+          $fmt = fn($s) => gmdate('i:s', max(0, (int)$s)); // ثوانٍ -> mm:ss
+      @endphp
 
-      window.Echo.private(ch)
-        .subscribed(() => console.log('✅ subscribed to', ch))
-        .error((e) => console.error('❌ channel auth error:', ch, e))
-        .listen('.DrillCreated', (e) => {
-          console.log('📢 DrillCreated arrived on', ch, e);
+      <div class="drills-scroll">
+        @forelse($drills as $d)
+          @php
+            $lastAttempt = $d->attempts()->where('student_id', auth()->id())->latest()->first();
+            $isDone = (bool) $lastAttempt;
+            $ctaUrl = $isDone ? route('student.drills.attempt.show', $lastAttempt)
+                              : route('student.drills.start', $d);
+            $ctaText = $isDone ? 'عرض المحاولة' : 'ابدأ الآن';
+            $ctaClass= $isDone ? 'btn-outline-secondary' : 'btn-primary';
+          @endphp
 
-          // Toast
-          const area = document.getElementById('toastArea') || (() => {
-            const d = document.createElement('div');
-            d.id = 'toastArea';
-            d.className = 'toast-container position-fixed bottom-0 start-0 p-3';
-            d.style.zIndex = 1080;
-            document.body.appendChild(d);
-            return d;
-          })();
+          <div class="item-row">
+            <div class="item-left">
+              <div class="item-icon {{ $isDone ? 'done' : 'todo' }}">
+                <i class="fas {{ $isDone ? 'fa-check' : 'fa-play' }}"></i>
+              </div>
 
-          area.insertAdjacentHTML('afterbegin', `
-            <div class="toast text-bg-success mb-2" role="alert">
-              <div class="toast-body">
-                تمرين جديد: <strong>${e.title}</strong> — المدة ${e.duration} ثانية
-                <div class="mt-1">
-                  <a href="${e.url || '#'}" class="link-light text-decoration-underline">افتح التمرين</a>
+              <div class="item-text">
+                <div class="item-title" title="{{ $d->title }}">
+                  {{ $d->title }}
+                </div>
+
+                <div class="item-meta">
+                  <span><i class="far fa-clock"></i> {{ $fmt($d->duration_seconds) }}</span>
+                  <span class="sep">•</span>
+                  <span><i class="fas fa-layer-group"></i> {{ $d->type }}</span>
+                  @if($isDone && $lastAttempt?->created_at)
+                    <span class="sep">•</span>
+                    <span class="muted">آخر تسليم: {{ $lastAttempt->created_at->format('Y-m-d H:i') }}</span>
+                  @endif
                 </div>
               </div>
             </div>
-          `);
-          if (window.bootstrap) new bootstrap.Toast(area.firstElementChild, { delay: 5000 }).show();
 
-          // (اختياري) عدّاد الجرس
-          const badge = document.querySelector('#notifDropdown .notification-badge');
-          if (badge) badge.textContent = (parseInt(badge.textContent || '0', 10) + 1);
-        });
-    });
-  } else {
-    console.warn('لا توجد محادثات للطالب أو Echo غير مهيّأ.');
-  }
-</script>
+            <div class="item-right">
+              <span class="state-badge {{ $isDone ? 'state-done' : 'state-todo' }}">
+                {{ $isDone ? 'منجز' : 'غير منجز' }}
+              </span>
+              <a href="{{ $ctaUrl }}" class="btn btn-sm {{ $ctaClass }} align-self-start">
+                {{ $ctaText }}
+              </a>
+            </div>
+          </div>
+        @empty
+          <div class="empty-state text-center py-5">
+            <div class="emoji mb-2">📝</div>
+            <h6 class="mb-1">لا توجد تمارين متاحة حالياً</h6>
+            <p class="text-muted mb-0">ستظهر التمارين هنا فور إضافتها.</p>
+          </div>
+        @endforelse
+      </div>
+
+      <div class="text-center mt-3">
+        <a href="{{ route('student.drills.index') }}" class="btn btn-link btn-sm text-decoration-none">
+          عرض كل التمارين
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
 
 
 @endsection
+
+

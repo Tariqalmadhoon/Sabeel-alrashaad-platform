@@ -2,28 +2,22 @@
 
 namespace App\Http\Controllers\Teacher;
 
-use App\Models\User;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Models\Group;
+use App\Models\Memorization;
 use App\Models\Revision;
 use App\Models\Attendance;
-use App\Models\Enrollment;
-use App\Models\Conversation;
-use App\Models\Memorization;
-use Illuminate\Http\Request;
-
-use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+
+use App\Models\Enrollment;
 
 
 class DashboardController extends Controller
 {
    public function index()
 {
-
-      $convs = Conversation::forUser(auth()->id())
-        ->with(['participants.user:id,name', 'messages' => fn($q) => $q->latest()->limit(1)])
-        ->latest()
-        ->get();
     $teacher = Auth::user();
 
     $teacherId = auth()->id();
@@ -44,7 +38,7 @@ class DashboardController extends Controller
 
     return view('teacher.dashboard', compact(
         'groupCount', 'studentCount', 'memorizationCount',
-        'revisionCount', 'attendanceCount' , 'teacher' ,'convs'
+        'revisionCount', 'attendanceCount' , 'teacher'
     ));
 }
 }
