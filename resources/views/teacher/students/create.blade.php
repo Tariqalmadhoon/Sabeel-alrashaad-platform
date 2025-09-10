@@ -23,7 +23,7 @@
 
         @include('teacher.students.form')
 
-        <button type="submit" class="btn btn-success mt-2">حفظ</button>
+        <button type="submit" class="btn btn-success mt-2" style="background-color:#16A34A;">حفظ</button>
     </form>
 </div>
 @endsection
