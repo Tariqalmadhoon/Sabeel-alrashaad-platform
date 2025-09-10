@@ -48,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
 
 
 
+
       View::composer('student.*' ,function($view){
 
     $convs = Conversation::forUser(auth()->id())
