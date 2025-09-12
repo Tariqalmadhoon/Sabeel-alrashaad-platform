@@ -42,11 +42,7 @@
                          <button type="button" class="btn btn-sm btn-danger" data-toggle="modal"
                                 data-target="#delete{{ $s->id }}" title="حذف">حذف</button>
 
-                            {{-- <form method="POST" action="{{ route('teacher.remote-sessions.destroy', $s->id) }}">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-danger btn-sm">حذف</button>
-                            </form> --}}
-
+                           
                     </td>
                 </tr>
                 <!-- delete_modal_session -->
