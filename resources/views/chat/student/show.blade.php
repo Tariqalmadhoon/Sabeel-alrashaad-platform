@@ -32,26 +32,24 @@
 @endsection
 
 @push('js')
-<script>
+<script type="module">
 const convId = {{ $conversation->id }};
-const markReadUrl = '{{ route(explode(".",Route::currentRouteName())[0].".chat.messages.read",$conversation) }}';
-
 window.Echo.private(`conversation.${convId}`)
-  // إن كنت تستخدم broadcastAs():
-  .listen('message.sent', (e) => {
+  .listen('.message.sent', (e) => {   // لاحظ النقطة
     const box = document.getElementById('messages');
     const div = document.createElement('div');
     div.className = 'mb-3';
-    div.innerHTML = `<div class="fw-semibold">${e.user.name}</div>
-                     <div>${e.body ?? ''}</div>
-                     <small class="text-muted">الآن</small>`;
+    div.innerHTML = `
+      <div class="fw-semibold">${e.user.name}</div>
+      <div>${e.body ?? ''}</div>
+      <small class="text-muted">الآن</small>`;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
   });
 
-// علّم المحادثة كمقروءة
-fetch(markReadUrl, { method:'POST', headers:{'X-CSRF-TOKEN':'{{ csrf_token() }}'} });
-
-(() => { const box = document.getElementById('messages'); box.scrollTop = box.scrollHeight; })();
+// اختياري: تشخيص الاشتراك
+window.Echo.private(`conversation.${convId}`)
+  .subscribed(()=>console.log('subscribed OK'))
+  .error(err=>console.error('channel error', err));
 </script>
 @endpush

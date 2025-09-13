@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use App\Models\Memorization;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Notifications\MemorizationRecorded;
+use App\Models\Notification;
+use App\Events\UserNotificationPushed;
+
 
 
 
@@ -75,37 +79,49 @@ class MemorizationController extends Controller
 
 public function store(Request $request)
 {
-     // نستخدم validate للتحقق من كل عنصر داخل data
-   $validated = $request->validate([
-    'data' => 'required|array',
-    'data.*.student_id' => 'required|integer|exists:users,id',
-    'data.*.surah' => 'required|string',
-    'data.*.from_verse' => 'required|integer',
-    'data.*.to_verse' => 'required|integer',
-    'data.*.status' => 'required|string',
-    'data.*.evaluation' => 'required|string',
-    'data.*.notes' => 'nullable|string',
-    'data.*.date' => 'nullable|date',
-]);
+    $validated = $request->validate([
+        'data' => 'required|array',
+        'data.*.student_id' => 'required|integer|exists:users,id',
+        'data.*.surah' => 'required|string',
+        'data.*.from_verse' => 'required|integer',
+        'data.*.to_verse' => 'required|integer',
+        'data.*.status' => 'required|string',
+        'data.*.evaluation' => 'required|string',
+        'data.*.notes' => 'nullable|string',
+        'data.*.date' => 'nullable|date',
+    ]);
 
-    // نستخدم البيانات التي تم التحقق منها مباشرة
     foreach ($validated['data'] as $studentData) {
-        Memorization::create([
+        $memorization = Memorization::create([
             'student_id' => $studentData['student_id'],
             'teacher_id' => auth()->id(),
-            'surah' => $studentData['surah'],
+            'surah'      => $studentData['surah'],
             'from_verse' => $studentData['from_verse'],
-            'to_verse' => $studentData['to_verse'],
-            'status' => $studentData['status'],
+            'to_verse'   => $studentData['to_verse'],
+            'status'     => $studentData['status'],
             'evaluation' => $studentData['evaluation'],
-            'notes' => $studentData['notes'] ?? null,
-            'date' => $studentData['date'] ?? now(),
+            'notes'      => $studentData['notes'] ?? null,
+            'date'       => $studentData['date'] ?? now(),
         ]);
+
+        // إرسال الإشعار للطالب المعني
+   $studentId = $memorization->student_id; // غيّرها حسب اسم عمودك
+
+$notification = Notification::create([
+    'user_id'         => $studentId,
+    'title'           => 'تم اعتماد الجلسة',
+    'message'         => 'قام المعلم باعتماد جلسة التسميع الخاصة بك.',
+    'type'            => 'memorization_approved',
+    'notifiable_type' => get_class($memorization),
+    'notifiable_id'   => $memorization->id,
+]);
+
+event(new UserNotificationPushed($notification));
     }
 
-    return redirect()->route('teacher.memorization.index')->with('success', 'تم حفظ جميع سجلات التسميع بنجاح.');
+    return redirect()->route('teacher.memorization.index')
+        ->with('success', 'تم حفظ جميع سجلات التسميع واعتمادها وإبلاغ الطلاب بنجاح.');
 }
-
 
     /**
      * Display the specified resource.

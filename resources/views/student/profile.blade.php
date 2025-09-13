@@ -410,7 +410,7 @@
 
 @section('title', 'الملف الشخصي')
 
-@section('js')
+@push('js')
 <script>
     function showImg(e) {
         const file = e.target.files[0];
@@ -520,4 +520,4 @@
         }
     });
 </script>
-@endsection
+@endpush

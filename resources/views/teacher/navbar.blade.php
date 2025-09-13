@@ -3,8 +3,8 @@
     <div class="container-fluid">
 
         <!-- Sidebar Toggle Button for Mobile -->
-        <button id="sidebarToggle" class="btn btn-link me-3 d-lg-none">
-            <i class="fas fa-bars fa-lg text-success"></i>
+        <button class="btn btn-link me-3 d-lg-none">
+            <i  id="sidebarToggle" class="fas fa-bars fa-lg text-success"></i>
 
         </button>
 

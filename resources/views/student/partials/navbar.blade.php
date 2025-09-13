@@ -14,6 +14,10 @@
     $unreadMessagesCount = $unreadMessagesCount ?? 0; // عدّل من الكنترولر
 @endphp
 
+
+
+
+
 <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="container-fluid align-items-center">
 
@@ -29,27 +33,56 @@
     <ul id="topbar-actions" class="navbar-nav ms-auto align-items-center flex-row flex-nowrap gap-2">
 
       {{-- الإشعارات --}}
-      <li class="nav-item dropdown" data-bs-display="static" data-bs-auto-close="outside">
-        <a class="nav-link position-relative" href="#" id="notifDropdown" role="button"
-           data-bs-toggle="dropdown" aria-expanded="false">
-          <i class="fas fa-bell"></i>
-          @if ($unreadNotifications > 0)
-            <span class="notification-badge">{{ $unreadNotifications }}</span>
+   <li class="nav-item dropdown" data-bs-display="static" data-bs-auto-close="outside">
+  <a class="nav-link position-relative" href="#" id="notifDropdown" role="button"
+     data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fas fa-bell"></i>
+    @if ($unreadNotifications > 0)
+      <span class="notification-badge">{{ $unreadNotifications }}</span>
+    @endif
+  </a>
+
+{{-- داخل student/partials/navbar.blade.php --}}
+<ul id="notifMenu" class="dropdown-menu dropdown-menu-end p-0" aria-labelledby="notifDropdown"
+    style="min-width:320px; max-width:92vw;">
+  <li class="p-3 border-bottom d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">الإشعارات</span>
+    <form id="markAllReadForm" action="{{ route('notifications.read_all') }}" method="post">
+      @csrf
+      <button type="submit" class="btn btn-sm btn-outline-secondary">تحديد الكل كمقروء</button>
+    </form>
+  </li>
+
+  @forelse(($notifList ?? collect()) as $n)
+    <li data-notif-id="{{ $n->id }}" data-read="{{ $n->read ? '1' : '0' }}">
+      <a class="dropdown-item py-3 d-flex align-items-start {{ $n->read ? '' : 'fw-semibold' }}" href="#"
+         data-action="open-notif">
+        <i class="fa-regular {{ $n->type==='memorization_approved' ? 'fa-circle-check text-success' : 'fa-bell text-primary' }} me-2"></i>
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <strong class="notif-title">{{ $n->title ?? 'إشعار جديد' }}</strong>
+            @unless($n->read)
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success">جديد</span>
+            @endunless
+          </div>
+          @if($n->message)
+            <div class="text-muted small mt-1">{{ $n->message }}</div>
           @endif
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end p-0" aria-labelledby="notifDropdown"
-            style="min-width:320px; max-width:92vw;">
-          <li class="p-3 border-bottom fw-semibold">الإشعارات</li>
-          <li><a class="dropdown-item py-3" href="#"><i class="fa-regular fa-circle-check me-2 text-success"></i>تم اعتماد جلسة التسمّع</a></li>
-          <li><a class="dropdown-item py-3" href="#"><i class="fa-regular fa-calendar me-2 text-primary"></i>موعد مراجعة غدًا 10:00</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item text-center py-2" href="#">عرض كل الإشعارات</a></li>
-        </ul>
+          <div class="text-muted small mt-1">{{ $n->created_at->diffForHumans() }}</div>
+        </div>
+      </a>
+    </li>
+  @empty
+    <li class="p-3 text-muted">لا توجد إشعارات بعد.</li>
+  @endforelse
+
+  <li><hr class="dropdown-divider"></li>
+  {{-- <li><a class="dropdown-item text-center py-2" href="{{ route('notifications.index') }}">عرض كل الإشعارات</a></li> --}}
+</ul>
 
 
+</li>
 
-
-      </li>
 
       {{-- الرسائل --}}
       <li class="nav-item dropdown" data-bs-display="static" data-bs-auto-close="outside">

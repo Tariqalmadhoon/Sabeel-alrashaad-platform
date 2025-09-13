@@ -25,10 +25,12 @@
     {{-- css Data Table --}}
     <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
 
+     {{-- @vite(['resources/css/app.css','resources/js/app.js']) --}}
 
 
     <!-- Custom CSS -->
     @yield('css')
+
 
     <style>
         :root {
@@ -179,6 +181,7 @@
 
 
 
+
     <!-- Sidebar -->
     @include('teacher.sidebar')
 
@@ -205,6 +208,22 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    {{---بديل vite ---}}
+
+    <script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+<script>
+  window.Echo = new Echo({
+    broadcaster: 'pusher',
+    key: '{{ config('broadcasting.connections.pusher.key') }}',
+    cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+    forceTLS: true,
+    authEndpoint: '/broadcasting/auth',
+    withCredentials: true,
+  });
+</script>
 
     <!-- Custom JS -->
     <script>
@@ -250,7 +269,7 @@
 
 
 
-    @yield('js')
+    @stack('js')
     {{-- script Data Table --}}
     <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
