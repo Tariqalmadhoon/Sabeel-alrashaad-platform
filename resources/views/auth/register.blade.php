@@ -121,7 +121,9 @@
       font-weight: bold;
       font-size: 15px;
     }
-
+    .modal-buttons a:hover {
+            text-decoration: underline;
+        }
     .sign-up {
       margin-top: 20px;
       font-size: 14px;
@@ -144,9 +146,12 @@
       cursor: pointer;
     }
 
-    .input-button:hover {
-      background: #63b364;
-    }
+    
+      .input-button:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                 }
+    
 .input-block {
             position: relative; 
             display: flex;

@@ -20,7 +20,7 @@ class Group extends Model
     // علاقة المجموعة مع المعلم
     public function teacher()
     {
-        return $this->belongsTo(User::class, 'teacher_id');
+        return $this->belongsTo(User::class, 'teacher_id', 'id');
     }
 
     // علاقة المجموعة مع الطلاب
