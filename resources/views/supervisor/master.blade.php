@@ -35,8 +35,12 @@
 
 
         .bg-gradient-green {
-            background-image: linear-gradient(135deg, #3e873e, #1f4b1c);
-            color: #fff;
+            background: linear-gradient(to bottom,
+                    #26B45A 30%,
+                    #2EB560 38%,
+                    #16A34A 53%,
+                    #116A32 100%);
+            color: white;
         }
 
         .btn-primary {
@@ -47,12 +51,41 @@
         .btn-primary:hover {
             background-color: #3caa35
         }
+         a {
+            color: white;
+            transition: color 0.3s;
+        }
 
-        /* .dropdown-header{
-         background-image: linear-gradient(135deg, #1ac31a, #125d0d);
-         border:#125d0d;
+        a:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
 
-        } */
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .collapse-item {
+            color: white !important;
+        }
+
+        .collapse-item:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .sidebar .collapse-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white !important;
+        }
+
+        .sidebar .nav-link.active {
+            color: white !important;
+        }
+        
+        .sidebar .nav-item img {
+         width: 26px;
+         height: 26px;
+         margin-left: 10px;
+           }
 
         .topbar .dropdown-list .dropdown-header {
             background-image: linear-gradient(135deg, #1ac31a, #125d0d);
@@ -60,6 +93,7 @@
 
 
         }
+        
     </style>
 
     @if (App::getLocale() == 'ar')
@@ -105,11 +139,13 @@
             .mx-auto {
                 margin-left: unset !important;
                 margin-right: auto !important;
+               
             }
 
             @media (max-width: 767px) {
                 .sidebar .nav-item .collapse {
                     right: 111px;
+                  
                 }
             }
         </style>
@@ -144,10 +180,10 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
                 href="{{ route('supervisor.index') }}">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-book"></i>
+                <div class="sidebar-brand-icon">
+                   <img src="{{ asset('assets/icon/quran.png') }}" alt="site icon" width="50" height="50">
                 </div>
-                <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold">سبيل الرشاد</div>
             </a>
 
 
@@ -157,7 +193,7 @@
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('supervisor.index') }}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="Dashboard icon">
                     <span>{{ __('supervisor.dashboard') }} <b>' المشرف '</b> </span>
 
                 </a>
@@ -171,7 +207,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="true" aria-controls="collapseUsers">
-                    <i class="fas fa-users"></i>
+                    <img src="{{ asset('assets/icon/training.png') }}" alt="trainer icon">
                     <span>{{ __('supervisor.usermanege') }}</span>
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
@@ -190,7 +226,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
                     aria-expanded="true" aria-controls="collapseGroups">
-                    <i class="fas fa-layer-group"></i>
+                    <img src="{{ asset('assets/icon/people.png') }}" alt="people icon">
                     <span>{{ __('supervisor.groups') }}</span>
                 </a>
                 <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
@@ -208,7 +244,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
                     aria-expanded="true" aria-controls="collapseStudents">
-                    <i class="fas fa-user-plus"></i>
+                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="add icon">
                     <span>{{ __('supervisor.students') }}</span>
                 </a>
                 <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
@@ -225,7 +261,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance"
                     aria-expanded="true" aria-controls="collapseAttendance">
-                    <i class="fas fa-calendar-check"></i>
+                  <img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">
                     <span>{{ __('supervisor.attendance') }}</span>
                 </a>
                 <div id="collapseAttendance" class="collapse" aria-labelledby="headingAttendance"
@@ -243,7 +279,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
                     aria-expanded="true" aria-controls="collapseTasmie">
-                    <i class="fas fa-book-reader"></i>
+                    <img src="{{ asset('assets/icon/voice.png') }}" alt="voice icon">
                     <span>{{ __('supervisor.tasmie') }}</span>
                 </a>
                 <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
@@ -261,7 +297,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="true" aria-controls="collapseReview">
-                    <i class="fas fa-repeat"></i>
+                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
                     <span>{{ __('supervisor.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" aria-labelledby="headingReview"
@@ -278,7 +314,8 @@
               <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center"
              href="{{ route('supervisor.remote-sessions.index') }}">
-            <i class="fas fa-video me-2"></i><span>{{ __('supervisor.session') }}</span>
+                                <img src="{{ asset('assets/icon/camcorder.png') }}" alt="site icon">
+           <span>{{ __('supervisor.session') }}</span>
           </a>
         </li>
 
@@ -286,7 +323,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseEvaluation" aria-expanded="true" aria-controls="collapseEvaluation">
-                    <i class="fas fa-star"></i>
+                    <img src="{{ asset('assets/icon/star.png') }}" alt="star icon">
                     <span>{{ __('supervisor.evaluation') }}</span>
                 </a>
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
@@ -298,10 +335,11 @@
             </li>
 
             <!-- Nav Item - الإشعارات -->
+            
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
-                    <i class="fas fa-bell"></i>
+                 <img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">
                     <span>{{ __('supervisor.notifications') }}</span>
                 </a>
                 <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
@@ -343,12 +381,13 @@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
-                            <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
-                                <i class="fas fa-university mr-1"></i>
+                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center; 
+                             margin-left: 300px; background-color: #16A34A;   border-radius: 13px;">
+                                
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
                                 @else
-                                    <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
+                                    <p class="mt-2">لا يوجد مركز مرتبط بهذا المستخدم</p>
                                 @endif
 
                             </span>
@@ -414,11 +453,12 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <i class="fas fa-comments"></i>
+                             <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
+
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter"> {{ $chat_unread }}</span>
 
-                                    </span>
+                                    
                                 @endif
                             </a>
                         </li>
@@ -433,7 +473,7 @@
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-bell fa-fw"></i>
+                              <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
                                 <!-- Counter - Alerts -->
                                 <span class="badge badge-danger badge-counter">3+</span>
                             </a>
@@ -566,7 +606,7 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2020</span>
+                        <span>Copyright &copy; Sabeel Alrashaad {{ date('Y') }}</span>
                     </div>
                 </div>
             </footer>

@@ -18,7 +18,7 @@
         <li class="nav-item">
           <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.dashboard') }}">
-            <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
+            <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon"><span>الإحصائيات</span>
           </a>
         </li>
 
@@ -26,7 +26,7 @@
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.students.index') }}">
-            <i class="fas fa-user-graduate me-2"></i><span>الطلاب</span>
+            <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب</span>
           </a>
         </li>
 
@@ -42,7 +42,7 @@
               {{ $attActive ? 'active' : 'text-white-50' }}"
         data-bs-toggle="collapse" data-bs-target="#attCollapse"
         aria-expanded="{{ $attActive ? 'true' : 'false' }}">
-  <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
+  <span><img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">الحضور</span>
 
   <span class="d-inline-flex align-items-center gap-2">
     @if($pendingAttendance>0)
@@ -122,7 +122,7 @@
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.evaluations.index') }}">
-            <i class="fas fa-star me-2"></i><span>التقييمات</span>
+           <img src="{{ asset('assets/icon/star.png') }}" alt="star icon"><span>التقييمات</span>
           </a>
         </li>
 
@@ -136,7 +136,8 @@
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.remote-sessions.index') }}">
-            <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
+             <img src="{{ asset('assets/icon/camcorder.png') }}" alt="cam icon">
+            <span>جلسات عن بُعد</span>
           </a>
         </li>
 
@@ -145,7 +146,7 @@
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white-50' }}"
              href="#">
-            <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
+            <span><img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">الإشعارات</span>
             @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
           </a>
         </li>
@@ -154,7 +155,7 @@
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white-50' }}"
              href="#">
-            <i class="fas fa-file-export me-2"></i><span>التقارير</span>
+     <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon"><span>التقارير</span>
           </a>
         </li>
 
@@ -164,9 +165,9 @@
     {{-- Footer --}}
     <div class="mt-auto p-3 border-top border-white border-opacity-10">
       <div class="d-flex justify-content-between align-items-center">
-        <a href="#" class="text-white-50 small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
+        <a href="#" class="text-white-50 small"><img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon" width="26"> الإعدادات</a>
         <form action="{{ route('logout') }}" method="POST" class="m-0">@csrf
-          <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> خروج</button>
+          <button class="btn btn-sm btn-outline-danger"><img src="{{ asset('assets/icon/exit.png') }}" alt="attendant icon" width="15"> خروج</button>
         </form>
       </div>
     </div>
