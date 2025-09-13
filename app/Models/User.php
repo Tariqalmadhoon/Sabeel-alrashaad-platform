@@ -31,7 +31,7 @@ class User extends Authenticatable
 // علاقة المشرف مع المركز المشرف عليه (One to One)
 public function center()
 {
-    return $this->hasOne(Center::class, 'supervisor_id', 'id');
+    return $this->hasOne(Center::class, 'supervisor_id');
 }
 
     // علاقة الطالب مع الحفظ
@@ -65,10 +65,16 @@ public function center()
     }
 
     // علاقة المستخدم مع الإشعارات
-    public function notifications()
-    {
-        return $this->hasMany(Notification::class);
-    }
+    public function appNotifications()
+{
+    return $this->hasMany(AppNotification::class, 'user_id');
+}
+
+public function unreadAppNotifications()
+{
+    return $this->appNotifications()->where('read', 0);
+}
+
 
     // علاقة الطالب مع التقييمات
     public function evaluations()
@@ -119,8 +125,6 @@ public function center()
 
 
 
-
-
 public function groupsAsTeacher()
 {
     return $this->hasMany(Group::class, 'teacher_id');
@@ -132,7 +136,7 @@ public function groupsAsStudent()
 }
 
 public function group() {
-    return $this->hasOne(Group::class, 'teacher_id', 'id');
+    return $this->hasOne(Group::class, 'teacher_id');
 }
 
 

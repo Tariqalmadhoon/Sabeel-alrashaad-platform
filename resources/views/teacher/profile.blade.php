@@ -1,292 +1,523 @@
 @extends('teacher.master')
-@section('title' , 'الصفحة الشخصية')
+
 @section('css')
 <style>
-    .prev-img {
+    .profile-container {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .profile-container:hover {
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 30px;
+        animation: fadeInDown 0.6s ease;
+    }
+
+    .profile-header h1 {
+        color: #2c3e50;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+    .profile-header h1:after {
+        content: '';
+        position: absolute;
+        width: 50%;
+        height: 3px;
+        background: linear-gradient(to right, #3498db, #2ecc71);
+        bottom: -10px;
+        left: 25%;
+        border-radius: 3px;
+    }
+
+    .profile-image-container {
+        position: relative;
+        margin: 0 auto 20px;
         width: 200px;
         height: 200px;
+        transition: all 0.3s ease;
+    }
+
+    .profile-image {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         border-radius: 50%;
-        padding: 5px;
-        border: 1px dashed #b8b8b8;
+        border: 3px solid #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         cursor: pointer;
-        transition: all .3s ease
+        transition: all 0.3s ease;
     }
-    .prev-img:hover {
-        opacity: .8;
+
+    .profile-image:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
     }
+
+    .image-edit-label {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: #3498db;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(52, 152, 219, 0.5);
+    }
+
+    .image-edit-label:hover {
+        background: #2980b9;
+        transform: scale(1.1);
+    }
+
     .prev-img-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #06060687;
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(8px);
-    display: none;
-}
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
 
-.prev-img-modal img {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    object-fit: cover
-}
+    .prev-img-modal.show {
+        opacity: 1;
+        display: flex;
+        animation: fadeIn 0.3s ease;
+    }
 
-.pass-wrapper {
-    position: relative;
-}
+    .prev-img-modal img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transform: scale(0.9);
+        transition: all 0.3s ease;
+    }
 
-.pass-wrapper i {
-    position: absolute;
-    right: 10px;
-    top: 12px
-}
+    .prev-img-modal.show img {
+        transform: scale(1);
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .close-modal:hover {
+        transform: rotate(90deg);
+        color: #e74c3c;
+    }
+
+    .form-section {
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .form-section h4 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f1f1f1;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+    }
+
+    .pass-wrapper {
+        position: relative;
+    }
+
+    .pass-wrapper i {
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        color: #7f8c8d;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .pass-wrapper i:hover {
+        color: #3498db;
+    }
+
+    #meter {
+        width: 100%;
+        height: 5px;
+        margin-top: 5px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    #meter::-webkit-progress-bar {
+        background-color: #f1f1f1;
+        border-radius: 5px;
+    }
+
+    #meter::-webkit-progress-value {
+        border-radius: 5px;
+        background: linear-gradient(to right, #e74c3c, #f39c12, #2ecc71);
+        transition: width 0.5s ease;
+    }
+
+    .textbox {
+        font-size: 12px;
+        color: #7f8c8d;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .btn-success {
+        background: linear-gradient(to right, #2ecc71, #27ae60);
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    }
+
+    .alert {
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: none;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .alert-danger {
+        background-color: #ffecec;
+        color: #e74c3c;
+    }
+
+    .alert-success {
+        background-color: #e8f8f0;
+        color: #27ae60;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .profile-image-container {
+            width: 150px;
+            height: 150px;
+        }
+
+        .prev-img-modal img {
+            width: 250px;
+            height: 250px;
+        }
+    }
 </style>
 @endsection
 
 @section('content')
-<!-- Page Heading -->
-<h1 class="h3 mb-4 text-gray-800">الصفحة الشخصية </h1>
-
-<form action="{{ route('teacher.profile_data') }}" method="POST" enctype="multipart/form-data">
-@csrf
-@method('put')
-
-<div class="prev-img-modal">
-    <img src="https://via.placeholder.com/300x300" alt="">
-</div>
-
-<div class="row">
-    <div class="col-md-3">
-        @php
-            if($teacher->image) {
-                $src = asset('images/'.$teacher->image->path);
-            }else {
-                $src = 'https://ui-avatars.com/api/?background=random&name='.$teacher->name;
-            }
-        @endphp
-        <div class="text-center">
-            <img  title="Edit your photo" class="prev-img" id="prevImg2" src="{{ $src }}" alt="">
-        <br>
-        <label for="image" class=" mt-2 btn btn-sm btn-dark">Edit Image</label>
-        <input type="file" onchange="showImg(event)" name="image" id="image" style="display: none">
+<div class="container-fluid">
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>الملف الشخصي</h1>
         </div>
-    </div>
-    <div class="col-md-9">
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+
+        <form action="{{ route('teacher.profile_data') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('put')
+
+            <div class="prev-img-modal">
+                <span class="close-modal">&times;</span>
+                <img src="https://via.placeholder.com/300x300" alt="">
             </div>
-        @endif
 
-        @if (session('msg'))
-            <div class="alert alert-success">{{ session('msg') }}</div>
-        @endif
-        <div class="mb-3">
-            <label>Name</label>
-            <input type="text" class="form-control" name="name" value="{{ old('name', $teacher->name) }}">
-        </div>
+            <div class="row">
+                <div class="col-md-4 col-lg-3">
+                    <div class="profile-image-container">
+                        @php
+                            if($teacher->image) {
+                                $src = asset('images/'.$teacher->image->path);
+                            }else {
+                                $src = 'https://ui-avatars.com/api/?background=random&name='.$teacher->name;
+                            }
+                        @endphp
+                        <img title="انقر لعرض الصورة" class="profile-image" id="prevImg2" src="{{ $src }}" alt="">
+                        <label for="image" class="image-edit-label">
+                            <i class="fas fa-camera"></i>
+                        </label>
+                        <input type="file" onchange="showImg(event)" name="image" id="image" style="display: none">
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label>Email</label>
-            <input type="email" class="form-control" disabled value="{{ $teacher->email }}">
-        </div>
+                <div class="col-md-8 col-lg-9">
+                    <div class="form-section">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
+                        @if (session('msg'))
+                            <div class="alert alert-success">{{ session('msg') }}</div>
+                        @endif
 
-            <div class="mb-3">
-            <label>phone</label>
-            <input type="text" class="form-control" name="phone" value="{{ old('phone', $teacher->phone) }}">
-        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الاسم</label>
+                                <input type="text" class="form-control" name="name" value="{{ old('name', $teacher->name) }}">
+                            </div>
 
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" disabled value="{{ $teacher->email }}">
+                            </div>
+                        </div>
 
-            <div class="mb-3">
-            <label>address</label>
-            <input type="text" class="form-control" name="address" value="{{ old('address', $teacher->address) }}">
-        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">رقم الهاتف</label>
+                                <input type="text" class="form-control" name="phone" value="{{ old('phone', $teacher->phone) }}">
+                            </div>
 
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">العنوان</label>
+                                <input type="text" class="form-control" name="address" value="{{ old('address', $teacher->address) }}">
+                            </div>
+                        </div>
 
-            <div class="mb-3">
-            <label>Birth Date</label>
-            <input type="date" class="form-control" name="birth_date" value="{{ old('birth_date', $teacher->birth_date) }}">
-        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تاريخ الميلاد</label>
+                                <input type="date" class="form-control" name="birth_date" value="{{ old('birth_date', $teacher->birth_date) }}">
+                            </div>
 
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الجنس</label>
+                                @php
+                                    $gender = $teacher->gender ?? '';
+                                @endphp
+                                <select name="gender" class="form-control">
+                                    <option value="male" {{ $gender === 'male' ? 'selected' : '' }}>ذكر</option>
+                                    <option value="female" {{ $gender === 'female' ? 'selected' : '' }}>أنثى</option>
+                                </select>
+                            </div>
+                        </div>
 
-<div class="mb-3">
-    <label>الجنس</label>
-    @php
-        $gender = $teacher->gender ?? '';
-    @endphp
-    <select name="gender" class="form-control">
-        <option value="male" {{ $gender === 'male' ? 'selected' : '' }}>ذكر</option>
-        <option value="female" {{ $gender === 'female' ? 'selected' : '' }}>أنثى</option>
-    </select>
-</div>
+                        <div class="password-section mt-4">
+                            <h4><i class="fas fa-lock me-2"></i>تغيير كلمة المرور</h4>
 
+                            <div class="mb-3">
+                                <label class="form-label">كلمة المرور الحالية</label>
+                                <div class="pass-wrapper">
+                                    <input type="password" class="form-control" id="current" name="current_password">
+                                    <i class="fas fa-eye toggle-password"></i>
+                                </div>
+                            </div>
 
-        <br>
-        <h4>Update your password</h4>
-        <div class="mb-3">
-            <label>Current Password</label>
-            <input type="password" class="form-control" id="current" name="current_password">
-        </div>
-        <div class="mb-3">
-            <label>New Password</label>
-            <div class="pass-wrapper">
-                <input type="password" disabled id="password" class="form-control new" name="password">
-                <i class="fas fa-eye"></i>
+                            <div class="mb-3">
+                                <label class="form-label">كلمة المرور الجديدة</label>
+                                <div class="pass-wrapper">
+                                    <input type="password" disabled id="password" class="form-control new" name="password">
+                                    <i class="fas fa-eye toggle-password"></i>
+                                </div>
+                                <progress style="display: none" max="100" value="0" id="meter"></progress>
+                                <span class="textbox"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">تأكيد كلمة المرور</label>
+                                <div class="pass-wrapper">
+                                    <input type="password" disabled class="form-control new" name="password_confirmation">
+                                    <i class="fas fa-eye toggle-password"></i>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-success"><i class="fas fa-save me-2"></i> حفظ التغييرات</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <progress style="display: none" max="100" value="0" id="meter"></progress>
-            <span class="textbox"></span>
-        </div>
-        <div class="mb-3">
-            <label>Confirm Password</label>
-            <input type="password" disabled class="form-control new" name="password_confirmation">
-        </div>
-
-        <button class="btn btn-success mb-4"><i class="fas fa-save"></i> Update</button>
+        </form>
     </div>
 </div>
-</form>
-
 @endsection
 
-@section('title', 'Dashboard')
+@section('title', 'الملف الشخصي')
 
-
-@section('js')
-
+@push('js')
 <script>
-        function showImg(e) {
-
-            const file = e.target.files[0]
-
-            if (file) {
-                prevImg2.src = URL.createObjectURL(file)
-            }
+    function showImg(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                $('#prevImg2').attr('src', event.target.result);
+            };
+            reader.readAsDataURL(file);
         }
+    }
 
-    $('.prev-img').click(function() {
-        let url = $(this).attr('src')
+    // Show image modal
+    $('.profile-image').click(function() {
+        let url = $(this).attr('src');
+        $('.prev-img-modal img').attr('src', url);
+        $('.prev-img-modal').addClass('show');
+    });
 
-        $('.prev-img-modal img').attr('src', url)
+    // Close modal
+    $('.close-modal, .prev-img-modal').click(function(e) {
+        if (e.target === this || $(e.target).hasClass('close-modal')) {
+            $('.prev-img-modal').removeClass('show');
+        }
+    });
 
-        $('.prev-img-modal').css('display', 'flex')
-    })
+    // Prevent modal close when clicking on image
+    $('.prev-img-modal img').click(function(e) {
+        e.stopPropagation();
+    });
 
-    $('.prev-img-modal').click(function() {
-        $('.prev-img-modal').hide();
-    })
-
+    // Check current password
     $('#current').blur(function() {
-        $.ajax({
-            url: '{{ route("teacher.check_password") }}',
-            type: 'post',
-            data: {
-                _token: '{{ csrf_token() }}',
-                password: $('#current').val()
-            },
-            success: function(res) {
-                if(res) {
-                    $('.new').prop('disabled', false)
-                    $('#current').removeClass('is-invalid')
-                    $('#current').addClass('is-valid')
-                }else {
-                    $('.new').prop('disabled', true)
-                    $('.new').val('')
-                    $('#current').removeClass('is-valid')
-                    $('#current').addClass('is-invalid')
+        if ($(this).val().length > 0) {
+            $.ajax({
+                url: '{{ route("teacher.check_password") }}',
+                type: 'post',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    password: $('#current').val()
+                },
+                success: function(res) {
+                    if(res) {
+                        $('.new').prop('disabled', false)
+                        $('#current').removeClass('is-invalid')
+                        $('#current').addClass('is-valid')
+                    } else {
+                        $('.new').prop('disabled', true)
+                        $('.new').val('')
+                        $('#current').removeClass('is-valid')
+                        $('#current').addClass('is-invalid')
+                    }
                 }
-            }
-        });
-    })
+            });
+        }
+    });
 
+    // Password strength meter
     var code = document.getElementById("password");
+    var strengthbar = document.getElementById("meter");
+    var display = document.getElementsByClassName("textbox")[0];
 
-var strengthbar = document.getElementById("meter");
-var display = document.getElementsByClassName("textbox")[0];
+    code.addEventListener("keyup", function() {
+        if(code.value.length > 0) {
+            strengthbar.style.display = 'block';
+        } else {
+            strengthbar.style.display = 'none';
+        }
+        checkpassword(code.value);
+    });
 
-code.addEventListener("keyup", function() {
-    if(code.value.length > 0) {
-        strengthbar.style.display = 'block'
-    }else {
-        strengthbar.style.display = 'none'
-    }
-  checkpassword(code.value);
-});
+    function checkpassword(password) {
+        var strength = 0;
+        if (password.match(/[a-z]+/)) strength += 1;
+        if (password.match(/[A-Z]+/)) strength += 1;
+        if (password.match(/[0-9]+/)) strength += 1;
+        if (password.match(/[$@#&!]+/)) strength += 1;
 
-
-function checkpassword(password) {
-  var strength = 0;
-  if (password.match(/[a-z]+/)) {
-    strength += 1;
-  }
-  if (password.match(/[A-Z]+/)) {
-    strength += 1;
-  }
-  if (password.match(/[0-9]+/)) {
-    strength += 1;
-  }
-  if (password.match(/[$@#&!]+/)) {
-    strength += 1;
-
-  }
-
-  if (password.length < 6) {
-    display.innerHTML = "minimum number of characters is 6";
-  }
-
-  if (password.length > 12) {
-    display.innerHTML = "maximum number of characters is 12";
-  }
-
-  switch (strength) {
-    case 0:
-      strengthbar.value = 0;
-      break;
-
-    case 1:
-      strengthbar.value = 25;
-      break;
-
-    case 2:
-      strengthbar.value = 50;
-      break;
-
-    case 3:
-      strengthbar.value = 75;
-      break;
-
-    case 4:
-      strengthbar.value = 100;
-      break;
-  }
-}
-    // $('#current').keyup(function() {
-    //     if($(this).val().length > 0) {
-    //         $('.new').prop('disabled', false)
-    //     }else {
-    //         $('.new').prop('disabled', true)
-    //         $('.new').val('')
-    //     }
-    // })
-
-    document.querySelector('.pass-wrapper i').onclick = () => {
-        if(code.type == 'password') {
-            code.type = 'text'
-        }else {
-            code.type = 'password'
+        if (password.length < 6) {
+            display.innerHTML = "الحد الأدنى لعدد الأحرف هو 6";
+        } else if (password.length > 12) {
+            display.innerHTML = "الحد الأقصى لعدد الأحرف هو 12";
+        } else {
+            display.innerHTML = "";
         }
 
+        switch (strength) {
+            case 0: strengthbar.value = 0; break;
+            case 1: strengthbar.value = 25; break;
+            case 2: strengthbar.value = 50; break;
+            case 3: strengthbar.value = 75; break;
+            case 4: strengthbar.value = 100; break;
+        }
     }
-</script>
 
-@endsection
+    // Toggle password visibility
+    $('.toggle-password').click(function() {
+        const input = $(this).siblings('input');
+        const icon = $(this);
+
+        if (input.attr('type') === 'password') {
+            input.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            input.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+</script>
+@endpush

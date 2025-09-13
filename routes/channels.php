@@ -11,4 +11,6 @@ Broadcast::channel('conversation.{conversationId}', function ($user, $conversati
 });
 Broadcast::channel('App.Models.User.{id}', fn($user,$id)=>(int)$user->id===(int)$id);
 
-
+Broadcast::channel('user.{id}', function ($user, $id) {
+    return (int) $user->id === (int) $id;
+});

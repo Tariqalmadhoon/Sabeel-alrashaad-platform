@@ -8,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <title> @yield('title')</title>
 
@@ -33,8 +35,12 @@
 
 
         .bg-gradient-green {
-            background-image: linear-gradient(135deg, #3e873e, #1f4b1c);
-            color: #fff;
+            background: linear-gradient(to bottom,
+                    #26B45A 30%,
+                    #2EB560 38%,
+                    #16A34A 53%,
+                    #116A32 100%);
+            color: white;
         }
 
         .btn-primary {
@@ -45,12 +51,41 @@
         .btn-primary:hover {
             background-color: #3caa35
         }
+         a {
+            color: white;
+            transition: color 0.3s;
+        }
 
-        /* .dropdown-header{
-         background-image: linear-gradient(135deg, #1ac31a, #125d0d);
-         border:#125d0d;
+        a:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
 
-        } */
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .collapse-item {
+            color: white !important;
+        }
+
+        .collapse-item:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .sidebar .collapse-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white !important;
+        }
+
+        .sidebar .nav-link.active {
+            color: white !important;
+        }
+        
+        .sidebar .nav-item img {
+         width: 26px;
+         height: 26px;
+         margin-left: 10px;
+           }
 
         .topbar .dropdown-list .dropdown-header {
             background-image: linear-gradient(135deg, #1ac31a, #125d0d);
@@ -58,6 +93,7 @@
 
 
         }
+        
     </style>
 
     @if (App::getLocale() == 'ar')
@@ -103,11 +139,13 @@
             .mx-auto {
                 margin-left: unset !important;
                 margin-right: auto !important;
+               
             }
 
             @media (max-width: 767px) {
                 .sidebar .nav-item .collapse {
                     right: 111px;
+                  
                 }
             }
         </style>
@@ -142,10 +180,10 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center"
                 href="{{ route('supervisor.index') }}">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-book"></i>
+                <div class="sidebar-brand-icon">
+                   <img src="{{ asset('assets/icon/quran.png') }}" alt="site icon" width="50" height="50">
                 </div>
-                <div class="sidebar-brand-text mx-3">{{ env('APP_NAME') }} </div>
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold">سبيل الرشاد</div>
             </a>
 
 
@@ -155,7 +193,7 @@
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('supervisor.index') }}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="Dashboard icon">
                     <span>{{ __('supervisor.dashboard') }} <b>' المشرف '</b> </span>
 
                 </a>
@@ -169,7 +207,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="true" aria-controls="collapseUsers">
-                    <i class="fas fa-users"></i>
+                    <img src="{{ asset('assets/icon/training.png') }}" alt="trainer icon">
                     <span>{{ __('supervisor.usermanege') }}</span>
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
@@ -188,7 +226,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
                     aria-expanded="true" aria-controls="collapseGroups">
-                    <i class="fas fa-layer-group"></i>
+                    <img src="{{ asset('assets/icon/people.png') }}" alt="people icon">
                     <span>{{ __('supervisor.groups') }}</span>
                 </a>
                 <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
@@ -206,7 +244,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
                     aria-expanded="true" aria-controls="collapseStudents">
-                    <i class="fas fa-user-plus"></i>
+                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="add icon">
                     <span>{{ __('supervisor.students') }}</span>
                 </a>
                 <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
@@ -223,7 +261,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAttendance"
                     aria-expanded="true" aria-controls="collapseAttendance">
-                    <i class="fas fa-calendar-check"></i>
+                  <img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">
                     <span>{{ __('supervisor.attendance') }}</span>
                 </a>
                 <div id="collapseAttendance" class="collapse" aria-labelledby="headingAttendance"
@@ -241,7 +279,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
                     aria-expanded="true" aria-controls="collapseTasmie">
-                    <i class="fas fa-book-reader"></i>
+                    <img src="{{ asset('assets/icon/voice.png') }}" alt="voice icon">
                     <span>{{ __('supervisor.tasmie') }}</span>
                 </a>
                 <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
@@ -259,7 +297,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="true" aria-controls="collapseReview">
-                    <i class="fas fa-repeat"></i>
+                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
                     <span>{{ __('supervisor.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" aria-labelledby="headingReview"
@@ -276,7 +314,8 @@
               <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center"
              href="{{ route('supervisor.remote-sessions.index') }}">
-            <i class="fas fa-video me-2"></i><span>{{ __('supervisor.session') }}</span>
+                                <img src="{{ asset('assets/icon/camcorder.png') }}" alt="site icon">
+           <span>{{ __('supervisor.session') }}</span>
           </a>
         </li>
 
@@ -284,7 +323,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseEvaluation" aria-expanded="true" aria-controls="collapseEvaluation">
-                    <i class="fas fa-star"></i>
+                    <img src="{{ asset('assets/icon/star.png') }}" alt="star icon">
                     <span>{{ __('supervisor.evaluation') }}</span>
                 </a>
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
@@ -296,10 +335,11 @@
             </li>
 
             <!-- Nav Item - الإشعارات -->
+            
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
-                    <i class="fas fa-bell"></i>
+                 <img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">
                     <span>{{ __('supervisor.notifications') }}</span>
                 </a>
                 <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
@@ -341,12 +381,13 @@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
-                            <span class="badge badge-success px-3 py-2" style="font-size: 14px;">
-                                <i class="fas fa-university mr-1"></i>
+                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center; 
+                             margin-left: 300px; background-color: #16A34A;   border-radius: 13px;">
+                                
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
                                 @else
-                                    <p>لا يوجد مركز مرتبط بهذا المستخدم</p>
+                                    <p class="mt-2">لا يوجد مركز مرتبط بهذا المستخدم</p>
                                 @endif
 
                             </span>
@@ -412,11 +453,12 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('supervisor.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <i class="fas fa-comments"></i>
+                             <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
+
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter"> {{ $chat_unread }}</span>
 
-                                    </span>
+                                    
                                 @endif
                             </a>
                         </li>
@@ -431,7 +473,7 @@
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-bell fa-fw"></i>
+                              <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
                                 <!-- Counter - Alerts -->
                                 <span class="badge badge-danger badge-counter">3+</span>
                             </a>
@@ -564,7 +606,7 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2020</span>
+                        <span>Copyright &copy; Sabeel Alrashaad {{ date('Y') }}</span>
                     </div>
                 </div>
             </footer>
@@ -610,10 +652,102 @@
 
     <!-- Custom scripts for all pages-->
     <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
+
+    <!-- === Realtime (Pusher + Laravel Echo) === -->
+<script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+<script>
+  // Pusher.logToConsole = true; // فعّلها للتشخيص إذا حبيت
+
+  (function () {
+    const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const USER_ID = window.CURRENT_USER_ID ?? {{ auth()->id() ?? 'null' }};
+
+    // تهيئة Echo مرة واحدة فقط
+    window.Echo = new Echo({
+      broadcaster: 'pusher',
+      key: '{{ config('broadcasting.connections.pusher.key') }}',
+      cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+      forceTLS: true,
+      authEndpoint: '/broadcasting/auth',
+      withCredentials: true,
+      authorizer: (channel) => ({
+        authorize: (socketId, callback) => {
+          fetch('/broadcasting/auth', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': CSRF
+            },
+            body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+          })
+          .then(r => r.json()).then(d => callback(false, d))
+          .catch(err => callback(true, err));
+        }
+      })
+    });
+
+    // 1) قناة إشعارات المشرف (اختياري)
+    if (USER_ID) {
+      window.Echo.private(`App.Models.User.${USER_ID}`)
+        .notification((n) => {
+          console.log('Supervisor notif:', n);
+          // Toast بسيط
+          const id = 'toastArea';
+          let area = document.getElementById(id);
+          if (!area) {
+            area = document.createElement('div');
+            area.id = id;
+            area.className = 'toast-container position-fixed bottom-0 start-0 p-3';
+            area.style.zIndex = 1080;
+            document.body.appendChild(area);
+          }
+          const text = (n.message ?? '') + (n.title ? ' — ' + n.title : '');
+          area.insertAdjacentHTML('beforeend', `
+            <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert">
+              <div class="d-flex">
+                <div class="toast-body">${text || 'إشعار جديد'}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+              </div>
+            </div>`);
+          new bootstrap.Toast(area.lastElementChild).show();
+        });
+    }
+
+
+    const convId =
+      window.CONVERSATION_ID ||
+      document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id');
+
+    if (convId) {
+      window.Echo.private(`conversation.${convId}`)
+        // لاحظ النقطة، لأنك عامل broadcastAs('message.sent')
+        .listen('.message.sent', (e) => {
+          // أضف الرسالة مباشرة إلى #messages
+          const box = document.getElementById('messages');
+          if (!box) return;
+          const div = document.createElement('div');
+          div.className = 'mb-3';
+          div.innerHTML = `
+            <div class="font-weight-bold">${(e.user && e.user.name) ? e.user.name : 'مستخدم'}</div>
+            <div>${e.body ?? ''}</div>
+            <small class="text-muted">الآن</small>`;
+          box.appendChild(div);
+          box.scrollTop = box.scrollHeight;
+        })
+        .subscribed(() => console.log('Supervisor subscribed to conversation.' + convId))
+        .error(err => console.error('Conversation channel error:', err));
+    }
+
+    // تشخيص سريع
+    console.log('Echo state:', window.Echo?.connector?.pusher?.connection?.state);
+  })();
+</script>
+<!-- === /Realtime === -->
+
     @yield('js')
     {{-- script Data Table --}}
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
 
     <script>
         $(document).ready(function() {
@@ -649,6 +783,8 @@
             });
         });
     </script>
+
+
 </body>
 
 </html>

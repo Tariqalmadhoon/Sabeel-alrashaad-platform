@@ -6,6 +6,8 @@ use App\Models\Conversation;
 use Illuminate\Support\Facades\View;
 use App\Models\ConversationParticipant;
 use Illuminate\Support\ServiceProvider;
+use App\Models\Notification;
+
 
 
 class AppServiceProvider extends ServiceProvider
@@ -45,6 +47,22 @@ class AppServiceProvider extends ServiceProvider
         $view->with('student' ,$student);
     });
 
+
+
+       View::composer('student.partials.navbar', function ($view) {
+        $user = auth()->user();
+        $notifList = collect();
+        $unreadNotifications = 0;
+
+        if ($user) {
+            $notifList = Notification::where('user_id', $user->id)
+                ->latest()->limit(10)->get();                 // آخر 10
+            $unreadNotifications = Notification::where('user_id', $user->id)
+                ->where('read', false)->count();
+        }
+
+        $view->with(compact('notifList','unreadNotifications'));
+    });
 
 
 

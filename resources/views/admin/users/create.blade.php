@@ -24,7 +24,7 @@
 
         @include('admin.users.form')
 
-        <button type="submit" class="btn btn-success">حفظ</button>
+        <button type="submit" class="btn btn-success" style="background-color:#16A34A;">حفظ</button>
     </form>
 </div>
 @endsection

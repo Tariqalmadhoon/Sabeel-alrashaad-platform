@@ -87,6 +87,12 @@
         .sidebar .nav-link.active {
             color: white !important;
         }
+        .sidebar .nav-item img {
+         width: 26px;
+         height: 26px;
+         margin-left: 10px;
+         margin-right: 10px;
+           }
 
         html[lang="ar"] body {
             direction: rtl;
@@ -143,7 +149,7 @@
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
                 <div class="sidebar-brand-icon"><img src="{{ asset('assets/icon/quran.png') }}" alt="site icon"
                         width="50" height="50"></div>
-                <div class="sidebar-brand-text mx-1">{{ \App\Models\Setting::get('site_name', 'Sabeel Alrashaad') }}
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold"">{{ \App\Models\Setting::get('site_name', 'سبيل الرشاد') }}
                 </div>
 
             </a>
@@ -158,7 +164,7 @@
             <!-- Dashboard -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.index') }}">
-                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="Dashboard icon">
                     <span>{{ __('admin.dashboard') }}</span>
                 </a>
             </li>
@@ -187,7 +193,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters"
                     aria-expanded="false" aria-controls="collapseCenters">
-                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/nabawi-mosque.png') }}" alt="centers icon">
                     <span>{{ __('admin.centers') }}</span>
                 </a>
                 <div id="collapseCenters" class="collapse" data-parent="#accordionSidebar">
@@ -204,7 +210,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="false" aria-controls="collapseUsers">
-                    <img src="{{ asset('assets/icon/profile.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/profile.png') }}" alt="users icon">
 
                     <span>{{ __('admin.usermanege') }}</span>
                 </a>
@@ -222,7 +228,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRoles"
                     aria-expanded="false" aria-controls="collapseRoles">
-                    <i class="fas fa-user-shield"></i>
+                    <img src="{{ asset('assets/icon/key.png') }}" alt="roles icon">
                     <span>Roles & Permissions</span>
                 </a>
                 <div id="collapseRoles" class="collapse" data-parent="#accordionSidebar">
@@ -236,7 +242,7 @@
             <!-- الإعدادات (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.admin.settings') }}">
-                    <i class="fas fa-cogs"></i>
+                <img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon">
                     <span>{{ __('الإعدادات') }}</span>
                 </a>
             </li>
@@ -250,7 +256,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseGroups"
                     aria-expanded="false" aria-controls="collapseGroups">
-                    <img src="{{ asset('assets/icon/people.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/people.png') }}" alt="groups icon">
                     <span>{{ __('admin.groups') }}</span>
                 </a>
                 <div id="collapseGroups" class="collapse" data-parent="#accordionSidebar">
@@ -267,8 +273,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStudents"
                     aria-expanded="false" aria-controls="collapseStudents">
-                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="site icon" width="26"
-                        height="26">
+                    <img src="{{ asset('assets/icon/add-user.png') }}" alt="Registration icon">
                     <span>{{ __('admin.students') }}</span>
                 </a>
                 <div id="collapseStudents" class="collapse" data-parent="#accordionSidebar">
@@ -285,8 +290,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
-                    <img src="{{ asset('assets/icon/attendant-list.png') }}" alt="site icon" width="26"
-                        height="26">
+                    <img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">
                     <span>{{ __('admin.attendance') }}</span>
                 </a>
                 <div id="collapseAttendance" class="collapse" data-parent="#accordionSidebar">
@@ -301,7 +305,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTasmie"
                     aria-expanded="false" aria-controls="collapseTasmie">
-                    <img src="{{ asset('assets/icon/quran2.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/quran2.png') }}" alt="tasmi icon">
                     <span>{{ __('admin.tasmie') }}</span>
                 </a>
                 <div id="collapseTasmie" class="collapse" data-parent="#accordionSidebar">
@@ -318,8 +322,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="false" aria-controls="collapseReview">
-                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon" width="26"
-                        height="26">
+                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
                     <span>{{ __('admin.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">
@@ -336,7 +339,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseEvaluation" aria-expanded="false" aria-controls="collapseEvaluation">
-                    <i class="fas fa-star"></i>
+                    <img src="{{ asset('assets/icon/star.png') }}" alt="star icon">
                     <span>{{ __('admin.evaluation') }}</span>
                 </a>
                 <div id="collapseEvaluation" class="collapse" data-parent="#accordionSidebar">
@@ -354,7 +357,7 @@
             <!-- الاجتماعات عن بُعد (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
-                    <i class="fas fa-video"></i>
+                    <img src="{{ asset('assets/icon/camcorder.png') }}" alt="meeting icon">
                     <span>{{ __('اجتماعات عن بُعد') }}</span>
                 </a>
             </li>
@@ -363,7 +366,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="false" aria-controls="collapseNotifications">
-                    <img src="{{ asset('assets/icon/bell.png') }}" alt="site icon" width="26" height="26">
+                    <img src="{{ asset('assets/icon/bell.png') }}" alt="Notifications icon">
                     <span>{{ __('admin.notifications') }}</span>
                 </a>
                 <div id="collapseNotifications" class="collapse" data-parent="#accordionSidebar">
@@ -381,7 +384,7 @@
             <!-- تقارير عامة (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
-                    <i class="fas fa-chart-bar"></i>
+                  <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon">
                     <span>{{ __('تقارير وإحصاءات') }}</span>
                 </a>
             </li>
@@ -389,7 +392,7 @@
             <!-- سجل النشاط (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
-                    <i class="fas fa-clipboard-list"></i>
+               <img src="{{ asset('assets/icon/activity.png') }}" alt="activity icon">
                     <span>{{ __('سجل النشاط') }}</span>
                 </a>
             </li>
@@ -439,7 +442,7 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('admin.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <i class="fas fa-comments"></i>
+                                <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter">{{ $chat_unread }}</span>
                                 @endif
@@ -450,7 +453,7 @@
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown">
-                                <i class="fas fa-bell fa-fw"></i>
+                                <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
                                 <span class="badge badge-danger badge-counter">3+</span>
                             </a>
                             <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"

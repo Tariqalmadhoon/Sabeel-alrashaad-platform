@@ -18,14 +18,13 @@ class MessageSent implements ShouldBroadcastNow
     public function broadcastOn(){ return new PrivateChannel('conversation.'.$this->message->conversation_id); }
 
     // إن ما بدك تكتب الاسم الكامل في JS، فعّل هذا:
-    public function broadcastAs(){ return 'message.sent'; }
-
-    public function broadcastWith(){
-        return [
-            'id'=>$this->message->id,
-            'body'=>$this->message->body,
-            'user'=>['id'=>$this->message->user->id,'name'=>$this->message->user->name],
-            'created_at'=>$this->message->created_at->toISOString(),
-        ];
-    }
+public function broadcastAs(){ return 'message.sent'; }
+public function broadcastWith(){
+  return [
+    'id'=>$this->message->id,
+    'body'=>$this->message->body,
+    'user'=>['id'=>$this->message->user->id,'name'=>$this->message->user->name],
+    'created_at'=>$this->message->created_at->toIso8601String(), // مهم
+  ];
+}
 }

@@ -3,8 +3,8 @@
     <div class="container-fluid">
 
         <!-- Sidebar Toggle Button for Mobile -->
-        <button id="sidebarToggle" class="btn btn-link me-3 d-lg-none">
-            <i class="fas fa-bars fa-lg text-success"></i>
+        <button class="btn btn-link me-3 d-lg-none">
+            <i  id="sidebarToggle" class="fas fa-bars fa-lg text-success"></i>
 
         </button>
 
@@ -30,11 +30,18 @@
 
             <!-- ضع هذا القسم داخل الـ navbar أو في المكان المناسب -->
 <div class="icon-actions d-flex align-items-center gap-2 flex-nowrap">
+    <!-- Chat -->
+    <a class="nav-link position-relative p-2" href="{{ route('teacher.chat.index') }}">
+       <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26">
+        @if (($chat_unread ?? 0) > 0)
+            <span class="notification-badge">{{ $chat_unread }}</span>
+        @endif
+    </a>
     <!-- Notifications -->
     <div class="dropdown">
         <a class="nav-link position-relative p-2" href="#" role="button" id="notificationsDropdown"
            data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="fas fa-bell fa-lg text-muted"></i>
+            <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26">
             <span class="notification-badge">3</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown">
@@ -44,13 +51,7 @@
         </ul>
     </div>
 
-    <!-- Chat -->
-    <a class="nav-link position-relative p-2" href="{{ route('teacher.chat.index') }}">
-        <i class="fas fa-comments fa-lg"></i>
-        @if (($chat_unread ?? 0) > 0)
-            <span class="notification-badge">{{ $chat_unread }}</span>
-        @endif
-    </a>
+    
 </div>
 
 

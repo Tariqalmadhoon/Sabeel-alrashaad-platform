@@ -8,7 +8,7 @@
     <small class="text-muted">مباشر</small>
   </div>
 
-  <div id="messages" class="card-body" style="height:420px;overflow:auto;">
+  <div id="messages" data-conv-id="{{ $conversation->id }}" class="card-body" style="height:420px;overflow:auto;">
     @foreach($conversation->messages()->latest()->take(80)->get()->reverse() as $m)
       <div class="mb-3 {{ $m->user_id===auth()->id() ? 'text-end' : '' }}">
         <div class="fw-semibold">{{ $m->user->name }}</div>
