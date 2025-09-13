@@ -8,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <title> @yield('title')</title>
 
@@ -603,10 +605,102 @@
 
     <!-- Custom scripts for all pages-->
     <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
+
+    <!-- === Realtime (Pusher + Laravel Echo) === -->
+<script src="https://js.pusher.com/8.2/pusher.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+<script>
+  // Pusher.logToConsole = true; // فعّلها للتشخيص إذا حبيت
+
+  (function () {
+    const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const USER_ID = window.CURRENT_USER_ID ?? {{ auth()->id() ?? 'null' }};
+
+    // تهيئة Echo مرة واحدة فقط
+    window.Echo = new Echo({
+      broadcaster: 'pusher',
+      key: '{{ config('broadcasting.connections.pusher.key') }}',
+      cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+      forceTLS: true,
+      authEndpoint: '/broadcasting/auth',
+      withCredentials: true,
+      authorizer: (channel) => ({
+        authorize: (socketId, callback) => {
+          fetch('/broadcasting/auth', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': CSRF
+            },
+            body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+          })
+          .then(r => r.json()).then(d => callback(false, d))
+          .catch(err => callback(true, err));
+        }
+      })
+    });
+
+    // 1) قناة إشعارات المشرف (اختياري)
+    if (USER_ID) {
+      window.Echo.private(`App.Models.User.${USER_ID}`)
+        .notification((n) => {
+          console.log('Supervisor notif:', n);
+          // Toast بسيط
+          const id = 'toastArea';
+          let area = document.getElementById(id);
+          if (!area) {
+            area = document.createElement('div');
+            area.id = id;
+            area.className = 'toast-container position-fixed bottom-0 start-0 p-3';
+            area.style.zIndex = 1080;
+            document.body.appendChild(area);
+          }
+          const text = (n.message ?? '') + (n.title ? ' — ' + n.title : '');
+          area.insertAdjacentHTML('beforeend', `
+            <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert">
+              <div class="d-flex">
+                <div class="toast-body">${text || 'إشعار جديد'}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+              </div>
+            </div>`);
+          new bootstrap.Toast(area.lastElementChild).show();
+        });
+    }
+
+
+    const convId =
+      window.CONVERSATION_ID ||
+      document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id');
+
+    if (convId) {
+      window.Echo.private(`conversation.${convId}`)
+        // لاحظ النقطة، لأنك عامل broadcastAs('message.sent')
+        .listen('.message.sent', (e) => {
+          // أضف الرسالة مباشرة إلى #messages
+          const box = document.getElementById('messages');
+          if (!box) return;
+          const div = document.createElement('div');
+          div.className = 'mb-3';
+          div.innerHTML = `
+            <div class="font-weight-bold">${(e.user && e.user.name) ? e.user.name : 'مستخدم'}</div>
+            <div>${e.body ?? ''}</div>
+            <small class="text-muted">الآن</small>`;
+          box.appendChild(div);
+          box.scrollTop = box.scrollHeight;
+        })
+        .subscribed(() => console.log('Supervisor subscribed to conversation.' + convId))
+        .error(err => console.error('Conversation channel error:', err));
+    }
+
+    // تشخيص سريع
+    console.log('Echo state:', window.Echo?.connector?.pusher?.connection?.state);
+  })();
+</script>
+<!-- === /Realtime === -->
+
     @yield('js')
     {{-- script Data Table --}}
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
 
     <script>
         $(document).ready(function() {
@@ -642,6 +736,8 @@
             });
         });
     </script>
+
+
 </body>
 
 </html>

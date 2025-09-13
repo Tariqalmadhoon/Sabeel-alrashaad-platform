@@ -12,6 +12,8 @@ use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\Student\DrillController as StudentDrill;
+use App\Http\Controllers\NotificationController;
+
 
 
 /*
@@ -66,4 +68,17 @@ Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('ch
 
 
     });
+
+
+
+
+       // علِّم إشعارًا واحدًا كمقروء
+    Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.read');
+
+    // علِّم الكل كمقروء
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.read_all');
+
+
 });

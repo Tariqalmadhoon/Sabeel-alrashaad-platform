@@ -3,62 +3,51 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Notification;
+
 
 class NotificationController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $list = Notification::where('user_id', $request->user()->id)
+            ->latest()->paginate(20);
+        return view('notifications.index', compact('list'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function markAsRead(Notification $notification, Request $request)
     {
-        //
+        abort_unless($notification->user_id === $request->user()->id, 403);
+
+        if (!$notification->read) {
+            $notification->update(['read' => true]);
+        }
+
+        $unread = Notification::where('user_id', $request->user()->id)
+            ->where('read', false)->count();
+
+        // لو الطلب Ajax
+        if ($request->wantsJson()) {
+            return response()->json(['ok' => true, 'unread' => $unread, 'id' => $notification->id]);
+        }
+
+        return back();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function markAllAsRead(Request $request)
     {
-        //
-    }
+        Notification::where('user_id', $request->user()->id)
+            ->where('read', false)->update(['read' => true]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+        $unread = 0;
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+        if ($request->wantsJson()) {
+            return response()->json(['ok' => true, 'unread' => $unread]);
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return back();
     }
 }

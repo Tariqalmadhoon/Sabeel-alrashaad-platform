@@ -65,10 +65,16 @@ public function center()
     }
 
     // علاقة المستخدم مع الإشعارات
-    public function notifications()
-    {
-        return $this->hasMany(Notification::class);
-    }
+    public function appNotifications()
+{
+    return $this->hasMany(AppNotification::class, 'user_id');
+}
+
+public function unreadAppNotifications()
+{
+    return $this->appNotifications()->where('read', 0);
+}
+
 
     // علاقة الطالب مع التقييمات
     public function evaluations()
@@ -116,7 +122,6 @@ public function center()
     public function groups() {
         return $this->belongsToMany(Group::class, 'enrollments','student_id','group_id');
     }
-
 
 
 
