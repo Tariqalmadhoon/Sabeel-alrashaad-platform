@@ -57,21 +57,7 @@ class DashboardController extends Controller
         $monthlyAttendanceRateAbsent = $monthlyTotalAttendance > 0
             ? round(($monthlyAbsent / $monthlyTotalAttendance) * 100, 2)
             : 0;
-        //-----------------------------------
-        // عدد الجلسات هذا الشهر:
-        // إن كان لديك session_id في الحضور نستخدمه، وإلا نعتبر كل (group_id + date) جلسة فريدة
-        if (Schema::hasColumn('attendances', 'session_id')) {
-            $monthlySessions = Attendance::whereYear('date', $year)
-                ->whereMonth('date', $month)
-                ->distinct('session_id')
-                ->count('session_id');
-        } else {
-            $monthlySessions = Attendance::whereYear('date', $year)
-                ->whereMonth('date', $month)
-                ->selectRaw('DATE(`date`) as d, group_id')
-                ->distinct()
-                ->count();
-        }
+
 
 
 
@@ -80,7 +66,6 @@ class DashboardController extends Controller
             'supervisor',
             'teachersCount',
             'studentsCount',
-            'monthlySessions',
             'monthlyAttendanceRatePresent',
             'monthlyAttendanceRateAbsent',
         ));

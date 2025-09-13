@@ -9,6 +9,16 @@
       <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
     </div>
 
+    @php
+      // حالات التفعيل للأقسام
+      $stdActive = request()->routeIs('teacher.students.*') || request()->routeIs('teacher.featured-nominations.*');
+      $attActive = request()->routeIs('teacher.attendance.*') || request()->routeIs('teacher.attendances.*');
+      $memActive = request()->routeIs('teacher.memorization.*') || request()->routeIs('teacher.revisions.*');
+
+      // عدادات
+      $pendingAttendance = $pendingAttendance ?? 0; // مرّرها من الكنترولر عند الحاجة
+      $unread = $notificationsUnreadCount ?? 0;
+    @endphp
 
     {{-- Menu --}}
     <nav class="flex-grow-1 py-3">
@@ -18,39 +28,55 @@
         <li class="nav-item">
           <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.dashboard') }}">
-            <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon"><span>الإحصائيات</span>
+            <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
           </a>
         </li>
 
-        {{-- Students --}}
-        <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
-             href="{{ route('teacher.students.index') }}">
-            <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب</span>
-          </a>
+        {{-- Students (collapsible) --}}
+        <li class="nav-item mt-3">
+          <button
+            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $stdActive ? 'active' : 'text-white-50' }}"
+            data-bs-toggle="collapse" data-bs-target="#collapseStudents"
+            aria-expanded="{{ $stdActive ? 'true' : 'false' }}">
+            <span class="d-inline-flex align-items-center">
+              <i class="fas fa-user-graduate me-2"></i><span>الطلاب</span>
+            </span>
+            <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+          </button>
+
+          <div class="collapse {{ $stdActive ? 'show' : '' }}" id="collapseStudents" data-section="students">
+            <ul class="nav flex-column ms-3 mt-2">
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.students.index') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.students.index') }}">
+                  قائمة الطلاب
+                </a>
+              </li>
+              <li>
+                <a class="nav-link small {{ request()->routeIs('teacher.featured-nominations.index') ? 'active' : 'text-white-50' }}"
+                   href="{{ route('teacher.featured-nominations.index') }}">
+                  الطلاب المتميزون
+                </a>
+              </li>
+            </ul>
+          </div>
         </li>
-
-
 
         {{-- Attendance (collapsible) --}}
-        @php
-          $attActive = request()->routeIs('teacher.attendance.*') || request()->routeIs('teacher.attendances.*');
-          $pendingAttendance = $pendingAttendance ?? 0; // مرّرها من الكنترولر
-        @endphp
         <li class="nav-item mt-3">
-          <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-              {{ $attActive ? 'active' : 'text-white-50' }}"
-        data-bs-toggle="collapse" data-bs-target="#attCollapse"
-        aria-expanded="{{ $attActive ? 'true' : 'false' }}">
-  <span><img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">الحضور</span>
+          <button
+            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $attActive ? 'active' : 'text-white-50' }}"
+            data-bs-toggle="collapse" data-bs-target="#attCollapse"
+            aria-expanded="{{ $attActive ? 'true' : 'false' }}">
+            <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
 
-  <span class="d-inline-flex align-items-center gap-2">
-    @if($pendingAttendance>0)
-      <span class="badge bg-danger rounded-pill">{{ $pendingAttendance }}</span>
-    @endif
-    <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
-  </span>
-</button>
+            <span class="d-inline-flex align-items-center gap-2">
+              @if($pendingAttendance > 0)
+                <span class="badge bg-danger rounded-pill">{{ $pendingAttendance }}</span>
+              @endif
+              <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+            </span>
+          </button>
 
           <div class="collapse {{ $attActive ? 'show' : '' }}" id="attCollapse" data-section="att">
             <ul class="nav flex-column ms-3 mt-2">
@@ -61,8 +87,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
-                   href="#">
+                <a class="nav-link small text-white-50" href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
               </li>
@@ -71,17 +96,14 @@
         </li>
 
         {{-- Memorization & Revision (collapsible) --}}
-        @php
-          $memActive = request()->routeIs('teacher.memorization.*') || request()->routeIs('teacher.revisions.*');
-        @endphp
         <li class="nav-item mt-3">
-      <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
-              {{ $memActive ? 'active' : 'text-white-50' }}"
-        data-bs-toggle="collapse" data-bs-target="#memCollapse"
-        aria-expanded="{{ $memActive ? 'true' : 'false' }}">
-  <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
-  <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
-</button>
+          <button
+            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $memActive ? 'active' : 'text-white-50' }}"
+            data-bs-toggle="collapse" data-bs-target="#memCollapse"
+            aria-expanded="{{ $memActive ? 'true' : 'false' }}">
+            <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
+            <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+          </button>
 
           <div class="collapse {{ $memActive ? 'show' : '' }}" id="memCollapse" data-section="mem">
             <ul class="nav flex-column ms-3 mt-2">
@@ -107,22 +129,19 @@
           </div>
         </li>
 
-
-
         {{-- Drills --}}
-<li class="nav-item mt-3">
-  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
-     href="{{ route('teacher.drills.index') }}">
-    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
-  </a>
-</li>
-
+        <li class="nav-item mt-3">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.drills.index') }}">
+            <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+          </a>
+        </li>
 
         {{-- Evaluations --}}
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.evaluations.index') }}">
-           <img src="{{ asset('assets/icon/star.png') }}" alt="star icon"><span>التقييمات</span>
+            <i class="fas fa-star me-2"></i><span>التقييمات</span>
           </a>
         </li>
 
@@ -133,20 +152,19 @@
             <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
           </a>
         </li>
+
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
              href="{{ route('teacher.remote-sessions.index') }}">
-             <img src="{{ asset('assets/icon/camcorder.png') }}" alt="cam icon">
-            <span>جلسات عن بُعد</span>
+            <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
           </a>
         </li>
 
         {{-- Notifications --}}
-        @php $unread = $notificationsUnreadCount ?? 0; @endphp
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white-50' }}"
              href="#">
-            <span><img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">الإشعارات</span>
+            <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
             @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
           </a>
         </li>
@@ -155,7 +173,7 @@
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white-50' }}"
              href="#">
-     <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon"><span>التقارير</span>
+            <i class="fas fa-file-export me-2"></i><span>التقارير</span>
           </a>
         </li>
 
@@ -165,9 +183,9 @@
     {{-- Footer --}}
     <div class="mt-auto p-3 border-top border-white border-opacity-10">
       <div class="d-flex justify-content-between align-items-center">
-        <a href="#" class="text-white-50 small"><img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon" width="26"> الإعدادات</a>
+        <a href="#" class="text-white-50 small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
         <form action="{{ route('logout') }}" method="POST" class="m-0">@csrf
-          <button class="btn btn-sm btn-outline-danger"><img src="{{ asset('assets/icon/exit.png') }}" alt="attendant icon" width="15"> خروج</button>
+          <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> خروج</button>
         </form>
       </div>
     </div>
@@ -181,12 +199,8 @@
   .sidebar .nav-link:hover { color: #fff !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
 
-  .nav-link{color: #4A4A4A}
-  .quick-add-btn:hover {
-  background-color: #127A3A;
-}
-
-
+  .nav-link { color: #4A4A4A }
+  .quick-add-btn:hover { background-color: #127A3A; }
 </style>
 
 {{-- تذكّر حالة الطيّ لكل مجموعة + خيار إخفاء/إظهار السايدبار إن أردت --}}
@@ -201,13 +215,14 @@
       if(saved[id] === true) el.classList.add('show');
       if(saved[id] === false) el.classList.remove('show');
 
-      el.addEventListener('shown.bs.collapse', ()=>{ saved[id] = true; localStorage.setItem(key, JSON.stringify(saved)); });
-      el.addEventListener('hidden.bs.collapse', ()=>{ saved[id] = false; localStorage.setItem(key, JSON.stringify(saved)); });
+      el.addEventListener('shown.bs.collapse', ()=>{
+        saved[id] = true;
+        localStorage.setItem(key, JSON.stringify(saved));
+      });
+      el.addEventListener('hidden.bs.collapse', ()=>{
+        saved[id] = false;
+        localStorage.setItem(key, JSON.stringify(saved));
+      });
     });
   })();
-
-
-
-
-
 </script>

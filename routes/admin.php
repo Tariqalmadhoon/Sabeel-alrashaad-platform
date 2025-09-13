@@ -91,7 +91,17 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
     Route::get('memorizations/export/pdf',   [MemorizationsController::class, 'exportPdf'])->name('memorizations.export.pdf');
 
     Route::get('teachers',[AdminController::class, 'getTeachers'])->name('getTeachers');
+// --------------------------------------------------------------------------
+    // الترشيحات المميزة (للمراجعة/الاعتماد/النشر/الرفض)
+    Route::get('featured-nominations', [App\Http\Controllers\Admin\FeaturedApprovalController::class, 'index'])
+        ->name('featured_nominations.index');
 
+    Route::post('featured-nominations/{id}/publish', [App\Http\Controllers\Admin\FeaturedApprovalController::class, 'publish'])
+        ->name('featured_nominations.publish');
+
+    Route::delete('featured-nominations/{id}', [App\Http\Controllers\Admin\FeaturedApprovalController::class, 'destroy'])
+        ->name('featured_nominations.destroy');
+// --------------------------------------------------------------------------
 
 
 

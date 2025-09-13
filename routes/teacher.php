@@ -16,6 +16,7 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
+use App\Http\Controllers\Teacher\FeaturedNominationController;
 
 use App\Http\Controllers\Teacher\DrillController as TeacherDrill;
 use App\Http\Controllers\Teacher\DrillAttemptController as TeacherDrillAttempt;
@@ -62,7 +63,7 @@ Route::prefix(LaravelLocalization::setLocale())
 
 
         Route::get('/st_profile', [StudentController::class, 'st_profile'])->name('st_profile');
-       Route::put('/st_profile/{id}', [StudentController::class, 'st_profile_data'])->name('st_profile_data');
+        Route::put('/st_profile/{id}', [StudentController::class, 'st_profile_data'])->name('st_profile_data');
         // Route::post('/check-password', [StudentController::class, 'check_password'])->name('check_password');
 
 
@@ -73,10 +74,12 @@ Route::prefix(LaravelLocalization::setLocale())
 
 
         Route::resource('attendances', AttendanceController::class);
-            Route::resource('memorization', MemorizationController::class);
+        Route::resource('memorization', MemorizationController::class);
         Route::resource('revisions', RevisionController::class);
         Route::resource('evaluations', EvaluationController::class);
         Route::resource('remote-sessions', RemoteSessionController::class);
+        Route::resource('featured-nominations', FeaturedNominationController::class);
+       
 
 
 
@@ -98,13 +101,8 @@ Route::prefix(LaravelLocalization::setLocale())
 
 
 
-
-Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');
-Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show');
-Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
-Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
-
-
-
-
+        Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');
+        Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show');
+        Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
+        Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
     });
