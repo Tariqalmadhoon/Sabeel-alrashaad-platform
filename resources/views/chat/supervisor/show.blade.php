@@ -33,6 +33,8 @@
 
 @push('js')
 <script>
+
+
 const convId = {{ $conversation->id }};
 const markReadUrl = '{{ route(explode(".",Route::currentRouteName())[0].".chat.messages.read",$conversation) }}';
 

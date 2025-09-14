@@ -59,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
                 ->latest()->limit(10)->get();                 // آخر 10
             $unreadNotifications = Notification::where('user_id', $user->id)
                 ->where('read', false)->count();
-        }
+        }   
 
         $view->with(compact('notifList','unreadNotifications'));
     });

@@ -6,6 +6,11 @@
 <div class="container-fluid ">
 
 
+      <div>
+                <h1 class="h3 mb-1">مرحبًا بك، {{ Auth::user()->name }}!</h1>
+                <p class="text-muted mb-0">هذه الاخصائيات العامة لمجموعتك </p>
+            </div>
+
     {{-- Dashboard Cards --}}
     <div class="row g-4">
         <div class="col-md-4" data-aos="zoom-in">
