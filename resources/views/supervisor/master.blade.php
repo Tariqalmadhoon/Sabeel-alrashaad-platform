@@ -65,7 +65,7 @@
         }
 
         .collapse-item {
-            color: white !important;
+            color: black !important;
         }
 
         .collapse-item:hover {
@@ -80,7 +80,7 @@
         .sidebar .nav-link.active {
             color: white !important;
         }
-        
+
         .sidebar .nav-item img {
          width: 26px;
          height: 26px;
@@ -93,7 +93,7 @@
 
 
         }
-        
+
     </style>
 
     @if (App::getLocale() == 'ar')
@@ -139,13 +139,13 @@
             .mx-auto {
                 margin-left: unset !important;
                 margin-right: auto !important;
-               
+
             }
 
             @media (max-width: 767px) {
                 .sidebar .nav-item .collapse {
                     right: 111px;
-                  
+
                 }
             }
         </style>
@@ -335,7 +335,7 @@
             </li>
 
             <!-- Nav Item - الإشعارات -->
-            
+
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
                     data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
@@ -381,9 +381,9 @@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
-                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center; 
+                            <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;
                              margin-left: 300px; background-color: #16A34A;   border-radius: 13px;">
-                                
+
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
                                 @else
@@ -458,7 +458,7 @@
                                 @if (($chat_unread ?? 0) > 0)
                                     <span class="badge badge-danger badge-counter"> {{ $chat_unread }}</span>
 
-                                    
+
                                 @endif
                             </a>
                         </li>
