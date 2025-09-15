@@ -6,9 +6,9 @@
 <div class="container-fluid ">
 
 
-      <div>
-                <h1 class="h3 mb-1">مرحبًا بك، {{ Auth::user()->name }}!</h1>
-                <p class="text-muted mb-0">هذه الاخصائيات العامة لمجموعتك </p>
+      <div class="mb-4" >
+                <h1 class="h3 mb-1 ">مرحبًا بك، {{ Auth::user()->name }}!</h1>
+                <p class="text-muted mb-0">هذه الاحصائيات العامة لمجموعتك </p>
             </div>
 
     {{-- Dashboard Cards --}}

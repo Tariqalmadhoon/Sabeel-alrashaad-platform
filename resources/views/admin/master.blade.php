@@ -146,7 +146,7 @@
 
 
             <!-- Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.index') }}">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('front.index2') }}">
                 <div class="sidebar-brand-icon"><img src="{{ asset('assets/icon/quran.png') }}" alt="site icon"
                         width="50" height="50"></div>
                 <div class="sidebar-brand-text mx-3 fs-4 fw-bold"">{{ \App\Models\Setting::get('site_name', 'سبيل الرشاد') }}
@@ -246,6 +246,7 @@
                     <span>{{ __('الإعدادات') }}</span>
                 </a>
             </li>
+
 
             <hr class="sidebar-divider">
 
@@ -389,6 +390,19 @@
                 </a>
             </li>
 
+
+
+             <li class="nav-item">
+                 <a class="nav-link d-flex align-items-center {{ request()->routeIs('admin.news.*') ? 'active' : '' }}"
+     href="{{ route('admin.news.index') }}">
+                  <img  src="{{ asset('assets/icon/newspaper white.png') }}" alt="chart icon">
+    <span>آخر الأخبار</span>
+  </a>
+            </li>
+
+
+
+
             <!-- سجل النشاط (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
@@ -492,7 +506,7 @@
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
                                 aria-labelledby="userDropdown">
-                                <div class="dropdown-header bg-primary text-white">
+                                <div class="dropdown-header  text-white" style="background-color: #16A34A">
                                     <h6 class="m-0 font-weight-bold">{{ $admin->name ?? 'Admin' }}</h6>
                                     <small class="text-white-50">{{ $admin->email ?? 'Administrator' }}</small>
                                 </div>
@@ -500,7 +514,7 @@
                                 <a class="dropdown-item d-flex align-items-center"
                                     href="{{ route('admin.profile') }}">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i><span>Profile</span>
-                                    <span class="badge badge-primary ml-auto">New</span>
+                                    <span class="badge  ml-auto" style="background-color: #16A34A; color:#f8f9fc;">New</span>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="#"><i
                                         class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i><span>Settings</span></a>
