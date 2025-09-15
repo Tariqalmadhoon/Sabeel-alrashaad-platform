@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('assets/css/student-dashboard.css') }}">
 
-  @stack('css')
+  @yield('css')
 </head>
 <body>
 

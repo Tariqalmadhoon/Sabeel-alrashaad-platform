@@ -4,6 +4,10 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
  use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CenterController;
+use App\Http\Controllers\front\FrontController;
+use App\Http\Controllers\front\PrayerTimesController;
+
+
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 
@@ -19,9 +23,13 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('front.index');
+// });
+ Route::get('/', [FrontController::class, 'index'])->name('front.index2');
+ Route::get('/prayer-times', [PrayerTimesController::class, 'index'])
+     ->name('prayer.times');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -35,6 +43,8 @@ Route::middleware('auth')->group(function () {
 
 
 Route::redirect('/dashboard', '/admin');
+
+
 
 
 // Route::prefix(LaravelLocalization::setLocale())->middleware('auth' , 'is_admin')->group(function(){

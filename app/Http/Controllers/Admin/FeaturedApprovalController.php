@@ -18,7 +18,7 @@ class FeaturedApprovalController extends Controller
 
         return view('admin.featured_nominations.index', compact('items','status'));
     }
-   
+
 
     public function publish($id)
     {

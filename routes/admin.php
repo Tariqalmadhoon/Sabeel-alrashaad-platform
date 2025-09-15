@@ -11,6 +11,10 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RevisionsController;
 use App\Http\Controllers\Teacher\StudentController;
 use App\Http\Controllers\Admin\AttendanceController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\front\FrontController;
+
+
 
 use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\Teacher\RevisionController;
@@ -61,6 +65,12 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
 
         Route::get('settings', [App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('admin.settings');
         Route::post('settings', [App\Http\Controllers\Admin\SettingsController::class, 'update'])->name('admin.settings.update');
+
+
+
+          Route::resource('news', NewsController::class)->except(['show']);
+    Route::patch('news/{news}/toggle-publish', [NewsController::class,'togglePublish'])->name('news.toggle-publish');
+    Route::patch('news/{news}/toggle-pin', [NewsController::class,'togglePin'])->name('news.toggle-pin');
 
 
 
@@ -137,3 +147,7 @@ Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('ch
     return "Ping event fired!";
 })->middleware('auth');
 });
+
+
+
+route::get('/front' , [FrontController::class , 'index'])->name('front.index');
