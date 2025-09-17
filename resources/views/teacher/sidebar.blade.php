@@ -5,8 +5,7 @@
 
     {{-- Header --}}
     <div class="text-center py-4 border-bottom border-white border-opacity-10">
-      <h5 class="fw-bold mb-0"><i class="fas fa-chalkboard-teacher me-2"></i> لوحة المعلّم</h5>
-      <small class="text-white-50">الإصدار {{ config('app.version','1.0') }}</small>
+      <h5 class="fw-bold mb-0"><img src="{{ asset('assets/icon/teacherLogo.png') }}" alt="logo icon" width="50" height="50"> لوحة المعلّم</h5>
     </div>
 
     @php
@@ -26,49 +25,27 @@
 
         {{-- Dashboard --}}
         <li class="nav-item">
-          <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.dashboard') }}">
             <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
           </a>
         </li>
 
-        {{-- Students (collapsible) --}}
-        <li class="nav-item mt-3">
-          <button
-            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $stdActive ? 'active' : 'text-white-50' }}"
-            data-bs-toggle="collapse" data-bs-target="#collapseStudents"
-            aria-expanded="{{ $stdActive ? 'true' : 'false' }}">
-            <span class="d-inline-flex align-items-center">
-              <i class="fas fa-user-graduate me-2"></i><span>الطلاب</span>
-            </span>
-            <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
-          </button>
-
-          <div class="collapse {{ $stdActive ? 'show' : '' }}" id="collapseStudents" data-section="students">
-            <ul class="nav flex-column ms-3 mt-2">
-              <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.students.index') ? 'active' : 'text-white-50' }}"
-                   href="{{ route('teacher.students.index') }}">
-                  قائمة الطلاب
-                </a>
-              </li>
-              <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.featured-nominations.index') ? 'active' : 'text-white-50' }}"
-                   href="{{ route('teacher.featured-nominations.index') }}">
-                  الطلاب المتميزون
-                </a>
-              </li>
-            </ul>
-          </div>
+        {{-- Students --}}
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.students.index') }}">
+            <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب</span>
+          </a>
         </li>
 
         {{-- Attendance (collapsible) --}}
         <li class="nav-item mt-3">
-          <button
-            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $attActive ? 'active' : 'text-white-50' }}"
-            data-bs-toggle="collapse" data-bs-target="#attCollapse"
-            aria-expanded="{{ $attActive ? 'true' : 'false' }}">
-            <span><i class="fas fa-calendar-check me-2"></i> الحضور</span>
+          <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
+              {{ $attActive ? 'active' : 'text-white-50' }}"
+        data-bs-toggle="collapse" data-bs-target="#attCollapse"
+        aria-expanded="{{ $attActive ? 'true' : 'false' }}">
+  <span><img src="{{ asset('assets/icon/attendant-list.png') }}" alt="attendant icon">الحضور</span>
 
             <span class="d-inline-flex align-items-center gap-2">
               @if($pendingAttendance > 0)
@@ -81,13 +58,14 @@
           <div class="collapse {{ $attActive ? 'show' : '' }}" id="attCollapse" data-section="att">
             <ul class="nav flex-column ms-3 mt-2">
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.attendance.index') || request()->routeIs('teacher.attendances.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.attendance.index') || request()->routeIs('teacher.attendances.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.attendances.index') }}">
                   <i class="far fa-circle me-2"></i> حضور اليوم
                 </a>
               </li>
               <li>
-                <a class="nav-link small text-white-50" href="#">
+                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
+                   href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
               </li>
@@ -97,24 +75,24 @@
 
         {{-- Memorization & Revision (collapsible) --}}
         <li class="nav-item mt-3">
-          <button
-            class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between {{ $memActive ? 'active' : 'text-white-50' }}"
-            data-bs-toggle="collapse" data-bs-target="#memCollapse"
-            aria-expanded="{{ $memActive ? 'true' : 'false' }}">
-            <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
-            <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
-          </button>
+      <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
+              {{ $memActive ? 'active' : 'text-white-50' }}"
+        data-bs-toggle="collapse" data-bs-target="#memCollapse"
+        aria-expanded="{{ $memActive ? 'true' : 'false' }}">
+  <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
+  <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
+</button>
 
           <div class="collapse {{ $memActive ? 'show' : '' }}" id="memCollapse" data-section="mem">
             <ul class="nav flex-column ms-3 mt-2">
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.memorization.index') }}">
                   <i class="far fa-circle me-2"></i> سجل التسميع
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.memorization.create') }}">
                   <i class="far fa-plus-square me-2"></i> إضافة تسميع
                 </a>
@@ -130,16 +108,17 @@
         </li>
 
         {{-- Drills --}}
-        <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
-             href="{{ route('teacher.drills.index') }}">
-            <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
-          </a>
-        </li>
+<li class="nav-item mt-3">
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
+     href="{{ route('teacher.drills.index') }}">
+    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+  </a>
+</li>
+
 
         {{-- Evaluations --}}
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.evaluations.index') }}">
             <i class="fas fa-star me-2"></i><span>التقييمات</span>
           </a>
@@ -147,14 +126,14 @@
 
         {{-- Assignments / Sessions (optional) --}}
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white' }}"
              href="#">
             <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
           </a>
         </li>
 
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.remote-sessions.index') }}">
             <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
           </a>
@@ -162,7 +141,7 @@
 
         {{-- Notifications --}}
         <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white' }}"
              href="#">
             <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
             @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
@@ -171,7 +150,7 @@
 
         {{-- Reports --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white' }}"
              href="#">
             <i class="fas fa-file-export me-2"></i><span>التقارير</span>
           </a>
@@ -183,7 +162,7 @@
     {{-- Footer --}}
     <div class="mt-auto p-3 border-top border-white border-opacity-10">
       <div class="d-flex justify-content-between align-items-center">
-        <a href="#" class="text-white-50 small"><i class="fas fa-cog me-1"></i> الإعدادات</a>
+        <a href="#" class="text-white-50 small"><img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon" width="26"> الإعدادات</a>
         <form action="{{ route('logout') }}" method="POST" class="m-0">@csrf
           <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> خروج</button>
         </form>

@@ -5,8 +5,8 @@
 <aside class="sidebar">
     <div class="logo-container px-3 py-4 border-bottom border-white border-opacity-25">
         <a href="{{ route('student.dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
-            <img src="{{ asset('assets/images/logo.svg') }}" alt="Logo" width="36" height="36" class="ms-2">
-            <span class="fs-5 fw-bold">{{env('APP_NAME')}}</span>
+            <img src="{{ asset('assets/icon/quran.png') }}" alt="Logo" width="50" height="50" class="ms-2">
+            <span class="fs-5 fw-bold p-3">سبيل الرشاد</span>
         </a>
     </div>
 
@@ -32,7 +32,7 @@
 
                 {{-- Drills --}}
 <li class="nav-item mt-3">
-  <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : 'text-white-50' }}"
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : '' }}"
      href="{{ route('student.drills.index') }}">
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>

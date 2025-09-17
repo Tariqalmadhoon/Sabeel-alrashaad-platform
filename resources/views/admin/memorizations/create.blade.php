@@ -3,6 +3,36 @@
 @section('title', 'إضافة تسميع')
 
 @section('content')
+<style>
+   .text-success{
+       color: #16A34A !important;
+   }
+   
+    .form-control{
+        border: 2px solid  #D1D3E2;
+        
+    }
+   .btn-success {
+        background: #16A34A;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    } .btn-success{
+        background-color: #16A34A
+    }
+    .btn-secondary{
+        background-color: #686464;
+    }
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+    }
+</style>
     <div class="container mt-5">
 
         <h2 class="text-center text-success fw-bold mb-4">إضافة تسميع جديد</h2>

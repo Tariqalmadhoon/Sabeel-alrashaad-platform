@@ -31,7 +31,21 @@
 
 .card-hover{ transition:.2s ease; }
 .card-hover:hover{ transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,.1); }
+.btn-success {
+        background: #16A34A;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+    }
 
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    }
+.btn.active{background-color:#16A34A;}
 /* شارة الحالة ألوان مرنة (عدّل إن رغبت) */
 .badge-status[data-status="completed"] { background:#d1e7dd; color:#0f5132; }
 .badge-status[data-status="review"]    { background:#fff3cd; color:#664d03; }
