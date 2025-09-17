@@ -6,6 +6,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">  {{-- أضِف هذا --}}
+
 
     <title>@yield('title')</title>
 
@@ -99,9 +101,23 @@
             text-align: right;
         }
 
-        html[lang="ar"] .topbar .dropdown .dropdown-menu {
-            right: 5%;
-        }
+     /* الجوال (هواتف) */
+@media (max-width: 575.98px) {
+  html[lang="ar"] .topbar .dropdown .dropdown-menu,
+  html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
+    right: 5%;
+    left: auto; /* مهم في RTL */
+  }
+}
+
+/* الوضع الطبيعي (أكبر من الجوال) */
+@media (min-width: 576px) {
+  html[lang="ar"] .topbar .dropdown .dropdown-menu,
+  html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
+    right: -320px;
+    left: auto;
+  }
+}
 
         html[lang="ar"] .sidebar {
             padding: 0
@@ -464,27 +480,35 @@
                         </li>
 
                         <!-- Alerts -->
-                        <li class="nav-item dropdown no-arrow mx-1">
-                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
-                                data-toggle="dropdown">
-                                <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
-                                <span class="badge badge-danger badge-counter">3+</span>
-                            </a>
-                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="alertsDropdown">
-                                <h6 class="dropdown-header">Alerts Center</h6>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-primary"><i class="fas fa-file-alt text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 12, 2019</div><span
-                                            class="font-weight-bold">A new monthly report is ready to download!</span>
-                                    </div>
-                                </a>
-                            </div>
-                        </li>
+               <li class="nav-item dropdown no-arrow mx-1">
+  <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+    <img src="{{ asset('assets/icon/bell-2.png') }}" alt="bell" width="26" height="26">
+    <span id="alertsBadge" class="badge badge-danger badge-counter">{{ $unreadAdmin ?? 0 }}</span>
+  </a>
+
+  <div id="alertsMenu" class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+       aria-labelledby="alertsDropdown" style="min-width:22rem;">
+    <h6 class="dropdown-header">Alerts Center</h6>
+
+    @php $list = ($adminNotifList ?? collect())->take(5); @endphp
+    @forelse($list as $n)
+      <a class="dropdown-item d-flex align-items-center" href="#">
+        <div class="mr-3">
+          <div class="icon-circle {{ $n->type === 'featured_nomination_submitted' ? 'bg-success' : 'bg-primary' }}">
+            <i class="fas {{ $n->type === 'featured_nomination_submitted' ? 'fa-star' : 'fa-bell' }} text-white"></i>
+          </div>
+        </div>
+        <div>
+          <div class="small text-gray-500">{{ optional($n->created_at)->toDateTimeString() }}</div>
+          <span class="font-weight-bold">{{ $n->message ?? ($n->title ?? 'إشعار جديد') }}</span>
+        </div>
+      </a>
+    @empty
+      <div class="px-3 py-2 text-muted small">لا توجد إشعارات بعد.</div>
+    @endforelse
+
+    <div class="dropdown-divider"></div>
+
 
                         <!-- User -->
                         <li class="nav-item dropdown no-arrow">
@@ -505,7 +529,7 @@
                                     src="{{ $src }}" alt="{{ $admin->name ?? 'Admin' }}">
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
-                                aria-labelledby="userDropdown">
+                                aria-labelledby="userDropdown" style="right:-50px">
                                 <div class="dropdown-header  text-white" style="background-color: #16A34A">
                                     <h6 class="m-0 font-weight-bold">{{ $admin->name ?? 'Admin' }}</h6>
                                     <small class="text-white-50">{{ $admin->email ?? 'Administrator' }}</small>
@@ -629,27 +653,85 @@
     <script src="https://cdn.jsdelivr.net/npm/pusher-js@7.6.0/dist/web/pusher.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.15.1/dist/echo.iife.js"></script>
 
-    <script>
-        // تهيئة Echo مع Pusher Cloud
-        window.Echo = new window.Echo({
-            broadcaster: 'pusher',
-            key: "{{ config('broadcasting.connections.pusher.key') }}",
-            cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
-            forceTLS: true,
-            authEndpoint: '/broadcasting/auth',
-            withCredentials: true,
-        });
+  <script>
+  // مفاتيح من config (كما عندك)
+  const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-        // الاستماع لقناة إشعارات المستخدم الخاصة
-        if (window.CURRENT_USER_ID) {
-            window.Echo.private(`App.Models.User.${window.CURRENT_USER_ID}`)
-                .listen('TestPing', (e) => {
-                    console.log('✅ وصل البث من TestPing:', e);
-                });
-        } else {
-            console.warn('لم يتم تعريف CURRENT_USER_ID (تأكد أنك مسجل دخول).');
+  window.Echo = new window.Echo({
+    broadcaster: 'pusher',
+    key: "{{ config('broadcasting.connections.pusher.key') }}",
+    cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
+    forceTLS: true,
+    authEndpoint: '/broadcasting/auth',
+    withCredentials: true,
+    authorizer: (channel, options) => ({
+      authorize: (socketId, callback) => {
+        fetch('/broadcasting/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF },
+          credentials: 'same-origin',
+          body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+        })
+        .then(r => r.json()).then(d => callback(false, d))
+        .catch(err => callback(true, err));
+      }
+    })
+  });
+
+   (function(){
+    const adminId = window.CURRENT_USER_ID;
+    if (!adminId || !window.Echo) return;
+
+    const badge = document.getElementById('alertsBadge');
+    const menu  = document.getElementById('alertsMenu');
+    const MAX_VISIBLE = 5;
+
+    const incBadge = () => {
+      if (!badge) return;
+      const n = parseInt(badge.textContent.replace(/\D/g,'')) || 0;
+      badge.textContent = String(n + 1);
+    };
+
+    const prependAlert = (e) => {
+      if (!menu) return;
+      const item = document.createElement('a');
+      item.className = 'dropdown-item d-flex align-items-center';
+      item.href = e.url || '#';
+      item.innerHTML = `
+        <div class="mr-3">
+          <div class="icon-circle ${e.type==='featured_nomination_submitted' ? 'bg-success' : 'bg-primary'}">
+            <i class="fas ${e.type==='featured_nomination_submitted' ? 'fa-star' : 'fa-bell'} text-white"></i>
+          </div>
+        </div>
+        <div>
+          <div class="small text-gray-500">${e.created_at ?? ''}</div>
+          <span class="font-weight-bold">${e.message || (e.title ?? 'إشعار جديد')}</span>
+        </div>
+      `;
+      const header = menu.querySelector('.dropdown-header');
+      if (header) header.insertAdjacentElement('afterend', item); else menu.prepend(item);
+
+      // أبقِ آخر 5 فقط
+      const items = menu.querySelectorAll('a.dropdown-item');
+      if (items.length > MAX_VISIBLE) {
+        for (let i = items.length - 1; i >= MAX_VISIBLE; i--) items[i].remove();
+      }
+    };
+
+    // ✅ القناة والحدث
+    window.Echo.private(`user.${adminId}`)
+      .subscribed(() => console.log('[Echo] subscribed admin channel user.'+adminId))
+      .error(err => console.error('[Echo] channel error', err))
+      .listen('.notification.created', (e) => {
+        console.log('[Echo] event', e);
+        if (e.type === 'featured_nomination_submitted') {
+          incBadge();
+          prependAlert(e);
         }
-    </script>
+      });
+  })();
+</script>
+
 
 </body>
 

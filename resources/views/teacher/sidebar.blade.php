@@ -195,11 +195,15 @@
 
 {{-- تحسينات نمطية بسيطة --}}
 <style>
-  .sidebar .nav-link.active { background: rgba(255,255,255,.08); color: #fff !important; border-radius: .5rem; }
+
+    .nav-item span{
+        color: rgb(255, 255, 255);
+    }
+  .sidebar .nav-link.active { background: rgba(255, 0, 0, 0.08); color: #fff !important; border-radius: .5rem; }
   .sidebar .nav-link:hover { color: #fff !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
 
-  .nav-link { color: #4A4A4A }
+  .nav-link { color: #4a4a4a }
   .quick-add-btn:hover { background-color: #127A3A; }
 </style>
 

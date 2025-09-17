@@ -29,6 +29,7 @@
                         <th>الطالب</th>
                         <th>الحالة</th>
                         <th>ملاحظات</th>
+                        <th style="width:140px">إجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -60,6 +61,24 @@
                             </td>
                             <td class="text-break" style="max-width: 380px;">
                                 {{ $a->notes }}
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('teacher.attendances.edit', $a) }}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        تعديل
+                                    </a>
+
+                                    <form action="{{ route('teacher.attendances.destroy', $a) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('هل أنت متأكد من حذف هذا السجل؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach

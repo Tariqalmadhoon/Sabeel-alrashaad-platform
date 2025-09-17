@@ -7,6 +7,11 @@ use App\Models\Enrollment;
 use App\Models\FeaturedNomination;
 use App\Models\Group;
 use Illuminate\Http\Request;
+use App\Models\User; // لجلب الإداريين
+use App\Models\Notification;
+
+use App\Events\UserNotificationPushed;
+
 
 class FeaturedNominationController extends Controller
 {
@@ -35,29 +40,43 @@ class FeaturedNominationController extends Controller
         return view('teacher.featured_nominations.create', compact('group', 'students'));
     }
 
-    public function store(Request $request)
-    {
-        $teacherId = $request->user()->id;
+ public function store(Request $request)
+{
+    $teacher = $request->user();
 
-        $request->validate([
-            'student_id' => ['required', 'integer', 'exists:users,id'],
-            'month'      => ['required', 'integer', 'between:1,12'],
-            'year'       => ['required', 'integer', 'min:2000'],
+    $request->validate([
+        'student_id' => ['required','integer','exists:users,id'],
+        'month'      => ['required','integer','between:1,12'],
+        'year'       => ['required','integer','min:2000'],
+    ]);
+
+    $nomination = FeaturedNomination::create([
+        'teacher_id' => $teacher->id,
+        'student_id' => $request->student_id,
+        'group_id'   => $request->group_id,
+        'center_id'  => $request->center_id,
+        'month'      => $request->month,
+        'year'       => $request->year,
+    ]);
+
+    // ✅ أشعِر كل الإداريين
+    $adminIds = User::where('role','admin')->pluck('id');
+    foreach ($adminIds as $adminId) {
+        $n = Notification::create([
+            'user_id'         => $adminId,
+            'title'           => 'ترشيح طلاب متميزين',
+            'message'         => 'قام المعلم ' . ($teacher->name ?? 'معلّم') . ' برفع قائمة الطلاب المتميزين.',
+            'type'            => 'featured_nomination_submitted',
+            'notifiable_type' => FeaturedNomination::class,
+            'notifiable_id'   => $nomination->id,
         ]);
-
-
-
-        FeaturedNomination::create([
-            'teacher_id' => $teacherId,
-            'student_id' => $request->student_id,
-            'group_id'   => $request->group_id,
-            'center_id'  => $request->center_id,
-            'month'      => $request->month,
-            'year'       => $request->year,
-        ]);
-
-        return redirect()->route('teacher.featured-nominations.index')->with('success', 'تمت إضافة الطالب المتميز بنجاح ✅');
+        event(new UserNotificationPushed($n));
     }
+
+    return redirect()
+        ->route('teacher.featured-nominations.index')
+        ->with('success','تمت إضافة الطالب المتميز بنجاح ✅ وتم إشعار الإدارة.');
+}
     public function edit(Request $request, $id)
     {
         $teacherId = $request->user()->id;

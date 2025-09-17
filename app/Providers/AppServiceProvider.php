@@ -30,10 +30,21 @@ class AppServiceProvider extends ServiceProvider
         $view->with('teacher', $teacher);
     });
 
-    View::composer('admin.*' , function($view){
-        $admin=auth()->user();
-        $view->with('admin',$admin);
-    });
+ View::composer('admin.*', function ($view) {
+    $admin = auth()->user(); // نفس web guard
+    $adminNotifList = collect();
+    $unreadAdmin = 0;
+
+    // لو الصفحة فعلاً لوحة أدمن والمستخدم role=admin
+    if ($admin && ($admin->role ?? null) === 'admin') {
+        $adminNotifList = Notification::where('user_id', $admin->id)
+            ->latest()->limit(10)->get();
+        $unreadAdmin = Notification::where('user_id', $admin->id)
+            ->where('read', false)->count();
+    }
+
+    $view->with(compact('admin', 'adminNotifList', 'unreadAdmin'));
+});
 
 
     View::composer('supervisor.*' ,function($view){
@@ -59,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
                 ->latest()->limit(10)->get();                 // آخر 10
             $unreadNotifications = Notification::where('user_id', $user->id)
                 ->where('read', false)->count();
-        }   
+        }
 
         $view->with(compact('notifList','unreadNotifications'));
     });
