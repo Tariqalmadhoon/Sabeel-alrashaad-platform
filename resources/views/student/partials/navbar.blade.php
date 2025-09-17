@@ -155,10 +155,4 @@
   window.addEventListener('resize', setVar);
 })();
 
-  if (window.CURRENT_USER_ID && window.Echo) {
-    window.Echo.private(`App.Models.User.${window.CURRENT_USER_ID}`)
-      .listen('TestPing', (e) => {
-        console.log('✅ وصل البث من TestPing:', e);
-      });
-  }
 </script>

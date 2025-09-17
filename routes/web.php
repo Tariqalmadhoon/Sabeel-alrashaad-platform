@@ -1,13 +1,14 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
  use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Front\NewsController;
+ use App\Http\Controllers\front\FrontController;
+
+
 use App\Http\Controllers\Admin\CenterController;
-use App\Http\Controllers\front\FrontController;
 use App\Http\Controllers\front\PrayerTimesController;
-
-
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 
@@ -26,10 +27,15 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 // Route::get('/', function () {
 //     return view('front.index');
 // });
+
+
+
  Route::get('/', [FrontController::class, 'index'])->name('front.index2');
  Route::get('/prayer-times', [PrayerTimesController::class, 'index'])
      ->name('prayer.times');
 
+     Route::get('/news', [NewsController::class, 'index'])->name('front.news.index'); // إن حبيت لائحة كاملة
+Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('front.news.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

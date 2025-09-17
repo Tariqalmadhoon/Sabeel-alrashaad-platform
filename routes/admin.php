@@ -29,6 +29,8 @@ use App\Http\Controllers\Teacher\MemorizationController;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
+use App\Http\Controllers\NotificationController;
+
 
 
 /*
@@ -63,6 +65,12 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
         Route::resource('channel' , ChannelController::class);
 
 
+           Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.read_all');
+
+
         Route::get('settings', [App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('admin.settings');
         Route::post('settings', [App\Http\Controllers\Admin\SettingsController::class, 'update'])->name('admin.settings.update');
 
@@ -71,6 +79,7 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
           Route::resource('news', NewsController::class)->except(['show']);
     Route::patch('news/{news}/toggle-publish', [NewsController::class,'togglePublish'])->name('news.toggle-publish');
     Route::patch('news/{news}/toggle-pin', [NewsController::class,'togglePin'])->name('news.toggle-pin');
+
 
 
 
@@ -150,4 +159,3 @@ Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('ch
 
 
 
-route::get('/front' , [FrontController::class , 'index'])->name('front.index');

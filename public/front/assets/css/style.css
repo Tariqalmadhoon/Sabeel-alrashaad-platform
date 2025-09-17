@@ -518,8 +518,7 @@ body {
 
 /* البداية: العنصر مخفي ونازل لتحت */
 .reveal {
-  opacity: 0;
-  transform: translateY(40px);
+   transform: translateY(40px);
   transition: all .8s ease;
 }
 
