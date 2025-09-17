@@ -15,10 +15,27 @@
 
   <!-- أسلوب المشروع -->
   <link rel="stylesheet" href="{{asset('front/assets/css/style.css')}}" />
+<style>
+  .btn-success {
+        background: #16A34A;
+        color:white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+    }
 
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    }
+</style>
 
   <title>سبيل الرشاد</title>
 </head>
+
 
 
 
@@ -51,7 +68,7 @@
 
 <div class="auth-area">
   @guest
-    <a href="{{ route('login') }}" class="btn btn-primary">تسجيل الدخول</a>
+    <a href="{{ route('login') }}" class="btn btn-success">تسجيل الدخول</a>
     <a href="{{ route('register') }}" class="btn btn-outline">التسجيل</a>
   @else
     <div class="dropdown user-dropdown" id="userDropdown">
@@ -102,8 +119,8 @@
         <h1 class="title">منصة لإدارة أنشطة تحفيظ <br> القرآن الكريم</h1>
 
         <div class="hero-buttons">
-          <a href="#about" class="btn btn-primary vision-btn ">رؤيتنا</a>
-          <a href="#about" class="btn btn-primary mission-btn">الرسالة</a>
+          <a href="#about" class="btn btn-success vision-btn ">رؤيتنا</a>
+          <a href="#about" class="btn btn-success mission-btn">الرسالة</a>
         </div>
       </div>
     </section>
@@ -397,7 +414,7 @@
             <input type="email" placeholder="البريد الإلكتروني" required aria-label="البريد الإلكتروني">
             <input type="tel" placeholder="رقم الجوال" required aria-label="رقم الجوال">
             <textarea placeholder="نص رسالتك" required aria-label="نص الرسالة"></textarea>
-            <button type="submit" class="btn btn-primary">إرسال</button>
+            <button type="submit" class="btn btn-success">إرسال</button>
           </form>
 
           <aside class="contact-info card">
