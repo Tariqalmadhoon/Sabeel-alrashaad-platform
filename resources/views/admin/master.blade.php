@@ -137,7 +137,6 @@
             margin-left: unset !important;
             margin-right: auto !important;
         }
-
         @media (max-width:767px) {
             html[lang="ar"] .sidebar .nav-item .collapse {
                 right: 111px;
@@ -187,17 +186,17 @@
 
             <hr class="sidebar-divider">
 
-            <!-- ===== الإدارة ===== -->
+            <!-- =====  إدارة القنوات===== -->
             <div class="sidebar-heading">{{ __('إدارة') }}</div>
 
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters"
-                    aria-expanded="false" aria-controls="collapseCenters">
-                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon" width="26" height="26">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseChannel"
+                    aria-expanded="false" aria-controls="collapseChannel">
+                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon">
                     <span>{{ __('admin.channels') }}</span>
                 </a>
-                <div id="collapseCenters" class="collapse" data-parent="#accordionSidebar">
+                <div id="collapseChannel" class="collapse" data-parent="#accordionSidebar">
                     <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('admin.channel.index') }}">{{ __('admin.channel_list') }}</a>

@@ -4,14 +4,14 @@
 @section('styles')
 <style>
     select[name="status"] {
-        padding-left: 30px;
+        padding-left: 30px
     }
 </style>
 @endsection
 @section('content')
     <div class="container mt-5">
 
-        <h2 class="text-center fw-bold mb-4" style="color: #16A34A;"">تعديل التسميع </h2>
+        <h2 class="text-center fw-bold mb-4" style="color: #16A34A;">تعديل التسميع </h2>
 
         <div class="card shadow " style="border-radius: 30px">
             <div class="card-body">
@@ -106,7 +106,7 @@
                         <input type="date" name="date" class="form-control" value="{{ $memorization->date }}">
                     </div>
                     <div class="text-center">
-                        <button type="submit" class="btn btn-success px-4 ml-3"style="background-color: #16A34A;"">تحديث</button>
+                        <button type="submit" class="btn btn-success px-4 ml-3">تحديث</button>
                         <a href="{{ route('admin.memorizations.index') }}" class="btn btn-secondary">إلغاء</a>
                     </div>
                 </form>

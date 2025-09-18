@@ -3,6 +3,35 @@
 @section('title', 'تعديل مركز')
 
 @section('content')
+<style>
+   .text-success{
+       color: #16A34A !important;
+   }
+   
+    .form-control{
+        border: 2px solid  #D1D3E2;
+        
+    }
+   .btn-success {
+        background: #16A34A;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    } .btn-success{
+        background-color: #16A34A
+    }
+    .btn-secondary{
+        background-color: #686464;
+    }
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+    }
+</style>
 <div class="container mt-4">
     <h2 class="text-center mb-4 text-success">✏️ تعديل بيانات مركز تحفيظ</h2>
 
@@ -63,7 +92,7 @@
         </div>
 
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-success px-5">💾 حفظ التعديلات</button>
+            <button type="submit" class="btn btn-success px-5"> حفظ التعديلات</button>
             <a href="{{ route('admin.centers.index') }}" class="btn btn-secondary ms-2">رجوع</a>
         </div>
     </form>
