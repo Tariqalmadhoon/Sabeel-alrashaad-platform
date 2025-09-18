@@ -17,7 +17,6 @@
         border: none;
         font-weight: 600;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
     }
 
     .btn-success:hover {

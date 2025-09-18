@@ -3,8 +3,35 @@
 @section('title', 'إضافة مراجعة')
 
 @section('content')
+<style>
+  .text-center{
+    color: #16A34A;
+  } 
+  .form-control{
+        border: 2px solid #D1D3E2;
+  } 
+  .btn-success {
+        background: #16A34A;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+    } .btn-success{
+        background-color: #16A34A
+    }
+    .btn-secondary{
+        background-color: #686464;
+    }
+     .btn-secondary:hover {
+        transform: translateY(-2px);
+    }
+</style>
 <div class="container mt-5" >
-    <h2 class="text-center fw-bold mb-4" style="color:#16A34A;">إضافة مراجعة جديدة</h2>
+    <h2 class="text-center fw-bold mb-4">إضافة مراجعة جديدة</h2>
 
     <div class="card border-success shadow">
         <div class="card-body">
@@ -74,8 +101,8 @@
                 </div>
 
                 <div class="text-center">
-                    <button type="submit" class="btn btn-success px-5" style="background-color:#16A34A;">حفظ</button>
-                    <a href="{{ route('admin.revisions.index') }}" class="btn btn-secondary" style="background-color:#686464;">إلغاء</a>
+                    <button type="submit" class="btn btn-success px-5"">حفظ</button>
+                    <a href="{{ route('admin.revisions.index') }}" class="btn btn-secondary">إلغاء</a>
                 </div>
             </form>
                     @if ($errors->any())
