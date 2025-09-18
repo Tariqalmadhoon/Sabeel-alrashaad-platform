@@ -84,7 +84,6 @@
     const arabicStatus = {
         present: 'حاضر',
         absent: 'غائب',
-        late: 'متأخر',
         excused: 'بعذر'
     };
 
@@ -104,8 +103,7 @@
                 <select class="form-select" name="records[${i}][status]" required>
                     <option value="present">${arabicStatus.present}</option>
                     <option value="absent">${arabicStatus.absent}</option>
-                    <option value="late">${arabicStatus.late}</option>
-                    <option value="excused">${arabicStatus.excused}</option>
+                     <option value="excused">${arabicStatus.excused}</option>
                 </select>
             </td>
             <td>

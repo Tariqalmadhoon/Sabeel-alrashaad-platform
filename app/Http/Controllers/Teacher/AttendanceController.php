@@ -59,13 +59,13 @@ class AttendanceController extends Controller
 
             // إدخال مفرد:
             'student_id' => ['nullable','integer','exists:users,id','required_without:records'],
-            'status'     => ['nullable','in:present,absent,late,excused','required_with:student_id'],
+            'status'     => ['nullable','in:present,absent,excused','required_with:student_id'],
             'notes'      => ['nullable','string','max:1000'],
 
             // إدخال جماعي:
             'records'              => ['nullable','array','min:1','required_without:student_id'],
             'records.*.student_id' => ['required_with:records','integer','exists:users,id'],
-            'records.*.status'     => ['required_with:records','in:present,absent,late,excused'],
+            'records.*.status'     => ['required_with:records','in:present,absent,excused'],
             'records.*.notes'      => ['nullable','string','max:1000'],
         ]);
 
@@ -110,5 +110,80 @@ class AttendanceController extends Controller
         return redirect()
             ->route('teacher.attendances.index')
             ->with('success', 'تم حفظ الحضور بنجاح.');
+    }
+
+
+
+      public function edit(Attendance $attendance)
+    {
+        // السماح فقط إن كان السجل ضمن مجموعة تخص المعلّم الحالي
+        abort_unless(
+            $attendance->group && (int) $attendance->group->teacher_id === auth()->id(),
+            403
+        );
+
+        // حالات الحضور للعرض في الـ select
+        $labels = [
+            'present' => 'حاضر',
+            'absent'  => 'غائب',
+            'excused' => 'بعذر',
+        ];
+
+        return view('teacher.attendances.edit', compact('attendance', 'labels'));
+    }
+
+    // حفظ التعديلات
+    public function update(Request $request, Attendance $attendance)
+    {
+        abort_unless(
+            $attendance->group && (int) $attendance->group->teacher_id === auth()->id(),
+            403
+        );
+
+        // يمكنك السماح بتعديل التاريخ أيضاً (اختياري). هنا سمّحنا بتعديله.
+        $data = $request->validate([
+            'date'   => ['required', 'date'],
+            'status' => ['required', 'in:present,absent,excused'],
+            'notes'  => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        // ضمان عدم تكرار السجل لنفس الطالب+المجموعة+التاريخ (إن غيّر التاريخ)
+        $duplicate = Attendance::query()
+            ->where('student_id', $attendance->student_id)
+            ->where('group_id',   $attendance->group_id)
+            ->where('date',       $data['date'])
+            ->where('id', '<>',   $attendance->id)
+            ->exists();
+
+        if ($duplicate) {
+            return back()
+                ->withErrors(['date' => 'يوجد سجل حضور لنفس الطالب في نفس اليوم ضمن هذه المجموعة.'])
+                ->withInput();
+        }
+
+        $attendance->update([
+            'date'   => $data['date'],
+            'status' => $data['status'],
+            'notes'  => $data['notes'] ?? null,
+        ]);
+
+        return redirect()
+            ->route('teacher.attendances.index')
+            ->with('success', 'تم تحديث سجل الحضور بنجاح.');
+    }
+
+    // الحذف
+    public function destroy(Attendance $attendance)
+    {
+        abort_unless(
+            $attendance->group && (int) $attendance->group->teacher_id === auth()->id(),
+            403
+        );
+
+        $attendance->delete();
+
+        return redirect()
+            ->route('teacher.attendances.index')
+            ->with('success', 'تم حذف سجل الحضور.');
     }
 }

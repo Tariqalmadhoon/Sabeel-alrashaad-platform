@@ -12,7 +12,7 @@ class FrontController extends Controller
     public function index(){
 
 
-        $studentsF = FeaturedNomination::with(['student:id,name', 'group:id,name', 'center:id,name'])
+    $studentsF = FeaturedNomination::with(['student:id,name', 'group:id,name', 'center:id,name'])
     ->where('status', 'published')        // فلترة المنشور فقط
     ->latest('published_at')
     ->take(6)                              // اختياري
@@ -22,11 +22,6 @@ class FrontController extends Controller
 
 
         return view('front.index' , compact('studentsF' ,'news'));
-
-
-
-
-
 
 
     }

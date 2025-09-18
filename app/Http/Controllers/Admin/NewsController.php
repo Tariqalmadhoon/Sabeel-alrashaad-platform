@@ -116,4 +116,21 @@ class NewsController extends Controller
         $news->save();
         return back()->with('ok','تم تحديث التثبيت');
     }
+
+
+
+     public function show(News $news)
+    {
+        // منع فتح المسودة/الخاص إذا وصل بالرابط
+        if (!$news->is_published || (!is_null($news->visibility) && $news->visibility !== 'public')) {
+            abort(404);
+        }
+
+        // خبران للتنقّل
+        $prev = News::publishedPublic()->where('published_at', '<', $news->published_at)->first();
+        $next = News::publishedPublic()->where('published_at', '>', $news->published_at)->orderBy('published_at')->first();
+
+        return view('news.show', compact('news', 'prev', 'next'));
+    }
+
 }

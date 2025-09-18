@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
-    <title>Login page</title>
+    <title>صفحة تسجيل الدخول</title>
+
+    <!-- خطوط -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tajawal مناسب للعربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            font-family: "Nunito", sans-serif;
+            font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             color: rgba(0, 0, 0, 0.7);
             margin: 0;
             background-color: #f8f9fa;
@@ -24,37 +25,17 @@
             align-items: center;
         }
 
-        
         @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(30px);
-              
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        
         @keyframes zoomOut {
-            0% {
-                transform: scale(1.2);
-           
-            }
-
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(1.2); }
+            100% { transform: scale(1); }
         }
 
-        .modal {
-            opacity: 0;
-            animation: fadeIn 0.2s ease-out forwards;
-            animation-delay: 0.2s;
-        }
+        .modal { opacity: 0; animation: fadeIn 0.2s ease-out forwards; animation-delay: 0.2s; }
 
         .modal-container {
             display: flex;
@@ -81,6 +62,7 @@
             animation: fadeIn 1s ease-out forwards;
             opacity: 0;
             animation-delay: 0.3s;
+            background: #fff;
         }
 
         .modal-title {
@@ -88,12 +70,10 @@
             margin: 0;
             font-weight: 700;
             color: #16A34A;
-            font-family: Cairo;
         }
 
         .modal-desc {
             color: #4A4A4A;
-            font-family: Cairo;
             margin: 6px 0 30px 0;
         }
 
@@ -104,7 +84,6 @@
             animation: fadeIn 1s ease-out forwards;
             opacity: 0;
             animation-delay: 0.5s;
-            /* تأخير أكبر للصورة */
         }
 
         .modal-right img {
@@ -112,7 +91,6 @@
             height: 100%;
             object-fit: cover;
             animation: zoomOut 1.5s ease-out forwards;
-            /* تطبيق تأثير ZoomOut */
         }
 
         .modal-buttons {
@@ -120,6 +98,7 @@
             justify-content: space-between;
             align-items: center;
             margin-top: 20px;
+            gap: 12px;
         }
 
         .modal-buttons a {
@@ -128,19 +107,14 @@
             text-decoration: none;
             font-size: 15px;
         }
-         .modal-buttons a:hover {
-            text-decoration: underline;
-        }
+        .modal-buttons a:hover { text-decoration: underline; }
+
         .sign-up {
             margin-top: 60px;
             font-size: 14px;
             text-align: center;
         }
-
-        .sign-up a {
-            color: #16A34A;
-            text-decoration: underline;
-        }
+        .sign-up a { color: #16A34A; text-decoration: underline; }
 
         .input-button {
             padding: 10px 20px;
@@ -149,17 +123,15 @@
             color: #fff;
             border-radius: 4px;
             background: #16A34A;
-            font-family: "Nunito", sans-serif;
             transition: 0.3s;
             cursor: pointer;
             font-size: 16px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-
         .input-button:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-                 }
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
 
         .input-block {
             position: relative;
@@ -173,16 +145,16 @@
             margin-top: 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: 0.3s;
+            background: #fff;
         }
 
         .input-block .input-label {
             position: absolute;
             top: -10px;
-            left: 15px;
+            right: 15px; /* RTL بدلاً من left */
             background-color: #fff;
             padding: 0 5px;
             color: #16A34A;
-            font-family: 'Instrument Sans', sans-serif;
             font-weight: 400;
             font-size: 15px;
             line-height: 100%;
@@ -192,21 +164,19 @@
             border: 0;
             outline: 0;
             font-size: 14px;
-            font-family: "Nunito", sans-serif;
             padding-top: 4px;
             background-color: transparent;
+            color: #111827;
         }
 
-        .input-block input::placeholder {
-            color: #ccc;
-        }
+        .input-block input::placeholder { color: #bbb; }
+        .input-block:focus-within { border-color: #16A34A; }
+        .input-block:focus-within .input-label { color: #16A34A; }
 
-        .input-block:focus-within {
-            border-color: #16A34A;
-        }
-
-        .input-block:focus-within .input-label {
-            color: #16A34A;
+        /* إبقاء حقول البريد/الرمز باتجاه LTR لسهولة القراءة */
+        input[type="email"], input[type="password"] {
+            direction: ltr;
+            text-align: left;
         }
 
         @media (max-width: 750px) {
@@ -219,30 +189,17 @@
                 left: 0;
                 top: 20px;
             }
-
             .modal-left {
                 padding: 30px 20px;
                 opacity: 1;
                 animation-delay: 0.2s;
+                margin: 16px;
             }
+            .modal-title { font-size: 22px; }
+            .modal-desc { font-size: 14px; margin-bottom: 20px; }
 
-            .modal-title {
-                font-size: 22px;
-            }
-
-            .modal-desc {
-                font-size: 14px;
-                margin-bottom: 20px;
-            }
-
-            .input-block input {
-                font-size: 16px;
-                padding: 10px;
-            }
-
-            .input-label {
-                font-size: 13px;
-            }
+            .input-block input { font-size: 16px; padding: 10px; }
+            .input-label { font-size: 13px; }
 
             .modal-buttons {
                 flex-direction: column;
@@ -250,20 +207,10 @@
                 gap: 12px;
                 width: 100%;
             }
+            .modal-buttons a { font-size: 14px; }
+            .input-button { font-size: 16px; padding: 10px; width: 100%; }
 
-            .modal-buttons a {
-                font-size: 14px;
-            }
-
-            .input-button {
-                font-size: 16px;
-                padding: 10px;
-                width: 100%;
-            }
-
-            .modal-right {
-                display: none;
-            }
+            .modal-right { display: none; }
         }
     </style>
 </head>
@@ -273,40 +220,43 @@
     <div class="modal">
         <div class="modal-container">
             <div class="modal-left">
-                <h1 class="modal-title">Welcome To Sabeel Alrashaad</h1>
-                <p class="modal-desc">Please log in to continue.</p>
+                <h1 class="modal-title">مرحبًا بك في سبيل الرشاد</h1>
+                <p class="modal-desc">يرجى تسجيل الدخول للمتابعة.</p>
+
                 <form id="login-form" method="POST" action="{{ route('login') }}">
                     @csrf
+
                     <div class="input-block">
-                        <label for="email" class="input-label">Enter your Email</label>
-                        <input type="email" id="email" name="email" placeholder="Email@gmail.com"
-                            value="{{ old('email') }}" required>
+                        <label for="email" class="input-label">أدخل بريدك الإلكتروني</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com"
+                               value="{{ old('email') }}" required>
                         @error('email')
                             <small style="color: red;">{{ $message }}</small>
                         @enderror
                     </div>
 
                     <div class="input-block">
-                        <label for="password" class="input-label">Enter your password</label>
-                        <input type="password" id="password" name="password" placeholder="password" required>
+                        <label for="password" class="input-label">أدخل كلمة المرور</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
                         @error('password')
                             <small style="color: red;">{{ $message }}</small>
                         @enderror
                     </div>
 
                     <div class="modal-buttons">
-                        <a href="{{ route('password.request') }}">Forgot password?</a>
-                        <button type="submit" class="input-button">Login</button>
+                        <a href="{{ route('password.request') }}">هل نسيت كلمة المرور؟</a>
+                        <button type="submit" class="input-button">تسجيل الدخول</button>
                     </div>
                 </form>
-                <p class="sign-up">Don't have an account? <a href="{{ route('register') }}">Sign up</a></p>
+
+                <p class="sign-up">ليس لديك حساب؟ <a href="{{ route('register') }}">إنشاء حساب</a></p>
             </div>
+
             <div class="modal-right">
-                <img src="{{ asset('assets/img/Muslim_children.jpg') }}" alt="Muslim_children">
+                <img src="{{ asset('assets/img/Muslim_children.jpg') }}" alt="أطفال مسلمون">
             </div>
         </div>
     </div>
 
 </body>
-
 </html>

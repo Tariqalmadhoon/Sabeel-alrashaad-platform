@@ -60,43 +60,92 @@
     });
 
     // === اشتراك إشعارات المستخدم (رجعناه هنا بدل app.js) ===
-    (function(){
-      const userId = {{ auth()->id() ?? 'null' }};
-      if(!userId) return;
 
-      // قناة الإشعارات الخاصة بالمستخدم
-      window.Echo.private(`App.Models.User.${userId}`)
-        .notification((notification) => {
-          console.log('Student notification:', notification);
+  (function(){
+    const userId = {{ auth()->id() ?? 'null' }};
+    if (!userId || !window.Echo) return;
 
-          // مثال بسيط: Toast عبر Bootstrap
-          const msg = (notification.message ?? '') + (notification.title ? ' — ' + notification.title : '');
-          const areaId = 'toastArea';
-          let area = document.getElementById(areaId);
-          if(!area){
-            area = document.createElement('div');
-            area.id = areaId;
-            area.className = 'toast-container position-fixed bottom-0 start-0 p-3';
-            area.style.zIndex = 1080;
-            document.body.appendChild(area);
+    // === الاستماع لحدثنا المخصّص على قناة user.{id} ===
+    window.Echo.private(`user.${userId}`)
+      .listen('.notification.created', (e) => {
+        // 1) زِد الشارة
+        const badge = document.querySelector('#notifDropdown .notification-badge');
+        if (badge) {
+          badge.textContent = String((parseInt(badge.textContent || '0',10) + 1));
+        } else {
+          const a = document.getElementById('notifDropdown');
+          if (a) {
+            const span = document.createElement('span');
+            span.className = 'notification-badge';
+            span.textContent = '1';
+            a.appendChild(span);
           }
+        }
 
-          const html = `
-            <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert">
-              <div class="d-flex">
-                <div class="toast-body">${msg || 'إشعار جديد'}</div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-              </div>
-            </div>`;
-          area.insertAdjacentHTML('beforeend', html);
-          const toastEl = area.lastElementChild;
-          (new bootstrap.Toast(toastEl)).show();
+        // 2) أضِف عنصر جديد أعلى قائمة الإشعارات
+        const menu = document.getElementById('notifMenu');
+        if (!menu) return;
 
-          // (اختياري) حدث بادج الإشعارات لو عندك عنصر بالـNavbar
-          const badge = document.getElementById('notifBadge');
-          if (badge) { badge.innerText = (parseInt(badge.innerText||'0',10)+1); }
-        });
-    })();
+        const li = document.createElement('li');
+        li.setAttribute('data-notif-id', e.id);
+        li.setAttribute('data-read', '0');
+
+        const a  = document.createElement('a');
+        a.href   = '#';
+        a.className = 'dropdown-item py-3 d-flex align-items-start fw-semibold';
+        a.setAttribute('data-action','open-notif');
+
+        const icon = document.createElement('i');
+        icon.className = (e.type === 'memorization_approved')
+          ? 'fa-regular fa-circle-check text-success me-2'
+          : 'fa-regular fa-bell text-primary me-2';
+
+        const wrap = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.className = 'notif-title';
+        strong.textContent = e.title || 'إشعار جديد';
+
+        const badgeNew = document.createElement('span');
+        badgeNew.className = 'badge rounded-pill bg-success-subtle text-success border border-success ms-2';
+        badgeNew.textContent = 'جديد';
+
+        wrap.appendChild(strong);
+        wrap.appendChild(badgeNew);
+
+        if (e.message) {
+          const msg = document.createElement('div');
+          msg.className = 'text-muted small mt-1';
+          msg.textContent = e.message;
+          wrap.appendChild(msg);
+        }
+        if (e.created_at) {
+          const meta = document.createElement('div');
+          meta.className = 'text-muted small mt-1';
+          meta.textContent = e.created_at;
+          wrap.appendChild(meta);
+        }
+
+        a.appendChild(icon);
+        a.appendChild(wrap);
+        li.appendChild(a);
+
+        // إدراج بعد عنوان القائمة مباشرة (العنوان هو أول li)
+        const firstContent = menu.children[1] || null;
+        menu.insertBefore(li, firstContent);
+
+        // (اختياري) التوست الجميل:
+        // const toast = new bootstrap.Toast(Object.assign(
+        //   document.body.insertAdjacentHTML('beforeend',
+        //     `<div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index:1080">
+        //        <div class="toast text-bg-success mb-2"><div class="toast-body">${e.title || 'إشعار جديد'}</div></div>
+        //      </div>`).lastChild
+        // )); toast.show();
+      });
+
+    // ملاحظة: هذا المستمع بـيغطي إشعاراتك المخصّصة.
+    // لو بدك كمان تدعم Laravel Notifications القياسية، يبقى احتفظ بالمستمع التالي أيضًا:
+    // window.Echo.private(`App.Models.User.${userId}`).notification((notification)=>{ ... });
+  })();
   </script>
 
   {{-- سكربتاتك الخاصة --}}

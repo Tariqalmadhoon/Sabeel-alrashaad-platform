@@ -1,235 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>Register page</title>
-  <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
+  <title>صفحة إنشاء حساب</title>
+
+  <!-- خط عربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
-   * { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
-    body {
-            font-family: "Nunito", sans-serif;
-            color: rgba(0, 0, 0, 0.7);
-            margin: 0;
-            background-color: #f8f9fa;
-        }
+    body{
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: rgba(0,0,0,.78);
+      margin: 0;
+      background:#f8f9fa;
+      min-height: 100vh;
+    }
 
-    .container {
+    .container{
       height: 100vh;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
     }
 
-    .modal {
-      position: fixed;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: 0.4s;
+    /* Animations */
+    @keyframes fadeInUp {
+      0%{ opacity:0; transform: translateY(30px); }
+      100%{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes zoomOut {
+      0%{ transform: scale(1.2); }
+      100%{ transform: scale(1); }
     }
 
-    .modal-container {
-      display: flex;
+    .modal{
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      padding: 20px;
+    }
+
+    .modal-container{
+      display:flex;
       max-width: 920px;
       height: 550px;
-      width: 100%;
-      border-radius: 10px;
+      width:100%;
+      border-radius: 12px;
       overflow: hidden;
-      position: absolute;
+      background:#fff;
+      box-shadow: 0 15px 40px rgba(0,0,0,.18);
+      transform: translateY(12px) scale(.98);
       opacity: 0;
-      pointer-events: none;
-      transition: 0.3s;
-      background: #fff;
-      overflow: hidden;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-      transform: translateY(100px);
+      animation: fadeInUp .7s ease-out forwards;
     }
 
-    .modal-title {
-      font-size: 26px;
-      margin: 0;
-      font-weight: 400;
-      color: #16A34A;
-      font-family: Cairo;
+    .modal-left{
+      flex:1.6;
+      padding:60px 30px 24px;
+      background:#fff;
+      transform: translateY(16px);
+      opacity:0;
+      animation: fadeInUp .8s ease-out .15s forwards;
+      border: 2px solid #16A34A1a;
+      margin: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.07);
     }
 
-    .modal-desc {
-      font-family: Cairo;ر
-      margin: 6px 0 30px 0;
+    .modal-right{
+      flex:2;
+      font-size:0;
+      overflow:hidden;
+      background:#000;
+      position: relative;
+    }
+    .modal-right img{
+      width:100%; height:100%; object-fit:cover;
+      transform: scale(1.1);
+      opacity:.95;
+      animation: zoomOut 1.2s ease-out .1s forwards;
     }
 
-    .modal-left {
-      padding: 60px 30px 20px;
-      background: #fff;
-      flex: 1.5;
-      transition: 0.5s;
-      transform: translateY(80px);
-      opacity: 0;
+    .modal-title{
+      font-size:26px; margin:0 0 6px; font-weight:700; color:#16A34A;
+    }
+    .modal-desc{
+      margin: 6px 0 26px; color:#4A4A4A;
     }
 
-    .modal-right {
-      flex: 2;
-      font-size: 0;
-      overflow: hidden;
-      transition: 0.3s;
+    .input-block{
+      position:relative;
+      display:flex; flex-direction:column;
+      gap:6px;
+      padding:12px 12px 10px;
+      border: 2px solid #16A34A;
+      border-radius:10px;
+      margin-bottom:18px;
+      background:#fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,.06);
+      transition: .25s;
+    }
+    .input-block .input-label{
+      position:absolute;
+      top:-11px; right:14px; /* RTL */
+      padding:0 6px;
+      background:#fff;
+      color:#16A34A;
+      font-size:14px; line-height:1;
+    }
+    .input-block input{
+      border:0; outline:0; background:transparent;
+      font-size:15px; color:#111827;
+      padding:4px 2px 2px;
+    }
+    .input-block input::placeholder{ color:#b9b9b9; }
+    .input-block:focus-within{ border-color:#16A34A; box-shadow:0 8px 20px rgba(22,163,74,.12); }
+
+    /* أبقِ الحقول التقنية LTR */
+    input[type="email"], input[type="password"]{
+      direction:ltr; text-align:left;
     }
 
-    .modal-right img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(2);
-      transition: 1.2s;
+    .modal-buttons{
+      display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px;
     }
-
-    .modal.is-open {
-      height: 100%;
+    .modal-buttons a{
+      color:#4A4A4A; text-decoration:none; font-weight:700; font-size:15px;
     }
+    .modal-buttons a:hover{ text-decoration: underline; }
 
-    .modal.is-open .modal-container {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-      transition: 0.6s;
+    .input-button{
+      padding:10px 16px; border:0; border-radius:8px; color:#fff; background:#16A34A;
+      cursor:pointer; transition:.2s; font-weight:700;
+      box-shadow: 0 6px 16px rgba(22,163,74,.28);
     }
+    .input-button:hover{ transform: translateY(-2px); box-shadow:0 10px 22px rgba(22,163,74,.35); }
 
-    .modal.is-open .modal-right img {
-      transform: scale(1);
-    }
+    .sign-up{ margin-top:16px; font-size:14px; text-align:center; }
+    .sign-up a{ color:#16A34A; text-decoration: underline; }
 
-    .modal.is-open .modal-left {
-      transform: translateY(0);
-      opacity: 1;
-      transition-delay: 0.1s;
-    }
+    /* Errors */
+    .errors{ color:#d11; margin-top:10px; }
+    .errors ul{ margin:0; padding-inline-start: 18px; }
 
-    .modal-buttons {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-buttons a {
-      color: #4A4A4A;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-    }
-    .modal-buttons a:hover {
-            text-decoration: underline;
-        }
-    .sign-up {
-      margin-top: 20px;
-      font-size: 14px;
-      text-align: center;
-    }
-
-    .sign-up a {
-      color: #16A34A;
-    }
-
-    .input-button {
-      padding: 8px 12px;
-      outline: none;
-      border: 0;
-      color: #fff;
-      border-radius: 4px;
-      background: #16A34A;
-      font-family: "Nunito", sans-serif;
-      transition: 0.3s;
-      cursor: pointer;
-    }
-
-    
-      .input-button:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-                 }
-    
-.input-block {
-            position: relative; 
-            display: flex;
-            flex-direction: column;
-            padding: 10px;
-            border: 2px solid #16A34A;
-            border-radius: 7px;
-            border-width: 3px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: 0.3s;
-        }
-
-        .input-block .input-label {
-            position: absolute;
-            top: -10px;
-            left: 15px;
-            background-color: #fff;
-            padding: 0 5px;
-            color: #16A34A;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 400;
-            font-size: 15px;
-            line-height: 100%;
-            letter-spacing: 0;
-            text-transform: none;
-        }
-        
-        .input-block input {
-            border: 5px;
-            outline: 0;
-            font-size: 14px;
-            font-family: "Nunito", sans-serif;
-            padding-top: 4px;
-            background-color: transparent;
-        }
-
-        .input-block input::placeholder {
-            color: #ccc;
-        }
-
-        .input-block:focus-within {
-            border-color: #16A34A;
-        }
-
-        .input-block:focus-within .input-label {
-            color: #16A34A;
-        }
-
-    @media (max-width: 750px) {
-      .modal-container {
-        width: 95%;
-        flex-direction: column;
-        left: 2.5%;
-        top: 5%;
-        position: absolute;
-        transform: translateY(0);
+    @media (max-width: 750px){
+      .modal-container{
+        height:auto; flex-direction:column; max-width: 560px;
       }
-
-      .modal-left {
-        padding: 30px 20px;
-        transform: translateY(0);
-        opacity: 1;
-      }
-
-      .modal-right {
-        display: none;
-      }
-
-      .modal-buttons {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-
-      .input-button {
-        width: 100%;
-      }
+      .modal-left{ margin:18px; padding:28px 18px; }
+      .modal-right{ display:none; }
+      .input-button{ width:100%; }
+      .modal-buttons{ flex-direction:column; align-items:stretch; }
     }
   </style>
 </head>
@@ -237,39 +161,48 @@
 
 <div class="container"></div>
 
-<div class="modal is-open">
+<div class="modal">
   <div class="modal-container">
     <div class="modal-left">
-      <h1 class="modal-title">Create a new account</h1>
-      <p class="modal-desc">Please fill in your information <br>to register.</p>
+      <h1 class="modal-title">إنشاء حساب جديد</h1>
+      <p class="modal-desc">يرجى إدخال معلوماتك لإتمام التسجيل.</p>
 
       <form method="POST" action="{{ route('register') }}">
         @csrf
-       <div class="input-block">
-                    <label for="name" class="input-label">Enter your Name</label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Full Name" required>
-                </div>
-                <div class="input-block">
-                    <label for="email" class="input-label">Enter your Email</label>
-                    <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Email" required>
-                </div>
-                <div class="input-block">
-                    <label for="password" class="input-label">Enter your password</label>
-                    <input type="password" name="password" id="password" placeholder="Password" required>
-                </div>
-                <div class="input-block">
-                    <label for="password_confirmation" class="input-label">Confirm password</label>
-                    <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Confirm password" required>
-                </div>
 
-                <div class="modal-buttons">
-                    <a href="{{ route('login') }}">Already registered?</a>
-                    <button type="submit" class="input-button">Register</button>
-                </div>
+        <div class="input-block">
+          <label for="name" class="input-label">الاسم الكامل</label>
+          <input type="text" id="name" name="name" placeholder="مثال: أحمد محمد"
+                 value="{{ old('name') }}" required>
+          @error('name') <small style="color:#d11;">{{ $message }}</small> @enderror
+        </div>
+
+        <div class="input-block">
+          <label for="email" class="input-label">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com"
+                 value="{{ old('email') }}" required>
+          @error('email') <small style="color:#d11;">{{ $message }}</small> @enderror
+        </div>
+
+        <div class="input-block">
+          <label for="password" class="input-label">كلمة المرور</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+          @error('password') <small style="color:#d11;">{{ $message }}</small> @enderror
+        </div>
+
+        <div class="input-block">
+          <label for="password_confirmation" class="input-label">تأكيد كلمة المرور</label>
+          <input type="password" id="password_confirmation" name="password_confirmation" placeholder="إعادة إدخال كلمة المرور" required>
+        </div>
+
+        <div class="modal-buttons">
+          <a href="{{ route('login') }}">مسجّل بالفعل؟</a>
+          <button type="submit" class="input-button">إنشاء الحساب</button>
+        </div>
       </form>
 
       @if ($errors->any())
-        <div class="sign-up" style="color:red;">
+        <div class="errors">
           <ul>
             @foreach ($errors->all() as $error)
               <li>{{ $error }}</li>
@@ -277,12 +210,10 @@
           </ul>
         </div>
       @endif
-
-     
     </div>
 
     <div class="modal-right">
-      <img src="{{asset('assets/img/children_read.jpg')}}" alt="">
+      <img src="{{ asset('assets/img/children_read.jpg') }}" alt="أطفال يقرأون">
     </div>
   </div>
 </div>
