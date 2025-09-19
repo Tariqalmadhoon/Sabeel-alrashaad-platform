@@ -372,7 +372,7 @@
 
             <!-- الاجتماعات عن بُعد (Placeholder) -->
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="{{route('admin.admin.remoteSession')}}">
                     <img src="{{ asset('assets/icon/camcorder.png') }}" alt="meeting icon">
                     <span>{{ __('اجتماعات عن بُعد') }}</span>
                 </a>

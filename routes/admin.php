@@ -120,6 +120,12 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
 
     Route::delete('featured-nominations/{id}', [App\Http\Controllers\Admin\FeaturedApprovalController::class, 'destroy'])
         ->name('featured_nominations.destroy');
+
+
+    Route::get('/remote-session' , [AdminController::class , 'remoteSession'])->name('admin.remoteSession');
+
+
+
 // --------------------------------------------------------------------------
 
 

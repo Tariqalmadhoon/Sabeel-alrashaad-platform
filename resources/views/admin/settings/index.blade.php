@@ -15,14 +15,14 @@
         @csrf
 
         <ul class="nav nav-tabs" id="settingsTab" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab">عام</a>
+            <li class="nav-item"">
+                <a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab"   style="color: black" >عام</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="centers-tab" data-toggle="tab" href="#centers" role="tab">المراكز</a>
+                <a class="nav-link" id="centers-tab" data-toggle="tab" href="#centers" role="tab" style="color: black">المراكز</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="meetings-tab" data-toggle="tab" href="#meetings" role="tab">الاجتماعات</a>
+                <a class="nav-link" id="meetings-tab" data-toggle="tab" href="#meetings" role="tab" style="color: black">الاجتماعات</a>
             </li>
         </ul>
 

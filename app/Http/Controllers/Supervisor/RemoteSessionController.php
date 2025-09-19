@@ -11,17 +11,27 @@ class RemoteSessionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $supervisor = auth()->user();
-        $centerId = $supervisor->center->id;
+public function index()
+{
+    $supervisor = auth()->user();
+    $centerId   = optional($supervisor->center)->id; // حماية من null
 
-
-
-           $sessions = RemoteSession::all();
-
+    // لو ما في مركز للمشرف، رجّع قائمة فاضية
+    if (!$centerId) {
+        $sessions = collect();
         return view('supervisor.remote_sessions.index', compact('sessions'));
     }
+
+      $sessions = RemoteSession::with(['teacher'])
+        ->whereHas('teacher', function ($q) use ($centerId) {
+            $q->where('center_id', $centerId);
+        })
+        ->latest('start_time')
+        ->get();
+
+    return view('supervisor.remote_sessions.index', compact('sessions'));
+}
+
 
     /**
      * Show the form for creating a new resource.
