@@ -39,6 +39,13 @@
           </a>
         </li>
 
+            <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white-50' }}"
+             href="{{ route('teacher.featured-nominations.index') }}">
+            <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب المتميزون </span>
+          </a>
+        </li>
+
         {{-- Attendance (collapsible) --}}
         <li class="nav-item mt-3">
           <button class="nav-link btn w-100 text-start d-flex align-items-center justify-content-between
@@ -139,14 +146,6 @@
           </a>
         </li>
 
-        {{-- Notifications --}}
-        <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('teacher.notifications.*') ? 'active' : 'text-white' }}"
-             href="#">
-            <span><i class="fas fa-bell me-2"></i> الإشعارات</span>
-            @if($unread>0)<span class="badge bg-danger rounded-pill">{{ $unread }}</span>@endif
-          </a>
-        </li>
 
         {{-- Reports --}}
         <li class="nav-item mt-2">
