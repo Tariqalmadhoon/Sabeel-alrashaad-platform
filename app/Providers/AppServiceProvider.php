@@ -47,10 +47,20 @@ class AppServiceProvider extends ServiceProvider
 });
 
 
-    View::composer('supervisor.*' ,function($view){
-        $supervisor=auth()->user();
-        $view->with('supervisor' ,$supervisor);
-    });
+View::composer('supervisor.*', function ($view) {
+    $supervisor = auth()->user(); // نفس web guard
+    $supervisorNotifList = collect();
+    $unreadSupervisor = 0;
+
+    if ($supervisor) {
+        $supervisorNotifList = Notification::where('user_id', $supervisor->id)
+            ->latest()->limit(10)->get();          // آخر 10
+        $unreadSupervisor = Notification::where('user_id', $supervisor->id)
+            ->where('read', false)->count();       // غير المقروء
+    }
+
+    $view->with(compact('supervisor', 'supervisorNotifList', 'unreadSupervisor'));
+});
 
 
       View::composer('student.*' ,function($view){

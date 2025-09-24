@@ -49,11 +49,13 @@
 <div class="form-group transition-all duration-300 ease-in-out overflow-hidden" id="centerSelectWrapper">
     <label>المركز</label>
     <select name="center_id" class="form-control">
-        <option value="">-- اختر المركز --</option>
-             <option value="{{ Auth::user()->center->id }}">
-                {{ Auth::user()->center->name }}
-            </option>
-     </select>
+    <option value="">-- اختر المركز --</option>
+    @if(Auth::user()->center?->id)
+        <option value="{{ Auth::user()->center?->id }}" selected>
+            {{ Auth::user()->center?->name }}
+        </option>
+    @endif
+</select>
 </div>
 
 <div class="form-group">

@@ -4,9 +4,14 @@
   <div class="d-flex flex-column h-100">
 
     {{-- Header --}}
-    <div class="text-center py-4 border-bottom border-white border-opacity-10">
-      <h5 class="fw-bold mb-0"><img src="{{ asset('assets/icon/teacherLogo.png') }}" alt="logo icon" width="50" height="50"> لوحة المعلّم</h5>
-    </div>
+<div class="text-center py-4 border-bottom border-white border-opacity-10">
+  <a href="{{route('front.index2')}}" class="text-decoration-none text-reset">
+    <h5 class="fw-bold mb-0">
+      <img src="{{ asset('assets/icon/teacherLogo.png') }}" alt="logo icon" width="50" height="50">
+      سبيل الرشاد
+    </h5>
+  </a>
+</div>
 
     @php
       // حالات التفعيل للأقسام

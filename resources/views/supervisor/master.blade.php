@@ -287,8 +287,6 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.memorizations.index') }}">{{ __('supervisor.tasmie_list') }}</a>
-                        <a class="collapse-item"
-                            href="{{ route('supervisor.memorizations.create') }}">{{ __('supervisor.add_tasmie') }}</a>
                     </div>
                 </div>
             </li>
@@ -382,7 +380,7 @@
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto">
                             <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;
-                             margin-left: 300px; background-color: #16A34A;   border-radius: 13px;">
+                              background-color: #16A34A;   border-radius: 13px;">
 
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
@@ -548,7 +546,7 @@
                             <!-- Dropdown Menu -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
                                 aria-labelledby="userDropdown">
-                                <div class="dropdown-header bg-primary text-white">
+                                <div class="dropdown-header  text-white" style="background-color:#16A34A;">
                                     <h6 class="m-0 font-weight-bold">{{ $supervisor->name }}</h6>
                                     <small
                                         class="text-white-50">{{ $supervisor->email ?? 'supervisoristrator' }}</small>

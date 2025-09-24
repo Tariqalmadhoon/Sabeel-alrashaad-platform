@@ -79,7 +79,7 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::resource('evaluations', EvaluationController::class);
         Route::resource('remote-sessions', RemoteSessionController::class);
         Route::resource('featured-nominations', FeaturedNominationController::class);
-       
+
 
 
 
@@ -97,6 +97,14 @@ Route::prefix(LaravelLocalization::setLocale())
 
 
 
+    // Students export (Excel/PDF)
+    Route::get('/students/export/excel', [StudentController::class, 'exportStudentsExcel'])
+        ->name('students.export.excel');
+
+    Route::get('/students/export/pdf', [StudentController::class, 'exportStudentsPdf'])
+        ->name('students.export.pdf');
+
+
 
 
 
@@ -106,3 +114,7 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
         Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
     });
+
+
+
+
