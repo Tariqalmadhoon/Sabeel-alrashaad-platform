@@ -4,7 +4,7 @@
 
 <aside class="sidebar">
     <div class="logo-container px-3 py-4 border-bottom border-white border-opacity-25">
-        <a href="{{ route('student.dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
+        <a href="{{ route('front.index2') }}" class="d-flex align-items-center text-white text-decoration-none">
             <img src="{{ asset('assets/icon/quran.png') }}" alt="Logo" width="50" height="50" class="ms-2">
             <span class="fs-5 fw-bold p-3">سبيل الرشاد</span>
         </a>

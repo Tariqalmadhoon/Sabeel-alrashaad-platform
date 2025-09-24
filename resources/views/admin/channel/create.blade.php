@@ -52,25 +52,56 @@
       </div>
 
       {{-- المشاركون --}}
-      <div class="mb-3">
-        <label class="form-label">
-          المشاركون
-          <small class="text-muted d-block">
-            Direct: اختر مستخدمين فقط — Group/Center: أي عدد
-          </small>
-        </label>
-        <select name="participants[]" id="participants" multiple size="10"
-                class="form-control @error('participants') is-invalid @enderror">
-          @foreach($users as $u)
-            <option value="{{ $u->id }}"
-              @if(collect(old('participants',[]))->contains($u->id)) selected @endif>
-              {{ $u->name }} (ID:{{ $u->id }})
-            </option>
-          @endforeach
-        </select>
-        @error('participants') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
-        @error('participants.*') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
-      </div>
+     {{-- المشاركون --}}
+<div class="mb-3">
+  <label class="form-label">
+    المشاركون
+    <small class="text-muted d-block">
+      Direct: اختر مستخدمين فقط — Group/Center: أي عدد
+    </small>
+  </label>
+
+
+
+
+
+  {{-- بحث فوري داخل قائمة المستخدمين --}}
+  <div class="input-group mb-2">
+    <span class="input-group-text"><i class="fas fa-search"></i></span>
+    <input type="text" id="participantSearch" class="form-control" placeholder="ابحث بالاسم / المركز / المجموعة / ID">
+  </div>
+
+  {{-- قائمة المشاركين المتعددة --}}
+  <select name="participants[]" id="participants" multiple size="12"
+          class="form-control @error('participants') is-invalid @enderror"
+          style="font-family: inherit;">
+    @foreach($users as $u)
+      <option
+        value="{{ $u->id }}"
+        data-center-id="{{ $u->center_id ?? '' }}"
+        data-group-id="{{ $u->group_id ?? '' }}"
+        data-center-name="{{ $u->center?->name ?? '' }}"
+        data-group-name="{{ $u->group?->name ?? '' }}"
+        @if(collect(old('participants',[]))->contains($u->id)) selected @endif
+      >
+        {{-- سطر واضح ومختصر --}}
+        {{ $u->name }} — ID:{{ $u->id }}
+        @if($u->center) — [Center: {{ $u->center->name }}] @endif
+        @if($u->group)  — [Group: {{ $u->group->name }}]  @endif
+      </option>
+    @endforeach
+  </select>
+
+  @error('participants') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+  @error('participants.*') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+
+  {{-- أزرار مساعدة --}}
+  <div class="d-flex flex-wrap gap-2 mt-2">
+    <button type="button" id="btnClearSelection" class="btn btn-sm btn-outline-secondary">مسح الاختيار</button>
+    <button type="button" id="btnSelectVisible" class="btn btn-sm btn-outline-dark">تحديد العناصر الظاهرة</button>
+  </div>
+</div>
+
 
       <button class="btn btn-primary">حفظ</button>
       <a href="{{ route('admin.channel.index') }}" class="btn btn-secondary">إلغاء</a>
@@ -80,7 +111,53 @@
 
 {{-- سكربت إظهار/إخفاء الحقول حسب النوع + تنبيه direct --}}
 @section('js')
+
+
+
+
+
+
 <script>
+
+
+
+
+  (function(){
+    const participants   = document.getElementById('participants');
+    const centerPicker   = document.getElementById('centerPicker');
+    const groupPicker    = document.getElementById('groupPicker');
+    const btnAddCenter   = document.getElementById('btnAddCenter');
+    const btnAddGroup    = document.getElementById('btnAddGroup');
+    const btnClear       = document.getElementById('btnClearSelection');
+    const btnSelectVis   = document.getElementById('btnSelectVisible');
+    const searchInput    = document.getElementById('participantSearch');
+
+
+    // مسح كل الاختيارات
+    btnClear.addEventListener('click', () => {
+      [...participants.options].forEach(o => o.selected = false);
+    });
+
+    // تحديد كل العناصر الظاهرة بعد الفلترة بالبحث
+    btnSelectVis.addEventListener('click', () => {
+      [...participants.options].forEach(o => {
+        if(!o.hidden) o.selected = true;
+      });
+    });
+
+    // بحث فوري داخل الخيارات (يبحث بالاسم/المركز/المجموعة/ID)
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      [...participants.options].forEach(o => {
+        const txt = o.textContent.toLowerCase();
+        o.hidden = q && !txt.includes(q);
+      });
+    });
+  })();
+
+
+
+
 (function () {
   const typeSel      = document.getElementById('type');
   const groupWrap    = document.getElementById('groupWrap');

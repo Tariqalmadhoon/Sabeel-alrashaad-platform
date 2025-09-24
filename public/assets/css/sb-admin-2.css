@@ -10342,6 +10342,7 @@ a:focus {
 .sidebar .nav-item .nav-link span {
   font-size: 0.65rem;
   display: block;
+  color: white;
  }
 
 .sidebar .nav-item.active .nav-link {

@@ -119,12 +119,20 @@
   }
 }
 
+
+
         html[lang="ar"] .sidebar {
             padding: 0
         }
 
         html[lang="ar"] .sidebar .nav-item .nav-link {
             text-align: right;
+            color: white;
+        }
+
+           html[lang="ar"] .sidebar .nav-item .nav-link:hover {
+
+            color:rgba(255, 255, 255, 0.653) ;
         }
 
         html[lang="ar"] .sidebar .nav-item .nav-link[data-toggle=collapse]::after {
@@ -204,6 +212,26 @@
                 </div>
             </li>
 
+
+
+             <!-- المستخدمون -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
+                    aria-expanded="false" aria-controls="collapseUsers">
+                    <img src="{{ asset('assets/icon/profile.png') }}" alt="users icon">
+
+                    <span>{{ __('admin.usermanege') }}</span>
+                </a>
+                <div id="collapseUsers" class="collapse" data-parent="#accordionSidebar">
+                    <div class=" py-2 collapse-inner rounded">
+                        <a class="collapse-item"
+                            href="{{ route('admin.users.index') }}">{{ __('admin.userslist') }}</a>
+                        <a class="collapse-item"
+                            href="{{ route('admin.users.create') }}">{{ __('admin.addUser') }}</a>
+                    </div>
+                </div>
+            </li>
+
             <!-- المراكز -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCenters"
@@ -221,23 +249,7 @@
                 </div>
             </li>
 
-            <!-- المستخدمون -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
-                    aria-expanded="false" aria-controls="collapseUsers">
-                    <img src="{{ asset('assets/icon/profile.png') }}" alt="users icon">
 
-                    <span>{{ __('admin.usermanege') }}</span>
-                </a>
-                <div id="collapseUsers" class="collapse" data-parent="#accordionSidebar">
-                    <div class=" py-2 collapse-inner rounded">
-                        <a class="collapse-item"
-                            href="{{ route('admin.users.index') }}">{{ __('admin.userslist') }}</a>
-                        <a class="collapse-item"
-                            href="{{ route('admin.users.create') }}">{{ __('admin.addUser') }}</a>
-                    </div>
-                </div>
-            </li>
 
             <!-- الأدوار والصلاحيات (Placeholder) -->
             <li class="nav-item">
@@ -677,57 +689,95 @@
     })
   });
 
-   (function(){
-    const adminId = window.CURRENT_USER_ID;
-    if (!adminId || !window.Echo) return;
+  (function () {
+    const USER_ID =
+      window.CURRENT_USER_ID ??
+      {{ auth()->id() ?? 'null' }};
 
-    const badge = document.getElementById('alertsBadge');
-    const menu  = document.getElementById('alertsMenu');
-    const MAX_VISIBLE = 5;
+    if (!USER_ID || !window.Echo) return;
 
-    const incBadge = () => {
-      if (!badge) return;
-      const n = parseInt(badge.textContent.replace(/\D/g,'')) || 0;
-      badge.textContent = String(n + 1);
-    };
-
-    const prependAlert = (e) => {
+    // مُعالج بسيط لتحديث شارة/قائمة التنبيهات (إن وُجدت)
+    const renderNotif = (payload) => {
+      const badge = document.getElementById('alertsBadge');
+      if (badge) {
+        const n = parseInt(badge.textContent.replace(/\D/g,'')) || 0;
+        badge.textContent = String(n + 1);
+      }
+      const menu = document.getElementById('alertsMenu');
       if (!menu) return;
       const item = document.createElement('a');
       item.className = 'dropdown-item d-flex align-items-center';
-      item.href = e.url || '#';
+      item.href = payload.url || '#';
       item.innerHTML = `
         <div class="mr-3">
-          <div class="icon-circle ${e.type==='featured_nomination_submitted' ? 'bg-success' : 'bg-primary'}">
-            <i class="fas ${e.type==='featured_nomination_submitted' ? 'fa-star' : 'fa-bell'} text-white"></i>
+          <div class="icon-circle ${payload.type==='featured_nomination_submitted' ? 'bg-success' : 'bg-primary'}">
+            <i class="fas ${payload.type==='featured_nomination_submitted' ? 'fa-star' : 'fa-bell'} text-white"></i>
           </div>
         </div>
         <div>
-          <div class="small text-gray-500">${e.created_at ?? ''}</div>
-          <span class="font-weight-bold">${e.message || (e.title ?? 'إشعار جديد')}</span>
-        </div>
-      `;
+          <div class="small text-gray-500">${payload.created_at ?? ''}</div>
+          <span class="font-weight-bold">${payload.message || payload.title || 'إشعار جديد'}</span>
+        </div>`;
       const header = menu.querySelector('.dropdown-header');
-      if (header) header.insertAdjacentElement('afterend', item); else menu.prepend(item);
-
-      // أبقِ آخر 5 فقط
+      (header ? header : menu).insertAdjacentElement('afterend', item);
       const items = menu.querySelectorAll('a.dropdown-item');
-      if (items.length > MAX_VISIBLE) {
-        for (let i = items.length - 1; i >= MAX_VISIBLE; i--) items[i].remove();
-      }
+      for (let i = 5; i < items.length; i++) items[i].remove();
     };
 
-    // ✅ القناة والحدث
-    window.Echo.private(`user.${adminId}`)
-      .subscribed(() => console.log('[Echo] subscribed admin channel user.'+adminId))
-      .error(err => console.error('[Echo] channel error', err))
+    // 1) إشعارات لارفيل الافتراضية (كل شيء User)
+    Echo.private(`App.Models.User.${USER_ID}`)
+      .notification((n) => {
+        console.log('[Admin] notif (User model):', n);
+        renderNotif(n);
+      })
+      .subscribed(() => console.log('[Admin] subscribed App.Models.User.' + USER_ID))
+      .error(e => console.error('[Admin] User channel error', e));
+
+    // 2) لو عندك حدث مخصص يبث على user.{id} باسم notification.created (اختياري)
+    Echo.private(`user.${USER_ID}`)
       .listen('.notification.created', (e) => {
-        console.log('[Echo] event', e);
-        if (e.type === 'featured_nomination_submitted') {
-          incBadge();
-          prependAlert(e);
-        }
-      });
+        console.log('[Admin] custom notif user.{id}:', e);
+        renderNotif(e);
+      })
+      .subscribed(() => console.log('[Admin] subscribed user.' + USER_ID))
+      .error(e => console.error('[Admin] user.{id} error', e));
+
+    // 3) المحادثة الحالية (مهم! هذا سبب إن الرسائل ما تظهر لايف)
+    const convId =
+      window.CONVERSATION_ID ||
+      document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id') ||
+      (location.pathname.match(/\/chat\/(\d+)/) || [])[1];
+
+    if (convId) {
+      Echo.private(`conversation.${convId}`)
+        .listen('.message.sent', (e) => {
+          console.log('[Admin] message.sent:', e);
+
+          // ضيف الرسالة لصندوق الدردشة
+          // غيّر الـselector حسب صفحة الشات عندك
+          const box =
+            document.getElementById('messages') ||
+            document.querySelector('[data-messages]');
+
+          if (box) {
+            const div = document.createElement('div');
+            div.className = 'mb-3';
+            div.innerHTML = `
+              <div class="font-weight-bold">${(e.user && e.user.name) ? e.user.name : 'مستخدم'}</div>
+              <div>${e.body ?? ''}</div>
+              <small class="text-muted">الآن</small>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+          }
+
+          // لو أنت عامل رندر في مكان آخر، ابعث حدثًا مخصصًا للصفحة
+          document.dispatchEvent(new CustomEvent('chat:message', { detail: e }));
+        })
+        .subscribed(() => console.log('[Admin] subscribed conversation.' + convId))
+        .error(err => console.error('[Admin] conversation channel error:', err));
+    } else {
+      console.warn('[Admin] لا يوجد convId في الصفحة، لن يتم الاشتراك في conversation.*');
+    }
   })();
 </script>
 

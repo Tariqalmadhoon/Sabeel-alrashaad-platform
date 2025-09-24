@@ -23,21 +23,28 @@ use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
-    public function index()
-    {
-        $supervisorId = Auth::id();
-        $centerId = Center::where('supervisor_id', $supervisorId)->value('id');
+ public function index()
+{
+    $supervisorId = Auth::id();
+    $centerId = Center::where('supervisor_id', $supervisorId)->value('id');
 
-        if (!$centerId) {
-            return back()->with('error', 'لم يتم تعيين مركز لهذا المشرف بعد.');
-        }
+    // جهّز الاستعلام
+    $query = User::where('role', 'teacher');
 
-        $users = User::where('role', 'teacher')
-            ->where('center_id', $centerId)
-            ->paginate(10);
-
-        return view('supervisor.users.index', compact('users'));
+    if ($centerId) {
+        $query->where('center_id', $centerId);
+    } else {
+        // أجبره يرجع نتائج فارغة بدون ريدرِكت
+        $query->whereRaw('1=0');
     }
+
+    $users = $query->paginate(10);
+
+    // مرّر فلاغ للواجهة لتعرض تنبيه بسيط إن لم يوجد مركز
+    $centerMissing = !$centerId;
+
+    return view('supervisor.users.index', compact('users', 'centerMissing'));
+}
 
     public function create()
     {

@@ -11,7 +11,7 @@ return [
     'students'       => 'تسجيل الطلاب',
     'attendance'     => 'الحضور',
     'tasmie'         => 'التسميع',
-    'review'         => 'المراجعة',
+    'review'         => 'ديوان الحفاظ    ',
     'session'       =>'جلسات عن بعد',
     'evaluation'     => 'التقييمات',
     'notifications'  => 'الإشعارات',

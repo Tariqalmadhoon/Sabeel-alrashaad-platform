@@ -11,7 +11,7 @@ return [
     'students'       => 'تسجيل الطلاب',
     'attendance'     => 'الحضور',
     'tasmie'         => 'التسميع',
-    'review'         => 'المراجعة',
+    'review'         => 'ديوان الحفاظ والمراجعة ',
     'evaluation'     => 'التقييمات',
     'notifications'  => 'الإشعارات',
     'center_list'    => 'قائمة المراكز',

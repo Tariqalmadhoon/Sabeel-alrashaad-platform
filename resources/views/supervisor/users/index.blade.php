@@ -3,7 +3,18 @@
 @section('title', 'قائمة المعلمين')
 
 @section('content')
+
+
+
     <div class="container-fluid mt-4">
+          @if(session('success')) <div class="alert alert-success">{{ session('success') }}</div> @endif
+  @if(session('error'))   <div class="alert alert-danger">{{ session('error') }}</div>   @endif
+
+  @if(!empty($centerMissing) && $centerMissing)
+    <div class="alert alert-info mb-3">
+       لا يوجد مركز مرتبط بحسابك حاليًا. تواصل مع الادارة. ليتم ريطك بمركز
+    </div>
+  @endif
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h4 class="m-0 font-weight-bold">قائمة المعلمين</h4>
