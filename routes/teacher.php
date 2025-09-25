@@ -85,26 +85,28 @@ Route::prefix(LaravelLocalization::setLocale())
 
 
         Route::prefix('drills')->name('drills.')->group(function () {
-    Route::get('/', [TeacherDrill::class, 'index'])->name('index');
-    Route::get('/create', [TeacherDrill::class, 'create'])->name('create');
-    Route::post('/', [TeacherDrill::class, 'store'])->name('store');
+            Route::get('/', [TeacherDrill::class, 'index'])->name('index');
+            Route::get('/create', [TeacherDrill::class, 'create'])->name('create');
+            Route::post('/', [TeacherDrill::class, 'store'])->name('store');
 
-    Route::get('/{drill}/attempts', [TeacherDrillAttempt::class, 'index'])->name('attempts.index');
-    Route::get('/attempts/{attempt}', [TeacherDrillAttempt::class, 'show'])->name('attempts.show');
-    Route::post('/attempts/{attempt}/grade', [TeacherDrillAttempt::class, 'grade'])->name('attempts.grade');
-});
-
-
+            Route::get('/{drill}/attempts', [TeacherDrillAttempt::class, 'index'])->name('attempts.index');
+            Route::get('/attempts/{attempt}', [TeacherDrillAttempt::class, 'show'])->name('attempts.show');
+            Route::post('/attempts/{attempt}/grade', [TeacherDrillAttempt::class, 'grade'])->name('attempts.grade');
+        });
 
 
-    // Students export (Excel/PDF)
-    Route::get('/students/export/excel', [StudentController::class, 'exportStudentsExcel'])
-        ->name('students.export.excel');
-
-    Route::get('/students/export/pdf', [StudentController::class, 'exportStudentsPdf'])
-        ->name('students.export.pdf');
 
 
+        // Students export (Excel/PDF)
+        Route::get('/students/export/excel', [StudentController::class, 'exportStudentsExcel'])
+            ->name('students.export.excel');
+
+        Route::get('/students/export/pdf', [StudentController::class, 'exportStudentsPdf'])
+            ->name('students.export.pdf');
+
+
+        Route::get('memorization/export/excel', [MemorizationController::class, 'exportExcel'])->name('memorization.export.excel');
+        Route::get('memorization/export/pdf',   [MemorizationController::class, 'exportPdf'])->name('memorization.export.pdf');
 
 
 
@@ -114,7 +116,3 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
         Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
     });
-
-
-
-
