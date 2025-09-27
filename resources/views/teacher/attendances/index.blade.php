@@ -11,7 +11,7 @@
 
     <div class="d-flex align-items-center justify-content-between mb-3">
         <h3 class="mb-0">سجلات الحضور</h3>
-        <a href="{{ route('teacher.attendances.create') }}" class="btn btn-primary">
+        <a href="{{ route('teacher.attendances.create') }}" class="btn btn-primary" style="background-color: #16A34A;">
             إضافة حضور
         </a>
     </div>

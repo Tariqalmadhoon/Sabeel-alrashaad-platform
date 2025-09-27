@@ -7,7 +7,7 @@
         @if (session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
-        <a href="{{ route('teacher.featured-nominations.create') }}" class="btn btn-success mb-3">
+        <a href="{{ route('teacher.featured-nominations.create') }}" class="btn btn-success mb-3" style="background-color: #16A34A;">
             اضافة طالب متميز
         </a>
 

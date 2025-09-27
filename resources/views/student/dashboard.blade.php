@@ -262,7 +262,7 @@
                     {{ optional(optional($memorization)->teacher)->name ?? 'غير معروف' }}
                 </small>
             @else
-                <p class="text-muted mb-0 mt-2">لا يوجد حفظ مسجّل بعد</p>
+                <p class="fs-5 mb-0 mt-2">لا يوجد حفظ مسجّل بعد</p>
             @endif
         </div>
     </div>

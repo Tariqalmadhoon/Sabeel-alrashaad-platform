@@ -38,14 +38,14 @@
 
         {{-- Students --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.students.index') }}">
             <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب</span>
           </a>
         </li>
 
             <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.featured-nominations.index') }}">
             <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب المتميزون </span>
           </a>
@@ -76,7 +76,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white' }}"
                    href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
@@ -110,7 +110,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.revisions.index') }}">
                   <i class="fas fa-repeat me-2"></i> المراجعات
                 </a>
@@ -121,7 +121,7 @@
 
         {{-- Drills --}}
 <li class="nav-item mt-3">
-  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.drills.index') }}">
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>
