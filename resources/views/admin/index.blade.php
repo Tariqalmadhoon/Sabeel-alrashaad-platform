@@ -114,10 +114,10 @@
                             <div class="d-block w-100">
                                 <h5 style="font-family: 'Cairo', sans-serif" class="card-title">اخر العمليات علي النظام</h5>
                             </div>
-                            <div class="d-block d-md-flex nav-tabs-custom">
+                            <div class="d-block d-md-flex">
                                 <ul class="nav nav-tabs" id="myTab" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active show" id="centers-tab" data-toggle="tab" href="#centers"
+                                        <a class="nav-link" id="centers-tab" data-toggle="tab" href="#centers"
                                            role="tab" aria-controls="centers" aria-selected="false">المراكز</a>
                                     </li>
                                     <li class="nav-item">
