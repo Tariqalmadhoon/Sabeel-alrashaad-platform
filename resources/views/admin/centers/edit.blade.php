@@ -7,10 +7,10 @@
    .text-success{
        color: #16A34A !important;
    }
-   
+
     .form-control{
         border: 2px solid  #D1D3E2;
-        
+
     }
    .btn-success {
         background: #16A34A;
@@ -33,7 +33,7 @@
     }
 </style>
 <div class="container mt-4">
-    <h2 class="text-center mb-4 text-success">✏️ تعديل بيانات مركز تحفيظ</h2>
+    <h2 class="text-center mb-4 text-success"> تعديل بيانات مركز تحفيظ</h2>
 
     @if (session('success'))
         <div class="alert alert-success text-center">{{ session('success') }}</div>
