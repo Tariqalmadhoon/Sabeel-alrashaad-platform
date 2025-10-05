@@ -148,6 +148,11 @@
 
                 }
             }
+
+
+
+              #alertsMenu .dropdown-item.unread { background: rgba(22,163,74,.08); }
+  #alertsMenu .dropdown-item.read   { opacity:.9; }
         </style>
     @endif
 
@@ -453,58 +458,48 @@
 
 
                         <!-- Nav Item - Alerts -->
-                        <li class="nav-item dropdown no-arrow mx-1">
-                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                              <img src="{{ asset('assets/icon/bell-2.png') }}" alt="site icon" width="26" height="26">
-                                <!-- Counter - Alerts -->
-                                <span class="badge badge-danger badge-counter">3+</span>
-                            </a>
-                            <!-- Dropdown - Alerts -->
-                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="alertsDropdown">
-                                <h6 class="dropdown-header">
-                                    Alerts Center
-                                </h6>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-primary">
-                                            <i class="fas fa-file-alt text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 12, 2019</div>
-                                        <span class="font-weight-bold">A new monthly report is ready to
-                                            download!</span>
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-success">
-                                            <i class="fas fa-donate text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 7, 2019</div>
-                                        $290.29 has been deposited into your account!
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-warning">
-                                            <i class="fas fa-exclamation-triangle text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 2, 2019</div>
-                                        Spending Alert: We've noticed unusually high spending for your account.
-                                    </div>
-                                </a>
-                                <a class="dropdown-item text-center small text-gray-500" href="#">Show All
-                                    Alerts</a>
-                            </div>
-                        </li>
+                     {{-- داخل <ul class="navbar-nav ml-auto"> في ماستر المشرف --}}
+<li class="nav-item dropdown no-arrow mx-1">
+  <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+    <img src="{{ asset('assets/icon/bell-2.png') }}" alt="bell" width="26" height="26">
+    <span id="alertsBadge" class="badge badge-danger badge-counter">
+      {{ $unreadCount ?? 0 }}ٍ
+    </span>
+  </a>
 
+  <div id="alertsMenu" class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+       aria-labelledby="alertsDropdown" style="min-width:22rem;">
+    <h6 class="dropdown-header">Alerts Center</h6>
+
+    @php
+      // نفس أسلوب الأدمن: أعرض آخر 5 إشعارات
+      use App\Models\Notification as AppNotif;
+      $uid = auth()->id();
+      $unreadCount = $unreadCount ?? ($uid ? AppNotif::where('user_id',$uid)->where('read',false)->count() : 0);
+      $list = $uid ? AppNotif::where('user_id',$uid)->latest()->take(5)->get() : collect();
+    @endphp
+
+    @forelse($list as $n)
+      <a class="dropdown-item d-flex align-items-center {{ $n->read ? '' : 'font-weight-bold' }}"
+         href="#"
+         data-notif-id="{{ $n->id }}"
+         data-read="{{ $n->read ? '1' : '0' }}"
+         data-url="{{ route('supervisor.notifications.markAsRead', $n) }}">
+        <div class="mr-3">
+          <div class="icon-circle {{ $n->type === 'attendance_submitted' ? 'bg-success' : 'bg-primary' }}">
+            <i class="fas {{ $n->type === 'attendance_submitted' ? 'fa-check' : 'fa-bell' }} text-white"></i>
+          </div>
+        </div>
+        <div>
+          <div class="small text-gray-500">{{ optional($n->created_at)->toDateTimeString() }}</div>
+          <span class="font-weight-bold">{{ $n->message ?? ($n->title ?? 'إشعار جديد') }}</span>
+        </div>
+      </a>
+    @empty
+      <div class="px-3 py-2 text-muted small">لا توجد إشعارات بعد.</div>
+    @endforelse
+  </div>
+</li>
 
 
 
@@ -639,6 +634,113 @@
     <!-- === Realtime (Pusher + Laravel Echo) === -->
 <script src="https://js.pusher.com/8.2/pusher.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+
+<script>
+
+  // مفاتيح من config (كما عندك)
+  const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+  window.Echo = new window.Echo({
+    broadcaster: 'pusher',
+    key: "{{ config('broadcasting.connections.pusher.key') }}",
+    cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
+    forceTLS: true,
+    authEndpoint: '/broadcasting/auth',
+    withCredentials: true,
+    authorizer: (channel, options) => ({
+      authorize: (socketId, callback) => {
+        fetch('/broadcasting/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF },
+          credentials: 'same-origin',
+          body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+        })
+          .then(r => r.json()).then(d => callback(false, d))
+          .catch(err => callback(true, err));
+      }
+    })
+  });
+
+  (function () {
+    const USER_ID = window.CURRENT_USER_ID ?? {{ auth()->id() ?? 'null' }};
+    if (!USER_ID || !window.Echo) return;
+
+    // نفس دالة الأدمن
+    const renderNotif = (payload) => {
+      // زِد العداد
+      const badge = document.getElementById('alertsBadge');
+      if (badge) {
+        const n = parseInt((badge.textContent || '0').replace(/\D/g,'')) || 0;
+        badge.textContent = String(n + 1);
+      }
+
+      // أضف عنصر داخل القائمة
+      const menu = document.getElementById('alertsMenu');
+      if (!menu) return;
+
+      const item = document.createElement('a');
+      item.className = 'dropdown-item d-flex align-items-center font-weight-bold';
+      item.href = payload.url || '#';
+      item.setAttribute('data-notif-id', payload.notification_id || '');
+      item.setAttribute('data-read','0');
+      item.setAttribute('data-url', "{{ route('supervisor.notifications.markAsRead', ['notification' => 0]) }}".replace(/0$/, payload.notification_id || ''));
+      item.innerHTML = `
+        <div class="mr-3">
+          <div class="icon-circle ${payload.type==='attendance_submitted' ? 'bg-success' : 'bg-primary'}">
+            <i class="fas ${payload.type==='attendance_submitted' ? 'fa-check' : 'fa-bell'} text-white"></i>
+          </div>
+        </div>
+        <div>
+          <div class="small text-gray-500">${payload.created_at ?? ''}</div>
+          <span class="font-weight-bold">${payload.message || payload.title || 'إشعار جديد'}</span>
+        </div>`;
+
+      const header = menu.querySelector('.dropdown-header');
+      (header ? header : menu).insertAdjacentElement('afterend', item);
+
+      // قصّ القائمة على 5 فقط
+      const items = menu.querySelectorAll('a.dropdown-item');
+      for (let i = 5; i < items.length; i++) items[i].remove();
+    };
+
+    // 1) إشعارات Laravel الافتراضية (قناة App.Models.User.{id})
+    Echo.private(`App.Models.User.${USER_ID}`)
+      .notification((n) => {
+        console.log('[Supervisor] notif (User model):', n);
+        renderNotif(n);
+      })
+      .subscribed(() => console.log('[Supervisor] subscribed App.Models.User.' + USER_ID))
+      .error(e => console.error('[Supervisor] User channel error', e));
+
+    // 2) الحدث المخصص user.{id} باسم .notification.created
+    Echo.private(`user.${USER_ID}`)
+      .listen('.notification.created', (e) => {
+        console.log('[Supervisor] custom notif user.{id}:', e);
+        renderNotif(e);
+      })
+      .subscribed(() => console.log('[Supervisor] subscribed user.' + USER_ID))
+      .error(e => console.error('[Supervisor] user.{id} error', e));
+
+    // 3) (اختياري) محادثات لو عندك
+    const convId =
+      window.CONVERSATION_ID ||
+      document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id') ||
+      (location.pathname.match(/\/chat\/(\d+)/) || [])[1];
+
+    if (convId) {
+      Echo.private(`conversation.${convId}`)
+        .listen('.message.sent', (e) => {
+          // أضف الرسالة لصندوق الشات...
+        })
+        .subscribed(() => console.log('[Supervisor] subscribed conversation.' + convId))
+        .error(err => console.error('[Supervisor] conversation channel error:', err));
+    }
+  })();
+
+
+</script>
+
+
 <script>
   // Pusher.logToConsole = true; // فعّلها للتشخيص إذا حبيت
 

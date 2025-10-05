@@ -64,16 +64,16 @@ class MessageController extends Controller
 
 
 
-public function show(\App\Models\Conversation $conversation)
-{
-    \DB::table('conversation_participants')
-        ->where('conversation_id', $conversation->id)
-        ->where('user_id', auth()->id())
-        ->update(['last_read_at' => now()]);
+// public function show(\App\Models\Conversation $conversation)
+// {
+//     \DB::table('conversation_participants')
+//         ->where('conversation_id', $conversation->id)
+//         ->where('user_id', auth()->id())
+//         ->update(['last_read_at' => now()]);
 
-    // .. حمّل الرسائل وأظهر الصفحة
-    return view('admin.chat.show', compact('conversation'));
-}
+//     // .. حمّل الرسائل وأظهر الصفحة
+//     return view('admin.chat.show', compact('conversation'));
+// }
 
 
 }
