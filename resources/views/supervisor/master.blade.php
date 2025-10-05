@@ -332,21 +332,6 @@
                 </div>
             </li>
 
-            <!-- Nav Item - الإشعارات -->
-
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse"
-                    data-target="#collapseNotifications" aria-expanded="true" aria-controls="collapseNotifications">
-                 <img src="{{ asset('assets/icon/bell.png') }}" alt="Alert icon">
-                    <span>{{ __('supervisor.notifications') }}</span>
-                </a>
-                <div id="collapseNotifications" class="collapse" aria-labelledby="headingNotifications"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="#">{{ __('supervisor.notification_box') }}</a>
-                    </div>
-                </div>
-            </li>
 
 
 

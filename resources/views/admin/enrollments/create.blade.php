@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="d-flex justify-content-center align-items-center" style="height: 120vh;">
-     <div class="card shadow w-75 mr-5" style="border-radius: 30px">
+     <div class="card shadow w-75 mr-5" style="border-radius: 30px ; margin-top:40px;">
             <div class="card-body mr-3">
                 <h2 class="pt-5 mr-5">تسجيل طالب جديد</h2>
 <form method="POST" action="{{ route('admin.enrollments.store') }}">

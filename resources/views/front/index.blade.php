@@ -293,36 +293,42 @@
 </section>
 
     <!-- ===== Contact ===== -->
-    <section id="contact" class="contact-section">
-      <div class="container reveal">
-        <h2 class="section-title center">تواصل معنا</h2>
-        <p class="subtitle center">نسعد بتواصلك معنا</p>
+  <section id="contact" class="contact-section">
+  <div class="container reveal">
+    <h2 class="section-title center">تواصل معنا</h2>
+    <p class="subtitle center">نسعد بتواصلك معنا</p>
 
-        <div class="contact-grid">
-          <form class="contact-form" action="#" method="post" novalidate>
-            <input type="text" placeholder="الاسم" required aria-label="الاسم">
-            <input type="email" placeholder="البريد الإلكتروني" required aria-label="البريد الإلكتروني">
-            <input type="tel" placeholder="رقم الجوال" required aria-label="رقم الجوال">
-            <textarea placeholder="نص رسالتك" required aria-label="نص الرسالة"></textarea>
-            <button type="submit" class="btn btn-primary">إرسال</button>
-          </form>
+    <div class="contact-grid">
+      <form class="contact-form" action="{{ route('contact.send') }}" method="post" novalidate>
+        @csrf
+        <input type="text" name="name" value="{{ old('name') }}" placeholder="الاسم" required aria-label="الاسم">
+        <input type="email" name="email" value="{{ old('email') }}" placeholder="البريد الإلكتروني" required aria-label="البريد الإلكتروني">
+        <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="رقم الجوال" required aria-label="رقم الجوال">
+        <textarea name="message" placeholder="نص رسالتك" required aria-label="نص الرسالة">{{ old('message') }}</textarea>
 
-          <aside class="contact-info card">
-            <h3>كن على تواصل دائماً معنا</h3>
-            <p>
-              يمكنك التواصل معنا في أي وقت لأي استفسار أو طلب خدمة. نحن هنا لمساعدتك.
-            </p>
-            <ul>
-              <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> عنوانك هنا</li>
-              <li><i class="fas fa-phone" aria-hidden="true"></i> ‪+972 595 429 095‬</li>
-              <li><i class="fas fa-envelope" aria-hidden="true"></i> info@example.com</li>
-            </ul>
-          </aside>
-        </div>
+        <!-- Honeypot (مخفي – لا يغيّر الشكل) -->
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-        <div class="circlee" aria-hidden="true"></div>
-        <div class="circlee1" aria-hidden="true"></div>
-      </div>
-    </section>
+        <button type="submit" class="btn btn-primary">إرسال</button>
+      </form>
+
+      <aside class="contact-info card">
+        <h3>كن على تواصل دائماً معنا</h3>
+        <p>
+          يمكنك التواصل معنا في أي وقت لأي استفسار أو طلب خدمة. نحن هنا لمساعدتك.
+        </p>
+        <ul>
+          <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> عنوانك هنا</li>
+          <li><i class="fas fa-phone" aria-hidden="true"></i> ‪+972 595 429 095‬</li>
+          <li><i class="fas fa-envelope" aria-hidden="true"></i> info@example.com</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="circlee" aria-hidden="true"></div>
+    <div class="circlee1" aria-hidden="true"></div>
+  </div>
+</section>
+
   </main>
 @endsection

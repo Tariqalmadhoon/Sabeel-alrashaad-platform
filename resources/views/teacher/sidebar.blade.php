@@ -125,7 +125,7 @@
      href="{{ route('teacher.drills.index') }}">
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>
-</li>
+</li> --}}
 
 
         {{-- Evaluations --}}

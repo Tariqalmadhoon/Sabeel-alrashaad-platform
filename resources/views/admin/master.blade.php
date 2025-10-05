@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 
@@ -6,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="csrf-token" content="{{ csrf_token() }}">  {{-- أضِف هذا --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}"> {{-- أضِف هذا --}}
 
 
     <title>@yield('title')</title>
@@ -14,7 +13,7 @@
     <!-- ===== CSS / Fonts ===== -->
     <link href="{{ asset('assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <!-- Theme -->
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
@@ -89,35 +88,39 @@
         .sidebar .nav-link.active {
             color: white !important;
         }
+
         .sidebar .nav-item img {
-         width: 26px;
-         height: 26px;
-         margin-left: 10px;
-         margin-right: 10px;
-           }
+            width: 26px;
+            height: 26px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
 
         html[lang="ar"] body {
             direction: rtl;
             text-align: right;
         }
 
-     /* الجوال (هواتف) */
-@media (max-width: 575.98px) {
-  html[lang="ar"] .topbar .dropdown .dropdown-menu,
-  html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
-    right: 5%;
-    left: auto; /* مهم في RTL */
-  }
-}
+        /* الجوال (هواتف) */
+        @media (max-width: 575.98px) {
 
-/* الوضع الطبيعي (أكبر من الجوال) */
-@media (min-width: 576px) {
-  html[lang="ar"] .topbar .dropdown .dropdown-menu,
-  html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
-    right: -320px;
-    left: auto;
-  }
-}
+            html[lang="ar"] .topbar .dropdown .dropdown-menu,
+            html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
+                right: 5%;
+                left: auto;
+                /* مهم في RTL */
+            }
+        }
+
+        /* الوضع الطبيعي (أكبر من الجوال) */
+        @media (min-width: 576px) {
+
+            html[lang="ar"] .topbar .dropdown .dropdown-menu,
+            html[lang="ar"] .topbar .dropdown .dropdown-menu[data-bs-popper] {
+                right: -320px;
+                left: auto;
+            }
+        }
 
 
 
@@ -130,9 +133,9 @@
             color: white;
         }
 
-           html[lang="ar"] .sidebar .nav-item .nav-link:hover {
+        html[lang="ar"] .sidebar .nav-item .nav-link:hover {
 
-            color:rgba(255, 255, 255, 0.653) ;
+            color: rgba(255, 255, 255, 0.653);
         }
 
         html[lang="ar"] .sidebar .nav-item .nav-link[data-toggle=collapse]::after {
@@ -145,11 +148,62 @@
             margin-left: unset !important;
             margin-right: auto !important;
         }
+
         @media (max-width:767px) {
             html[lang="ar"] .sidebar .nav-item .collapse {
                 right: 111px;
             }
         }
+
+
+
+
+        /* إشعار غير مقروء = أغمق وخلفية فاتحة */
+        #alertsMenu a.notif-unread {
+            background-color: #f8f9fc;
+            color: #111;
+            font-weight: 700;
+        }
+
+        #alertsMenu a.notif-unread:hover {
+            background-color: #eef2f7;
+        }
+
+        /* إشعار مقروء = أفتح */
+        #alertsMenu a.notif-read {
+            background-color: transparent;
+            color: #555;
+            font-weight: 400;
+        }
+
+        #alertsMenu a.notif-read:hover {
+            background-color: #f1f3f5;
+        }
+
+
+        /*chat*/
+
+
+
+        .chat-indicator{
+  position:absolute;
+  top:26px; right:10px;   /* بدّل left/right حسب مكان الأيقونة و RTL */
+  width:12px; height:12px; border-radius:999px;
+  background:#16a34a;
+  box-shadow:0 0 0 0 rgba(22,163,74,0.7);
+  animation:chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes chatPulse{
+  0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}
+  70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+}
+@keyframes chatGlow{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(22,163,74,0))}
+  50%{filter:drop-shadow(0 0 6px rgba(22,163,74,.8))}
+}
+
     </style>
 </head>
 
@@ -169,10 +223,12 @@
 
 
             <!-- Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('front.index2') }}">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center"
+                href="{{ route('front.index2') }}">
                 <div class="sidebar-brand-icon"><img src="{{ asset('assets/icon/quran.png') }}" alt="site icon"
                         width="50" height="50"></div>
-                <div class="sidebar-brand-text mx-3 fs-4 fw-bold"">{{ \App\Models\Setting::get('site_name', 'سبيل الرشاد') }}
+                <div class="sidebar-brand-text mx-3 fs-4 fw-bold"">
+                    {{ \App\Models\Setting::get('site_name', 'سبيل الرشاد') }}
                 </div>
 
             </a>
@@ -214,7 +270,7 @@
 
 
 
-             <!-- المستخدمون -->
+            <!-- المستخدمون -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
                     aria-expanded="false" aria-controls="collapseUsers">
@@ -269,7 +325,7 @@
             <!-- الإعدادات (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.admin.settings') }}">
-                <img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon">
+                    <img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon">
                     <span>{{ __('الإعدادات') }}</span>
                 </a>
             </li>
@@ -308,8 +364,8 @@
                     <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('admin.enrollments.index') }}">{{ __('admin.student_list') }}</a>
-                        <a class="collapse-item"
-                            href="{{ route('admin.featured_nominations.index') }}">الطلاب المتميزون</a>
+                        <a class="collapse-item" href="{{ route('admin.featured_nominations.index') }}">الطلاب
+                            المتميزون</a>
                     </div>
                 </div>
             </li>
@@ -384,7 +440,7 @@
 
             <!-- الاجتماعات عن بُعد (Placeholder) -->
             <li class="nav-item">
-                <a class="nav-link" href="{{route('admin.admin.remoteSession')}}">
+                <a class="nav-link" href="{{ route('admin.admin.remoteSession') }}">
                     <img src="{{ asset('assets/icon/camcorder.png') }}" alt="meeting icon">
                     <span>{{ __('اجتماعات عن بُعد') }}</span>
                 </a>
@@ -412,19 +468,19 @@
             <!-- تقارير عامة (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
-                  <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon">
+                    <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon">
                     <span>{{ __('تقارير وإحصاءات') }}</span>
                 </a>
             </li>
 
 
 
-             <li class="nav-item">
-                 <a class="nav-link d-flex align-items-center {{ request()->routeIs('admin.news.*') ? 'active' : '' }}"
-     href="{{ route('admin.news.index') }}">
-                  <img  src="{{ asset('assets/icon/newspaper white.png') }}" alt="chart icon">
-    <span>آخر الأخبار</span>
-  </a>
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center {{ request()->routeIs('admin.news.*') ? 'active' : '' }}"
+                    href="{{ route('admin.news.index') }}">
+                    <img src="{{ asset('assets/icon/newspaper white.png') }}" alt="chart icon">
+                    <span>آخر الأخبار</span>
+                </a>
             </li>
 
 
@@ -433,7 +489,7 @@
             <!-- سجل النشاط (Placeholder) -->
             <li class="nav-item">
                 <a class="nav-link" href="#">
-               <img src="{{ asset('assets/icon/activity.png') }}" alt="activity icon">
+                    <img src="{{ asset('assets/icon/activity.png') }}" alt="activity icon">
                     <span>{{ __('سجل النشاط') }}</span>
                 </a>
             </li>
@@ -483,45 +539,61 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{{ route('admin.chat.index') }}">
                                 {{-- بدّل prefix حسب اللوحة --}}
-                                <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26" height="26">
+                                <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26"
+                                    height="26">
                                 @if (($chat_unread ?? 0) > 0)
-                                    <span class="badge badge-danger badge-counter">{{ $chat_unread }}</span>
-                                @endif
+                                    {{-- <span class="badge badge-danger badge-counter">{{ $chat_unread }}</span> --}}
+
+                                                <span id="chatIndicator" class="chat-indicator" aria-label="رسائل جديدة" title="رسائل جديدة"></span>
+
+                                 @endif
                             </a>
                         </li>
 
                         <!-- Alerts -->
-               <li class="nav-item dropdown no-arrow mx-1">
-  <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
-    <img src="{{ asset('assets/icon/bell-2.png') }}" alt="bell" width="26" height="26">
-    <span id="alertsBadge" class="badge badge-danger badge-counter">{{ $unreadAdmin ?? 0 }}</span>
-  </a>
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                                data-toggle="dropdown">
+                                <img src="{{ asset('assets/icon/bell-2.png') }}" alt="bell" width="26"
+                                    height="26">
+                                <span id="alertsBadge"
+                                    class="badge badge-danger badge-counter">{{ $unreadAdmin ?? 0 }}</span>
+                            </a>
 
-  <div id="alertsMenu" class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
-       aria-labelledby="alertsDropdown" style="min-width:22rem;">
-    <h6 class="dropdown-header">Alerts Center</h6>
+                            <div id="alertsMenu"
+                                class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="alertsDropdown" style="min-width:22rem;">
+                                <h6 class="dropdown-header">Alerts Center</h6>
+                                {{-- داخل #alertsMenu --}}
+                                @php $list = ($adminNotifList ?? collect())->take(5); @endphp
+                                @forelse($list as $n)
+                                    <a class="dropdown-item d-flex align-items-center {{ $n->read ? '' : 'font-weight-bold' }}"
+                                        href="#" data-notif-id="{{ $n->id }}"
+                                        data-read="{{ $n->read ? '1' : '0' }}"
+                                        data-url="{{ route('admin.notifications.read', $n) }}">
+                                        <div class="mr-3">
+                                            <div
+                                                class="icon-circle {{ $n->type === 'featured_nomination_submitted' ? 'bg-success' : 'bg-primary' }}">
+                                                <i
+                                                    class="fas {{ $n->type === 'featured_nomination_submitted' ? 'fa-star' : 'fa-bell' }} text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="small text-gray-500">
+                                                {{ optional($n->created_at)->toDateTimeString() }}</div>
+                                            <span
+                                                class="font-weight-bold">{{ $n->message ?? ($n->title ?? 'إشعار جديد') }}</span>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <div class="px-3 py-2 text-muted small">لا توجد إشعارات بعد.</div>
+                                @endforelse
 
-    @php $list = ($adminNotifList ?? collect())->take(5); @endphp
-    @forelse($list as $n)
-      <a class="dropdown-item d-flex align-items-center" href="#">
-        <div class="mr-3">
-          <div class="icon-circle {{ $n->type === 'featured_nomination_submitted' ? 'bg-success' : 'bg-primary' }}">
-            <i class="fas {{ $n->type === 'featured_nomination_submitted' ? 'fa-star' : 'fa-bell' }} text-white"></i>
-          </div>
-        </div>
-        <div>
-          <div class="small text-gray-500">{{ optional($n->created_at)->toDateTimeString() }}</div>
-          <span class="font-weight-bold">{{ $n->message ?? ($n->title ?? 'إشعار جديد') }}</span>
-        </div>
-      </a>
-    @empty
-      <div class="px-3 py-2 text-muted small">لا توجد إشعارات بعد.</div>
-    @endforelse
 
-    <div class="dropdown-divider"></div>
+                                <div class="dropdown-divider"></div>
 
 
-                        <!-- User -->
+                                <!-- User -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
                                 id="userDropdown" role="button" data-toggle="dropdown">
@@ -549,7 +621,8 @@
                                 <a class="dropdown-item d-flex align-items-center"
                                     href="{{ route('admin.profile') }}">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i><span>Profile</span>
-                                    <span class="badge  ml-auto" style="background-color: #16A34A; color:#f8f9fc;">New</span>
+                                    <span class="badge  ml-auto"
+                                        style="background-color: #16A34A; color:#f8f9fc;">New</span>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="#"><i
                                         class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i><span>Settings</span></a>
@@ -588,6 +661,69 @@
 
     <!-- Scroll to Top -->
     <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+
+
+    <script>
+        (function() {
+            const menu = document.getElementById('alertsMenu');
+            const badge = document.getElementById('alertsBadge');
+            const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+
+            if (!menu) return;
+
+            const setBadge = (n) => {
+                if (badge) badge.textContent = String(Math.max(0, parseInt(n || 0, 10)));
+            };
+            const decBadge = () => setBadge((parseInt(badge?.textContent || '0', 10) - 1));
+            const markDomRead = (a) => {
+                a.dataset.read = '1';
+                a.classList.remove('font-weight-bold');
+            };
+
+            menu.addEventListener('click', async (ev) => {
+                const a = ev.target.closest('a.dropdown-item[data-notif-id]');
+                if (!a) return;
+                if (a.dataset.read === '1') return; // مقروء مسبقًا
+
+                ev.preventDefault();
+                const url = a.dataset.url; // ⚠️ مهم: يجي من Blade: route('admin.notifications.read', $n)
+                if (!url) {
+                    markDomRead(a);
+                    decBadge();
+                    return;
+                }
+
+                try {
+                    const resp = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': CSRF,
+                            'Accept': 'application/json'
+                        },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({})
+                    });
+                    const data = await resp.json();
+                    if (data?.ok) {
+                        markDomRead(a);
+                        if (typeof data.unread !== 'undefined') setBadge(data.unread);
+                        else decBadge();
+                    } else {
+                        // فشل منطقي — عامله محليًا
+                        markDomRead(a);
+                        decBadge();
+                    }
+                } catch (e) {
+                    // فشل شبكة — عامله محليًا
+                    markDomRead(a);
+                    decBadge();
+                }
+            });
+        })();
+    </script>
+
+
 
     <!-- ===== JS (رتيب مضبوط) ===== -->
     <script src="{{ asset('assets/vendor/jquery/jquery.min.js') }}"></script>
@@ -664,51 +800,57 @@
     <script src="https://cdn.jsdelivr.net/npm/pusher-js@7.6.0/dist/web/pusher.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.15.1/dist/echo.iife.js"></script>
 
-  <script>
-  // مفاتيح من config (كما عندك)
-  const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    <script>
+        // مفاتيح من config (كما عندك)
+        const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-  window.Echo = new window.Echo({
-    broadcaster: 'pusher',
-    key: "{{ config('broadcasting.connections.pusher.key') }}",
-    cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
-    forceTLS: true,
-    authEndpoint: '/broadcasting/auth',
-    withCredentials: true,
-    authorizer: (channel, options) => ({
-      authorize: (socketId, callback) => {
-        fetch('/broadcasting/auth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF },
-          credentials: 'same-origin',
-          body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
-        })
-        .then(r => r.json()).then(d => callback(false, d))
-        .catch(err => callback(true, err));
-      }
-    })
-  });
+        window.Echo = new window.Echo({
+            broadcaster: 'pusher',
+            key: "{{ config('broadcasting.connections.pusher.key') }}",
+            cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
+            forceTLS: true,
+            authEndpoint: '/broadcasting/auth',
+            withCredentials: true,
+            authorizer: (channel, options) => ({
+                authorize: (socketId, callback) => {
+                    fetch('/broadcasting/auth', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': CSRF
+                            },
+                            credentials: 'same-origin',
+                            body: JSON.stringify({
+                                socket_id: socketId,
+                                channel_name: channel.name
+                            })
+                        })
+                        .then(r => r.json()).then(d => callback(false, d))
+                        .catch(err => callback(true, err));
+                }
+            })
+        });
 
-  (function () {
-    const USER_ID =
-      window.CURRENT_USER_ID ??
-      {{ auth()->id() ?? 'null' }};
+        (function() {
+            const USER_ID =
+                window.CURRENT_USER_ID ??
+                {{ auth()->id() ?? 'null' }};
 
-    if (!USER_ID || !window.Echo) return;
+            if (!USER_ID || !window.Echo) return;
 
-    // مُعالج بسيط لتحديث شارة/قائمة التنبيهات (إن وُجدت)
-    const renderNotif = (payload) => {
-      const badge = document.getElementById('alertsBadge');
-      if (badge) {
-        const n = parseInt(badge.textContent.replace(/\D/g,'')) || 0;
-        badge.textContent = String(n + 1);
-      }
-      const menu = document.getElementById('alertsMenu');
-      if (!menu) return;
-      const item = document.createElement('a');
-      item.className = 'dropdown-item d-flex align-items-center';
-      item.href = payload.url || '#';
-      item.innerHTML = `
+            // مُعالج بسيط لتحديث شارة/قائمة التنبيهات (إن وُجدت)
+            const renderNotif = (payload) => {
+                const badge = document.getElementById('alertsBadge');
+                if (badge) {
+                    const n = parseInt(badge.textContent.replace(/\D/g, '')) || 0;
+                    badge.textContent = String(n + 1);
+                }
+                const menu = document.getElementById('alertsMenu');
+                if (!menu) return;
+                const item = document.createElement('a');
+                item.className = 'dropdown-item d-flex align-items-center';
+                item.href = payload.url || '#';
+                item.innerHTML = `
         <div class="mr-3">
           <div class="icon-circle ${payload.type==='featured_nomination_submitted' ? 'bg-success' : 'bg-primary'}">
             <i class="fas ${payload.type==='featured_nomination_submitted' ? 'fa-star' : 'fa-bell'} text-white"></i>
@@ -718,68 +860,70 @@
           <div class="small text-gray-500">${payload.created_at ?? ''}</div>
           <span class="font-weight-bold">${payload.message || payload.title || 'إشعار جديد'}</span>
         </div>`;
-      const header = menu.querySelector('.dropdown-header');
-      (header ? header : menu).insertAdjacentElement('afterend', item);
-      const items = menu.querySelectorAll('a.dropdown-item');
-      for (let i = 5; i < items.length; i++) items[i].remove();
-    };
+                const header = menu.querySelector('.dropdown-header');
+                (header ? header : menu).insertAdjacentElement('afterend', item);
+                const items = menu.querySelectorAll('a.dropdown-item');
+                for (let i = 5; i < items.length; i++) items[i].remove();
+            };
 
-    // 1) إشعارات لارفيل الافتراضية (كل شيء User)
-    Echo.private(`App.Models.User.${USER_ID}`)
-      .notification((n) => {
-        console.log('[Admin] notif (User model):', n);
-        renderNotif(n);
-      })
-      .subscribed(() => console.log('[Admin] subscribed App.Models.User.' + USER_ID))
-      .error(e => console.error('[Admin] User channel error', e));
+            // 1) إشعارات لارفيل الافتراضية (كل شيء User)
+            Echo.private(`App.Models.User.${USER_ID}`)
+                .notification((n) => {
+                    console.log('[Admin] notif (User model):', n);
+                    renderNotif(n);
+                })
+                .subscribed(() => console.log('[Admin] subscribed App.Models.User.' + USER_ID))
+                .error(e => console.error('[Admin] User channel error', e));
 
-    // 2) لو عندك حدث مخصص يبث على user.{id} باسم notification.created (اختياري)
-    Echo.private(`user.${USER_ID}`)
-      .listen('.notification.created', (e) => {
-        console.log('[Admin] custom notif user.{id}:', e);
-        renderNotif(e);
-      })
-      .subscribed(() => console.log('[Admin] subscribed user.' + USER_ID))
-      .error(e => console.error('[Admin] user.{id} error', e));
+            // 2) لو عندك حدث مخصص يبث على user.{id} باسم notification.created (اختياري)
+            Echo.private(`user.${USER_ID}`)
+                .listen('.notification.created', (e) => {
+                    console.log('[Admin] custom notif user.{id}:', e);
+                    renderNotif(e);
+                })
+                .subscribed(() => console.log('[Admin] subscribed user.' + USER_ID))
+                .error(e => console.error('[Admin] user.{id} error', e));
 
-    // 3) المحادثة الحالية (مهم! هذا سبب إن الرسائل ما تظهر لايف)
-    const convId =
-      window.CONVERSATION_ID ||
-      document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id') ||
-      (location.pathname.match(/\/chat\/(\d+)/) || [])[1];
+            // 3) المحادثة الحالية (مهم! هذا سبب إن الرسائل ما تظهر لايف)
+            const convId =
+                window.CONVERSATION_ID ||
+                document.querySelector('[data-conv-id]')?.getAttribute('data-conv-id') ||
+                (location.pathname.match(/\/chat\/(\d+)/) || [])[1];
 
-    if (convId) {
-      Echo.private(`conversation.${convId}`)
-        .listen('.message.sent', (e) => {
-          console.log('[Admin] message.sent:', e);
+            if (convId) {
+                Echo.private(`conversation.${convId}`)
+                    .listen('.message.sent', (e) => {
+                        console.log('[Admin] message.sent:', e);
 
-          // ضيف الرسالة لصندوق الدردشة
-          // غيّر الـselector حسب صفحة الشات عندك
-          const box =
-            document.getElementById('messages') ||
-            document.querySelector('[data-messages]');
+                        // ضيف الرسالة لصندوق الدردشة
+                        // غيّر الـselector حسب صفحة الشات عندك
+                        const box =
+                            document.getElementById('messages') ||
+                            document.querySelector('[data-messages]');
 
-          if (box) {
-            const div = document.createElement('div');
-            div.className = 'mb-3';
-            div.innerHTML = `
+                        if (box) {
+                            const div = document.createElement('div');
+                            div.className = 'mb-3';
+                            div.innerHTML = `
               <div class="font-weight-bold">${(e.user && e.user.name) ? e.user.name : 'مستخدم'}</div>
               <div>${e.body ?? ''}</div>
               <small class="text-muted">الآن</small>`;
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-          }
+                            box.appendChild(div);
+                            box.scrollTop = box.scrollHeight;
+                        }
 
-          // لو أنت عامل رندر في مكان آخر، ابعث حدثًا مخصصًا للصفحة
-          document.dispatchEvent(new CustomEvent('chat:message', { detail: e }));
-        })
-        .subscribed(() => console.log('[Admin] subscribed conversation.' + convId))
-        .error(err => console.error('[Admin] conversation channel error:', err));
-    } else {
-      console.warn('[Admin] لا يوجد convId في الصفحة، لن يتم الاشتراك في conversation.*');
-    }
-  })();
-</script>
+                        // لو أنت عامل رندر في مكان آخر، ابعث حدثًا مخصصًا للصفحة
+                        document.dispatchEvent(new CustomEvent('chat:message', {
+                            detail: e
+                        }));
+                    })
+                    .subscribed(() => console.log('[Admin] subscribed conversation.' + convId))
+                    .error(err => console.error('[Admin] conversation channel error:', err));
+            } else {
+                console.warn('[Admin] لا يوجد convId في الصفحة، لن يتم الاشتراك في conversation.*');
+            }
+        })();
+    </script>
 
 
 </body>

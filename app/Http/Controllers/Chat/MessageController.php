@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Chat;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use DB;
 use App\Models\Conversation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
 use Illuminate\Broadcasting\BroadcastException;
 
 class MessageController extends Controller
@@ -60,4 +61,19 @@ class MessageController extends Controller
 
         return response()->noContent();
     }
+
+
+
+public function show(\App\Models\Conversation $conversation)
+{
+    \DB::table('conversation_participants')
+        ->where('conversation_id', $conversation->id)
+        ->where('user_id', auth()->id())
+        ->update(['last_read_at' => now()]);
+
+    // .. حمّل الرسائل وأظهر الصفحة
+    return view('admin.chat.show', compact('conversation'));
+}
+
+
 }

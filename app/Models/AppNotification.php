@@ -8,9 +8,9 @@ class AppNotification extends Model
 {
     // نستخدم نفس جدولك الحالي
     protected $table = 'notifications';
-
-    protected $fillable = [
-        'user_id', 'title', 'message', 'read', 'type', 'notifiable_id', 'notifiable_type'
+    protected $guarded = [];
+    protected $casts  = [
+        'read' => 'boolean',
     ];
 
     public function user()
