@@ -6,6 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Group;
 use Illuminate\Http\Request;
+use App\Events\NotificationCreated;       // الحدث اللي هنعرّفه تحت
+
+
+use App\Models\Notification;              // موديل جدولك (read=0/1)
+use App\Models\User;
+
 
 class AttendanceController extends Controller
 {
@@ -51,66 +57,105 @@ class AttendanceController extends Controller
     }
 
     // حفظ/تحديث الحضور (سجل مفرد أو إدخال جماعي)
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'group_id' => ['required','integer','exists:groups,id'],
-            'date'     => ['required','date'],
+ public function store(Request $request)
+{
+    $data = $request->validate([
+        'group_id' => ['required','integer','exists:groups,id'],
+        'date'     => ['required','date'],
 
-            // إدخال مفرد:
-            'student_id' => ['nullable','integer','exists:users,id','required_without:records'],
-            'status'     => ['nullable','in:present,absent,excused','required_with:student_id'],
-            'notes'      => ['nullable','string','max:1000'],
+        // إدخال مفرد:
+        'student_id' => ['nullable','integer','exists:users,id','required_without:records'],
+        'status'     => ['nullable','in:present,absent,excused','required_with:student_id'],
+        'notes'      => ['nullable','string','max:1000'],
 
-            // إدخال جماعي:
-            'records'              => ['nullable','array','min:1','required_without:student_id'],
-            'records.*.student_id' => ['required_with:records','integer','exists:users,id'],
-            'records.*.status'     => ['required_with:records','in:present,absent,excused'],
-            'records.*.notes'      => ['nullable','string','max:1000'],
+        // إدخال جماعي:
+        'records'              => ['nullable','array','min:1','required_without:student_id'],
+        'records.*.student_id' => ['required_with:records','integer','exists:users,id'],
+        'records.*.status'     => ['required_with:records','in:present,absent,excused'],
+        'records.*.notes'      => ['nullable','string','max:1000'],
+    ]);
+
+    // نجلب المجموعة + الطلاب + المركز والمشرف (مرّة واحدة)
+    $group = \App\Models\Group::with([
+        'students:id',
+        'center:id,name,supervisor_id',
+        'center.supervisor:id,name',
+    ])->findOrFail($data['group_id']);
+
+    // تأكيد أن المجموعة تخص المعلّم الحالي
+    abort_unless((int) $group->teacher_id === auth()->id(), 403);
+
+    // تجهيز السجلات: إمّا records[] أو تحويل الإدخال المفرد إلى سجل واحد
+    $records = !empty($data['records'])
+        ? $data['records']
+        : [[
+            'student_id' => $data['student_id'],
+            'status'     => $data['status'],
+            'notes'      => $data['notes'] ?? null,
+        ]];
+
+    // تأكد أن كل طالب ضمن هذه المجموعة فعلاً
+    $groupStudentIds = $group->students->pluck('id')->all();
+    foreach ($records as $r) {
+        if (! in_array((int) $r['student_id'], $groupStudentIds, true)) {
+            return back()
+                ->withErrors(['records' => 'يوجد طالب غير مُسجّل في هذه المجموعة.'])
+                ->withInput();
+        }
+    }
+
+    // إنشاء/تحديث الحضور (منع التكرار بنفس student+group+date)
+    foreach ($records as $r) {
+        \App\Models\Attendance::updateOrCreate(
+            [
+                'student_id' => (int) $r['student_id'],
+                'group_id'   => (int) $data['group_id'],
+                'date'       => $data['date'],
+            ],
+            [
+                'status'     => $r['status'],
+                'notes'      => $r['notes'] ?? null,
+            ]
+        );
+    }
+
+    // === إشعار فوري للمشرف الخاص بالمجموعة ===
+    $teacher = $request->user();
+    $supervisorId = $group->center->supervisor_id
+        ?? optional($group->center->supervisor)->id
+        ?? optional($teacher->center)->supervisor_id
+        ?? null;
+
+    if ($supervisorId) {
+        $notif = \App\Models\Notification::create([
+            'user_id'         => (int) $supervisorId,             // المستلِم = المشرف
+            'title'           => 'تم رفع سجل حضور',
+            'message'         => 'قام المعلّم ' . ($teacher->name ?? '—')
+                                . ' بإضافة سجل حضور للمجموعة: ' . ($group->name ?? '')
+                                . ' بتاريخ ' . (\Carbon\Carbon::parse($data['date'])->toDateString()),
+            'type'            => 'attendance_submitted',
+            'read'            => 0,                                // غير مقروء
+            'notifiable_type' => \App\Models\Group::class,         // نربطها بالمجموعة (سياقي وآمن)
+            'notifiable_id'   => (int) $group->id,                 // مهم: ليس null
+            // لو عندك عمود url في جدول notifications فعّله:
+            // 'url'          => route('supervisor.attendances.index', ['group_id' => $group->id, 'date' => $data['date']]),
         ]);
 
-        // تأكيد أن المجموعة تخص المعلّم الحالي
-        $group = Group::with(['students:id'])->findOrFail($data['group_id']);
-        abort_unless((int)$group->teacher_id === auth()->id(), 403);
-
-        // تجهيز السجلات: إمّا records[] أو تحويل الإدخال المفرد إلى سجل واحد
-        $records = !empty($data['records'])
-            ? $data['records']
-            : [[
-                'student_id' => $data['student_id'],
-                'status'     => $data['status'],
-                'notes'      => $data['notes'] ?? null,
-            ]];
-
-        // تأكد أن كل طالب ضمن هذه المجموعة فعلاً
-        $groupStudentIds = $group->students->pluck('id')->all();
-        foreach ($records as $r) {
-            if (! in_array((int)$r['student_id'], $groupStudentIds, true)) {
-                return back()
-                    ->withErrors(['records' => 'يوجد طالب غير مُسجّل في هذه المجموعة.'])
-                    ->withInput();
-            }
-        }
-
-        // إنشاء/تحديث الحضور (منع التكرار بنفس student+group+date)
-        foreach ($records as $r) {
-            Attendance::updateOrCreate(
-                [
-                    'student_id' => (int)$r['student_id'],
-                    'group_id'   => (int)$data['group_id'],
-                    'date'       => $data['date'],
-                ],
-                [
-                    'status'     => $r['status'],
-                    'notes'      => $r['notes'] ?? null,
-                ]
-            );
-        }
-
-        return redirect()
-            ->route('teacher.attendances.index')
-            ->with('success', 'تم حفظ الحضور بنجاح.');
+        // بثّ فوري (بدون Queue) على قناة user.{id}
+        broadcast(new \App\Events\NotificationCreated([
+            'notification_id' => $notif->id,
+            'title'           => $notif->title,
+            'message'         => $notif->message,
+            'type'            => $notif->type, // attendance_submitted
+            'created_at'      => optional($notif->created_at)->toDateTimeString(),
+            // 'url'          => $notif->url ?? route('supervisor.attendances.index'),
+        ], (int) $supervisorId))->toOthers();
     }
+
+    return redirect()
+        ->route('teacher.attendances.index')
+        ->with('success', 'تم حفظ الحضور بنجاح.');
+}
 
 
 

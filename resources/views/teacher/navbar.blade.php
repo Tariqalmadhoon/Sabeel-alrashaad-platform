@@ -6,7 +6,7 @@
 
         .chat-indicator {
             position: absolute;
-            top: 2px;
+            top: 10px;
             right: 4px;
             /* بدّل left/right حسب مكان الأيقونة و RTL */
             width: 12px;
