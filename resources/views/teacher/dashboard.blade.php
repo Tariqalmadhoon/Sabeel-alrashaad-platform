@@ -15,31 +15,31 @@
     <div class="row g-4">
         <div class="col-md-4" data-aos="zoom-in">
             <div class="dashboard-card bg-gradient shadow p-4" style="color:#4A4A4A; ">
-                <h5><i class="fas fa-users me-2"></i>عدد الحلقات</h5>
+                <h5><img src="{{ asset('assets/icon/consortium.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px">عدد الحلقات</h5>
                 <h2>{{ $groupCount }}</h2>
             </div>
         </div>
         <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
             <div class="dashboard-card bg-gradient shadow p-4" style="color:#4A4A4A; ">
-                <h5><i class="fas fa-user-graduate me-2"></i>عدد الطلاب</h5>
+                <h5><img src="{{ asset('assets/icon/reading-book.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px">عدد الطلاب</h5>
                 <h2>{{ $studentCount }}</h2>
             </div>
         </div>
         <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
             <div class="dashboard-card bg-gradient shadow p-4" style="color:#4A4A4A; ">
-                <h5><i class="fas fa-book-open me-2"></i>عدد التسميعات</h5>
+                <h5><img src="{{ asset('assets/icon/quran3.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px">عدد التسميعات</h5>
                 <h2>{{ $memorizationCount }}</h2>
             </div>
         </div>
         <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
             <div class="dashboard-card bg-gradient shadow  p-4" style="color:#4A4A4A; ">
-                <h5><i class="fas fa-repeat me-2"></i>عدد المراجعات</h5>
+                <h5><img src="{{ asset('assets/icon/Number reviews.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px">عدد المراجعات</h5>
                 <h2>{{ $revisionCount }}</h2>
             </div>
         </div>
         <div class="col-md-6" data-aos="zoom-in" data-aos-delay="400">
             <div class="dashboard-card bg-gradient shadow p-4" style="color:#4A4A4A; ">
-                <h5><i class="fas fa-calendar-check me-2"></i>عدد الحضور</h5>
+                <h5><img src="{{ asset('assets/icon/schedule.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px">عدد الحضور</h5>
                 <h2>{{ $attendanceCount }}</h2>
             </div>
         </div>

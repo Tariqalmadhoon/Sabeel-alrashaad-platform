@@ -257,7 +257,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseChannel"
                     aria-expanded="false" aria-controls="collapseChannel">
-                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon">
+                    <img src="{{ asset('assets/icon/system.png') }}" alt="site icon">
                     <span>{{ __('admin.channels') }}</span>
                 </a>
                 <div id="collapseChannel" class="collapse" data-parent="#accordionSidebar">
@@ -312,7 +312,7 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRoles"
                     aria-expanded="false" aria-controls="collapseRoles">
                     <img src="{{ asset('assets/icon/key.png') }}" alt="roles icon">
-                    <span>Roles & Permissions</span>
+                    <span>الأدوار والصلاحيات</span>
                 </a>
                 <div id="collapseRoles" class="collapse" data-parent="#accordionSidebar">
                     <div class=" py-2 collapse-inner rounded">
@@ -406,7 +406,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="false" aria-controls="collapseReview">
-                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
+                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon">
                     <span>{{ __('admin.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">

@@ -201,7 +201,7 @@
     <div class="col-md-6 col-lg-4">
         <div class="dashboard-card p-3 shadow-sm rounded-3 position-relative">
             <div class="d-flex align-items-center justify-content-between">
-                <h5 class="mb-0"><i class="fas fa-book-open me-2"></i> تقدّم الحفظ</h5>
+                <h5 class="mb-0"><img src="{{ asset('assets/icon/open-book.png') }}" alt="Notifications icon" width="25" height="25"> تقدّم الحفظ</h5>
                 <span class="small text-muted">
                     {{ $progress['completed'] }} / {{ $progress['totalJuz'] }} جزءًا
                     <span class="text-muted">(تقديري)</span>
@@ -262,14 +262,14 @@
                     {{ optional(optional($memorization)->teacher)->name ?? 'غير معروف' }}
                 </small>
             @else
-                <p class="text-muted mb-0 mt-2">لا يوجد حفظ مسجّل بعد</p>
+                <p class="fs-5 mb-0 mt-2">لا يوجد حفظ مسجّل بعد</p>
             @endif
         </div>
     </div>
 
     <div class="col-md-6 col-lg-4">
         <div class="dashboard-card animate__animated animate__fadeIn animate__delay-2s">
-            <h5 class="card-title"><i class="fas fa-medal me-2"></i> آخر تقييم</h5>
+            <h5 class="card-title"><img src="{{ asset('assets/icon/star.png') }}" alt="Notifications icon" width="25" height="25"> آخر تقييم</h5>
             <p class="fs-4 fw-bold mt-3">{{ $memorization->evaluation_label ?? '—' }}</p>
             <small>التقييم الأخير كان في
                 {{ optional($memorization)->created_at ? $memorization->created_at->format('Y-m-d H:i') : '—' }}</small>

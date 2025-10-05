@@ -32,20 +32,20 @@
         <li class="nav-item">
           <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.dashboard') }}">
-            <i class="fas fa-chart-line me-2"></i><span>الإحصائيات</span>
+            <img src="{{ asset('assets/icon/chart.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>الإحصائيات</span>
           </a>
         </li>
 
         {{-- Students --}}
         <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.students.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.students.index') }}">
             <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب</span>
           </a>
         </li>
 
             <li class="nav-item mt-2">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white-50' }}"
+          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.featured-nominations.index') }}">
             <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب المتميزون </span>
           </a>
@@ -76,7 +76,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white' }}"
                    href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
@@ -91,7 +91,7 @@
               {{ $memActive ? 'active' : 'text-white-50' }}"
         data-bs-toggle="collapse" data-bs-target="#memCollapse"
         aria-expanded="{{ $memActive ? 'true' : 'false' }}">
-  <span><i class="fas fa-book-open me-2"></i> الحفظ والمراجعة</span>
+  <span><img src="{{ asset('assets/icon/open-book2.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"> الحفظ والمراجعة</span>
   <i class="fas fa-chevron-down sidebar-caret" aria-hidden="true"></i>
 </button>
 
@@ -110,7 +110,7 @@
                 </a>
               </li>
               <li>
-                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white-50' }}"
+                <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.revisions.index') }}">
                   <i class="fas fa-repeat me-2"></i> المراجعات
                 </a>
@@ -120,8 +120,8 @@
         </li>
 
         {{-- Drills --}}
-{{-- <li class="nav-item mt-3">
-  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
+<li class="nav-item mt-3">
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.drills.index') }}">
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>
@@ -132,22 +132,22 @@
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.evaluations.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.evaluations.index') }}">
-            <i class="fas fa-star me-2"></i><span>التقييمات</span>
+            <img src="{{ asset('assets/icon/star.png') }}" alt="stare icon" width="30" height="30" style="margin-left: 8px"><span>التقييمات</span>
           </a>
         </li>
 
         {{-- Assignments / Sessions (optional) --}}
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white' }}"
-             href="{{ route('teacher.drills.index') }}">
-            <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
+             href="#">
+             <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>المهام والواجبات</span>
           </a>
         </li>
 
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.remote-sessions.index') }}">
-            <i class="fas fa-video me-2"></i><span>جلسات عن بُعد</span>
+            <img src="{{ asset('assets/icon/camcorder.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>جلسات عن بُعد</span>
           </a>
         </li>
 
@@ -156,7 +156,7 @@
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white' }}"
              href="#">
-            <i class="fas fa-file-export me-2"></i><span>التقارير</span>
+            <img src="{{ asset('assets/icon/file.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>التقارير</span>
           </a>
         </li>
 

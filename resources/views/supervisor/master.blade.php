@@ -295,7 +295,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="true" aria-controls="collapseReview">
-                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
+                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon">
                     <span>{{ __('supervisor.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" aria-labelledby="headingReview"

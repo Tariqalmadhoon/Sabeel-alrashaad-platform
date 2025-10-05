@@ -3,7 +3,7 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>حصص أونلاين</h4>
-        <a href="{{ route('teacher.remote-sessions.create') }}" class="btn btn-success">إضافة حصة جديدة</a>
+        <a href="{{ route('teacher.remote-sessions.create') }}" class="btn btn-success" style="background-color: #16A34A;">إضافة حصة جديدة</a>
 
     </div>
     @if (session('success'))

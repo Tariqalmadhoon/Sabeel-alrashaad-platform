@@ -7,7 +7,7 @@
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h4 class="m-0 font-weight-bold text-primary">قائمة المستخدمين</h4>
-                <a href="{{ route('admin.users.create') }}" class="btn btn-success">
+                <a href="{{ route('admin.users.create') }}" class="btn btn-success" style="background-color: #16A34A;">
                     <i class="fas fa-plus-circle"></i> إضافة مستخدم جديد
                 </a>
             </div>
