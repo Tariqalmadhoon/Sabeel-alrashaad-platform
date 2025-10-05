@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\CenterController;
 use App\Http\Controllers\front\PrayerTimesController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
+use App\Http\Controllers\Front\ContactController;
+
+
 
 
 /*
@@ -36,6 +39,9 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
      Route::get('/news', [NewsController::class, 'index'])->name('front.news.index'); // إن حبيت لائحة كاملة
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('front.news.show');
+
+
+Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

@@ -1,3 +1,49 @@
+<style>
+
+        /*chat*/
+
+
+
+        .chat-indicator {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            /* بدّل left/right حسب مكان الأيقونة و RTL */
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: #16a34a;
+            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
+        }
+
+        @keyframes chatPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+            }
+        }
+
+        @keyframes chatGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 6px rgba(22, 163, 74, .8))
+            }
+        }
+</style>
+
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
 
     <div class="container-fluid">
@@ -34,7 +80,9 @@
     <a class="nav-link position-relative p-2" href="{{ route('teacher.chat.index') }}">
        <img src="{{ asset('assets/icon/chat.png') }}" alt="site icon" width="26">
         @if (($chat_unread ?? 0) > 0)
-            <span class="notification-badge">{{ $chat_unread }}</span>
+            {{-- <span class="notification-badge">{{ $chat_unread }}</span> --}}
+                 <span id="chatIndicator" class="chat-indicator" aria-label="رسائل جديدة"
+                                        title="رسائل جديدة"></span>
         @endif
     </a>
     <!-- Notifications -->

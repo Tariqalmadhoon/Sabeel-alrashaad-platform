@@ -120,12 +120,12 @@
         </li>
 
         {{-- Drills --}}
-<li class="nav-item mt-3">
+{{-- <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white-50' }}"
      href="{{ route('teacher.drills.index') }}">
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>
-</li>
+</li> --}}
 
 
         {{-- Evaluations --}}
@@ -139,7 +139,7 @@
         {{-- Assignments / Sessions (optional) --}}
         <li class="nav-item mt-3">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white' }}"
-             href="#">
+             href="{{ route('teacher.drills.index') }}">
             <i class="fas fa-tasks me-2"></i><span>المهام والواجبات</span>
           </a>
         </li>
