@@ -2,8 +2,16 @@
 @section('title', 'قائمة التسجيلات')
 
 @section('content')
-    <h2>قائمة التسجيلات</h2>
-    <a href="{{ route('admin.enrollments.create') }}" class="btn btn-success mb-3" style="background-color: #16A34A;">تسجيل طالب جديد</a>
+
+    <h2 class="h3 mb-4 text-center fw-bold">قائمة التسجيلات</h2>
+      <div class="card border shadow">
+       <div class="card-header py-3 d-flex justify-content-end align-items-center">
+        <a href="{{ route('admin.enrollments.create') }}" class="btn btn-success mb-3">
+            تسجيل طالب جديد
+        </a>
+        </div>
+    
+
     <table class="table" id="datatable">
         <thead>
             <tr>
@@ -38,6 +46,7 @@
 
                         </td>
                 </tr>
+            </div>
                 <!-- delete_modal_enrollment -->
                 <div class="modal fade" id="delete{{ $enrollment->id }}" tabindex="-1" role="dialog"
                     aria-labelledby="exampleModalLabel" aria-hidden="true">

@@ -1,7 +1,14 @@
 @php
     // يمكنك تمرير $active من الكنترولر أو الاعتماد على request()->routeIs()
 @endphp
+<style>
+    img {
+  margin-left: 8px;
+  width: 30px;
+  height: 30px;
+}
 
+    </style>
 <aside class="sidebar">
     <div class="logo-container px-3 py-4 border-bottom border-white border-opacity-25">
         <a href="{{ route('front.index2') }}" class="d-flex align-items-center text-white text-decoration-none">
@@ -15,7 +22,7 @@
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}"
                     href="{{ route('student.dashboard') }}">
-                    <i class="fa-solid fa-gauge-high me-2"></i> لوحة التحكم
+                    <img src="{{ asset('assets/icon/speedometer.png') }}" alt="dashboarde icon"> لوحة التحكم
                 </a>
             </li>
 
@@ -26,7 +33,7 @@
                     <i class="fa-solid fa-book-quran me-2"></i> محفوظاتي
                 </a>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-solid fa-rotate me-2"></i> المراجعة
+                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon"> المراجعة
                 </a>
 
 
@@ -38,11 +45,11 @@
   </a>
 </li>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-solid fa-chalkboard-user me-2"></i> الجلسات
+                    <img src="{{ asset('assets/icon/training2.png') }}" alt="glesat icon" > الجلسات
                 </a>
 
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-solid fa-graduation-cap me-2"></i> الدورات والانشطة
+                    <img src="{{ asset('assets/icon/online-learning.png') }}" alt="dorat icon" > الدورات والانشطة
                 </a>
             </li>
 
@@ -52,10 +59,10 @@
                 <div class="text-white-50 small mb-2">الحساب</div>
                 <a class="nav-link {{ request()->routeIs('student.profile') ? 'active' : '' }}"
                     href="{{ route('student.profile') }}">
-                    <i class="fa-solid fa-user me-2"></i> الملف الشخصي
+                    <img src="{{ asset('assets/icon/user.png') }}" alt="profile icon" > الملف الشخصي
                 </a>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <i class="fa-solid fa-gear me-2"></i> الإعدادات
+                    <img src="{{ asset('assets/icon/settings.png') }}" alt="settings icon" > الإعدادات
                 </a>
 
             </li>

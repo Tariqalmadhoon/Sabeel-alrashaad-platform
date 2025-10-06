@@ -22,7 +22,7 @@
 </style>
 
 <div class="container-fluid">
-    <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة المراجعة</h1>
+    <h1 class="h3 mb-4  text-center fw-bold">قائمة المراجعة</h1>
 
     <div class="card border-success shadow">
         <div class="card-body">

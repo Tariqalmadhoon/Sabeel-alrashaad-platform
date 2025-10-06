@@ -2,7 +2,7 @@
 @section('title', ' الطلاب المتميزون')
 @section('content')
    <div class="container">
-    <h1 class="h4 mb-3">إدارة الطلاب المتميزين</h1>
+    <h1 class="h3 mb-4 text-center fw-bold">إدارة الطلاب المتميزين</h1>
 
 
 

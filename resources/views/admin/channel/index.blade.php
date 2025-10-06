@@ -61,12 +61,6 @@
             background-color: var(--success-color);
         }
 
-        .channel-page-title {
-            color: #333;
-            font-weight: 700;
-            margin-bottom: 0;
-        }
-
         .channel-table {
             width: 100%;
         }
@@ -77,16 +71,18 @@
         }
     </style>
 @endsection
-
+<h1 class="h3 mb-4 text text-center fw-bold">إدارة القنوات</h1>
 <div class="channel-container">
-    <div class="channel-header">
-        <h1 class="channel-page-title">إدارة القنوات</h1>
-        <a href="{{ route('admin.channel.create') }}"> <button class="btn btn-outline-secondary" data-bs-toggle="modal"
+    
+        <div class="card-header py-3 d-flex justify-content-end align-items-center">
+         <a href="{{ route('admin.channel.create') }}"> <button class="btn btn-success mb-3" data-bs-toggle="modal"
                 data-bs-target="#createChannelModal">
                 <i class="fas fa-plus-circle"></i> إنشاء قناة جديدة
             </button></a>
+        </div>
+       
 
-    </div>
+    
 
     <div class="row">
 
