@@ -185,25 +185,44 @@
 
 
 
-        .chat-indicator{
-  position:absolute;
-  top:26px; right:10px;   /* بدّل left/right حسب مكان الأيقونة و RTL */
-  width:12px; height:12px; border-radius:999px;
-  background:#16a34a;
-  box-shadow:0 0 0 0 rgba(22,163,74,0.7);
-  animation:chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
-}
+        .chat-indicator {
+            position: absolute;
+            top: 26px;
+            right: 10px;
+            /* بدّل left/right حسب مكان الأيقونة و RTL */
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: #16a34a;
+            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
+        }
 
-@keyframes chatPulse{
-  0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}
-  70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}
-  100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
-}
-@keyframes chatGlow{
-  0%,100%{filter:drop-shadow(0 0 0 rgba(22,163,74,0))}
-  50%{filter:drop-shadow(0 0 6px rgba(22,163,74,.8))}
-}
+        @keyframes chatPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+            }
 
+            70% {
+                box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+            }
+        }
+
+        @keyframes chatGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 6px rgba(22, 163, 74, .8))
+            }
+        }
     </style>
 </head>
 
@@ -257,7 +276,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseChannel"
                     aria-expanded="false" aria-controls="collapseChannel">
-                    <img src="{{ asset('assets/icon/system.png') }}" alt="site icon">
+                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon">
                     <span>{{ __('admin.channels') }}</span>
                 </a>
                 <div id="collapseChannel" class="collapse" data-parent="#accordionSidebar">
@@ -312,7 +331,7 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRoles"
                     aria-expanded="false" aria-controls="collapseRoles">
                     <img src="{{ asset('assets/icon/key.png') }}" alt="roles icon">
-                    <span>الأدوار والصلاحيات</span>
+                    <span>Roles & Permissions</span>
                 </a>
                 <div id="collapseRoles" class="collapse" data-parent="#accordionSidebar">
                     <div class=" py-2 collapse-inner rounded">
@@ -406,7 +425,7 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseReview"
                     aria-expanded="false" aria-controls="collapseReview">
-                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon">
+                    <img src="{{ asset('assets/icon/documents.png') }}" alt="review icon">
                     <span>{{ __('admin.review') }}</span>
                 </a>
                 <div id="collapseReview" class="collapse" data-parent="#accordionSidebar">
@@ -428,7 +447,7 @@
                 </a>
                 <div id="collapseEvaluation" class="collapse" data-parent="#accordionSidebar">
                     <div class=" py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="#">{{ __('admin.evaluation_results') }}</a>
+                        <a class="collapse-item" href="{{route('admin.evaluation.index')}}">{{ __('admin.evaluation_results') }}</a>
                     </div>
                 </div>
             </li>
@@ -544,9 +563,9 @@
                                 @if (($chat_unread ?? 0) > 0)
                                     {{-- <span class="badge badge-danger badge-counter">{{ $chat_unread }}</span> --}}
 
-                                                <span id="chatIndicator" class="chat-indicator" aria-label="رسائل جديدة" title="رسائل جديدة"></span>
-
-                                 @endif
+                                    <span id="chatIndicator" class="chat-indicator" aria-label="رسائل جديدة"
+                                        title="رسائل جديدة"></span>
+                                @endif
                             </a>
                         </li>
 
