@@ -95,7 +95,29 @@
             margin-left: 10px;
             margin-right: 10px;
         }
+table tbody tr:hover {
+            background: linear-gradient(to right, #d4edda, #c3e6cb);
+            transition: background 0.3s ease-in-out;
+        }
 
+        .table th {
+            background-color: #16A34A !important;
+            color: white;
+            border-radius: 5px
+        }
+
+        .badge-time {
+            font-size: 0.85rem;
+            padding: 0.4em 0.6em;
+        }
+
+        .table td,
+        .table th {
+            vertical-align: middle !important;
+        }
+        .btn-success{
+            background-color: #16A34A;
+        }
         html[lang="ar"] body {
             direction: rtl;
             text-align: right;
