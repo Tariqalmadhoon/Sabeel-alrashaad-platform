@@ -20,7 +20,7 @@ use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\Teacher\RevisionController;
 use App\Http\Controllers\Teacher\DashboardController;
 
-use App\Http\Controllers\Teacher\EvaluationController;
+use App\Http\Controllers\Admin\EvaluationController;
 
 
 use App\Http\Controllers\Admin\MemorizationsController;
@@ -30,8 +30,7 @@ use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\NotificationController;
-
-
+use App\Models\Evaluation;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,6 +58,7 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
         Route::resource('attendances', AttendanceController::class);
         Route::resource('memorizations', MemorizationsController::class);
         Route::resource('revisions', RevisionsController::class);
+        Route::resource('evaluation', EvaluationController::class);
         Route::get('centers/groups/{id}',[EnrollmentController::class,'getGroup']);
 
 
@@ -135,6 +135,9 @@ Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show')
 Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
 Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
 });
+
+Route::get('/admin/chat/{conversation}', [ChatMsg::class,'show'])
+    ->name('admin.chat.show');
 
 
 
