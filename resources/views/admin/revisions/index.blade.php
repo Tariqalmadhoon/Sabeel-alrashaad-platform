@@ -22,7 +22,7 @@
 </style>
 
 <div class="container-fluid">
-    <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة المراجعة</h1>
+    <h1 class="h3 mb-4  text-center fw-bold">قائمة المراجعة</h1>
 
     <div class="container">
         <p>قسم ديوان الحفاظ هو قسم مختص في متابعة الطلاب الذين اتموا حفظ القران كاملا <span style="color: red;">(متوقف حاليا )</span></p>

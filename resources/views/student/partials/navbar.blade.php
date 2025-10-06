@@ -78,7 +78,7 @@
    <li class="nav-item dropdown" data-bs-display="static" data-bs-auto-close="outside">
   <a class="nav-link position-relative" href="#" id="notifDropdown" role="button"
      data-bs-toggle="dropdown" aria-expanded="false">
-    <i class="fas fa-bell"></i>
+    <img src="{{ asset('assets/icon/bell-2.png') }}" alt="Notifications icon" width="25" height="25">
     @if ($unreadNotifications > 0)
       <span class="notification-badge">{{ $unreadNotifications }}</span>
     @endif
@@ -136,7 +136,8 @@
                                         title="رسائل جديدة"></span>
 
           @endif
-          <i class="fa-solid fa-envelope"></i>
+              <img src="{{ asset('assets/icon/chat.png') }}" alt="Notifications icon" width="25" height="25">
+
         </a>
         <ul class="dropdown-menu dropdown-menu-end p-0" aria-labelledby="messagesDropdown"
             style="min-width:360px; max-width:92vw;">

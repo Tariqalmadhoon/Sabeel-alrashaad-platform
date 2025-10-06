@@ -14,7 +14,7 @@
         }
 
         .table th {
-            background-color: #26b45a !important;
+            background-color: #16A34A !important;
             color: white;
             border-radius: 5px
         }
@@ -28,7 +28,9 @@
         .table th {
             vertical-align: middle !important;
         }
-
+        .btn-success{
+            background-color: #16A34A;
+        }
         /*override*/
         @media (max-width: 768px) {
             .sidebar .nav-item .collapse {
@@ -49,7 +51,7 @@
 
     <div class="container-fluid">
 
-        <h1 class="h3 mb-4 text-success text-center fw-bold">قائمة المراكز</h1>
+        <h1 class="h3 mb-4 text-center fw-bold">قائمة المراكز</h1>
 
         <div class="card border-success shadow">
 
