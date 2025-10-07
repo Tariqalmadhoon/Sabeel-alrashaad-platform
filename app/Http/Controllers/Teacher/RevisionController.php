@@ -12,7 +12,7 @@ class RevisionController extends Controller
      */
     public function index()
     {
-        //
+     return view('teacher.revisions.index');
     }
 
     /**

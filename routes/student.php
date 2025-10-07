@@ -4,10 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\student\ProfileController;
 use App\Http\Controllers\Student\StudentController;
 use App\Http\Controllers\student\SessionsController;
+use App\Http\Controllers\Student\RevisionController;
 
 
 
 use App\Http\Controllers\student\MemorizationController;
+use App\Http\Controllers\student\RemoteSessionController;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
@@ -39,6 +41,10 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_student'
 //    Route::get('sessions' , [SessionsController::class , 'index'])->name('sessions');
 
         Route::get('/memorization' , [MemorizationController::class , 'index'])->name('memorization');
+        Route::get('/revision' , [RevisionController::class , 'index'])->name('revision');
+
+        Route::resource('remote-sessions', RemoteSessionController::class);
+
 
 
         Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');

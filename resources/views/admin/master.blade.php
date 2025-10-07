@@ -487,19 +487,6 @@ table tbody tr:hover {
                 </a>
             </li>
 
-            <!-- الإشعارات -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse"
-                    data-target="#collapseNotifications" aria-expanded="false" aria-controls="collapseNotifications">
-                    <img src="{{ asset('assets/icon/bell.png') }}" alt="Notifications icon">
-                    <span>{{ __('admin.notifications') }}</span>
-                </a>
-                <div id="collapseNotifications" class="collapse" data-parent="#accordionSidebar">
-                    <div class=" py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="#">{{ __('admin.notification_box') }}</a>
-                    </div>
-                </div>
-            </li>
 
             <hr class="sidebar-divider">
 
@@ -508,7 +495,7 @@ table tbody tr:hover {
 
             <!-- تقارير عامة (Placeholder) -->
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="{{route('admin.reports.index')}}">
                     <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon">
                     <span>{{ __('تقارير وإحصاءات') }}</span>
                 </a>
