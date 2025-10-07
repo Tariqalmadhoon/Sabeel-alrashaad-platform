@@ -14,6 +14,7 @@ use App\Http\Controllers\Supervisor\AttendanceController;
 use App\Http\Controllers\Supervisor\EnrollmentController;
 use App\Http\Controllers\Supervisor\EvaluationController;
 use App\Http\Controllers\Supervisor\UsersController;
+use App\Http\Controllers\Supervisor\ReportsController;
 
 use App\Http\Controllers\Supervisor\MemorizationsController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -63,6 +64,8 @@ Route::group([
         Route::resource('enrollments', EnrollmentController::class);
         Route::resource('memorizations', MemorizationsController::class);
         Route::resource('revisions', RevisionsController::class);
+     Route::resource('reports', ReportsController::class);
+
 
         Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'profile_data'])->name('profile_data');
@@ -75,7 +78,8 @@ Route::group([
         Route::put('/st_profile/{id}', [StudentController::class, 'st_profile_data'])->name('st_profile_data');
 
         Route::resource('attendances', AttendanceController::class);
-        Route::resource('evaluations', EvaluationController::class);
+       Route::resource('evaluations', EvaluationController::class)->only(['index']);
+Route::get('evaluations/export', [EvaluationController::class, 'export'])->name('evaluations.export');
         Route::resource('remote-sessions', RemoteSessionController::class);
 
 

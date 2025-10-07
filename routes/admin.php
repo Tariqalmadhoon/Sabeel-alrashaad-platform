@@ -1,36 +1,37 @@
 <?php
 
 use App\Events\TestPing;
+use App\Models\Evaluation;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\front\FrontController;
 use App\Http\Controllers\Admin\CenterController;
 use App\Http\Controllers\Admin\GroupsController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\ChannelController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\ReportsController;
+
+
+
 use App\Http\Controllers\Admin\RevisionsController;
 use App\Http\Controllers\Teacher\StudentController;
 use App\Http\Controllers\Admin\AttendanceController;
-use App\Http\Controllers\Admin\NewsController;
-use App\Http\Controllers\front\FrontController;
-
-
 
 use App\Http\Controllers\Admin\EnrollmentController;
-use App\Http\Controllers\Teacher\RevisionController;
-use App\Http\Controllers\Teacher\DashboardController;
+
 
 use App\Http\Controllers\Admin\EvaluationController;
+use App\Http\Controllers\Teacher\RevisionController;
 
-
+use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Admin\MemorizationsController;
 use App\Http\Controllers\Teacher\MemorizationController;
-
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
-use App\Http\Controllers\NotificationController;
-use App\Models\Evaluation;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,7 +60,18 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
         Route::resource('memorizations', MemorizationsController::class);
         Route::resource('revisions', RevisionsController::class);
         Route::resource('evaluation', EvaluationController::class);
+        Route::resource('reports', ReportsController::class);
         Route::get('centers/groups/{id}',[EnrollmentController::class,'getGroup']);
+
+
+
+
+
+        Route::get('reports', [\App\Http\Controllers\Admin\ReportsController::class,'index'])->name('reports.index');
+Route::patch('reports/{report}/approve', [\App\Http\Controllers\Admin\ReportsController::class,'approve'])->name('reports.approve');
+Route::patch('reports/{report}/reject',  [\App\Http\Controllers\Admin\ReportsController::class,'reject'])->name('reports.reject');
+Route::get('reports/export/{format}', [\App\Http\Controllers\Admin\ReportsController::class,'export'])->name('reports.export');
+
 
 
         Route::resource('channel' , ChannelController::class);
@@ -136,8 +148,6 @@ Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('c
 Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
 });
 
-Route::get('/admin/chat/{conversation}', [ChatMsg::class,'show'])
-    ->name('admin.chat.show');
 
 
 

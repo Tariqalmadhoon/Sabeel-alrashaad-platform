@@ -75,12 +75,12 @@
                   <i class="far fa-circle me-2"></i> حضور اليوم
                 </a>
               </li>
-              <li>
+              {{-- <li>
                 <a class="nav-link small {{ request()->routeIs('#') ? 'active' : 'text-white' }}"
                    href="#">
                   <i class="far fa-file-alt me-2"></i> تقارير الحضور
                 </a>
-              </li>
+              </li> --}}
             </ul>
           </div>
         </li>
@@ -112,7 +112,7 @@
               <li>
                 <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.revisions.index') }}">
-                  <i class="fas fa-repeat me-2"></i> المراجعات
+                  <i class="fas fa-repeat me-2"></i> ديوان الحفاظ والمراجعة
                 </a>
               </li>
             </ul>
@@ -123,9 +123,9 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.drills.index') }}">
-    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+   <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>التمارين القصيرة</span>
   </a>
-</li> --}}
+</li>
 
 
         {{-- Evaluations --}}
@@ -136,13 +136,6 @@
           </a>
         </li>
 
-        {{-- Assignments / Sessions (optional) --}}
-        <li class="nav-item mt-3">
-          <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.assignments.*') ? 'active' : 'text-white' }}"
-             href="#">
-             <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>المهام والواجبات</span>
-          </a>
-        </li>
 
         <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.sessions.*') ? 'active' : 'text-white' }}"
@@ -153,12 +146,12 @@
 
 
         {{-- Reports --}}
-        <li class="nav-item mt-2">
+        {{-- <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.reports.*') ? 'active' : 'text-white' }}"
              href="#">
             <img src="{{ asset('assets/icon/file.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>التقارير</span>
           </a>
-        </li>
+        </li> --}}
 
       </ul>
     </nav>

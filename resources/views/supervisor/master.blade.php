@@ -25,7 +25,7 @@
 
     {{-- css Data Table --}}
     <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <style>
         body {
@@ -377,6 +377,15 @@
           </a>
         </li>
 
+
+             <!-- تقارير عامة (Placeholder) -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('supervisor.reports.index')}}">
+                    <img src="{{ asset('assets/icon/chart.png') }}" alt="chart icon">
+                    <span>{{ __('تقارير وإحصاءات') }}</span>
+                </a>
+            </li>
+
             <!-- Nav Item - التقييمات -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse"
@@ -387,7 +396,7 @@
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="#">{{ __('supervisor.evaluation_results') }}</a>
+                        <a class="collapse-item" href="{{route('supervisor.evaluations.index')}}">{{ __('supervisor.evaluation_results') }}</a>
                     </div>
                 </div>
             </li>

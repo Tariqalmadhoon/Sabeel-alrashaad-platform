@@ -32,8 +32,8 @@
                     href="{{route('student.memorization')}}">
                     <i class="fa-solid fa-book-quran me-2"></i> محفوظاتي
                 </a>
-                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon"> المراجعة
+                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.revision')}}">
+                    <img src="{{ asset('assets/icon/review.png') }}" alt="review icon"> ديوان الحفاظ
                 </a>
 
 
@@ -44,7 +44,7 @@
     <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
   </a>
 </li>
-                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
+                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.remote-sessions.index')}}">
                     <img src="{{ asset('assets/icon/training2.png') }}" alt="glesat icon" > الجلسات
                 </a>
 

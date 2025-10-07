@@ -2,6 +2,43 @@
 @section('content')
 @section('title', 'Admin page')
 
+<style>
+ /* الشكل الأساسي للتبويبات */
+.nav-tabs .nav-link {
+  color: #1b4332; /* أخضر غامق للخط */
+   border: none;
+  border-radius: 8px 8px 0 0;
+  margin: 0 5px;
+  padding: 10px 20px;
+   transition: all 0.3s ease;
+}
+
+/* هوفر احترافي */
+.nav-tabs .nav-link:hover {
+  background-color: #52b788; /* أخضر أنقى عند المرور */
+  color: white;
+  transform: translateY(-3px); /* يطلع لفوق شوي */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* التبويب النشط */
+.nav-tabs .nav-link.active {
+  background-color: #40916c;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* التبويب المعطّل */
+.nav-tabs .nav-link.disabled {
+  color: #adb5bd;
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+
+</style>
+
 @section('content')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
@@ -116,8 +153,8 @@
                             </div>
                             <div class="d-block d-md-flex">
                                 <ul class="nav nav-tabs" id="myTab" role="tablist">
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="centers-tab" data-toggle="tab" href="#centers"
+                                    <li  class="nav-item">
+                                        <a  class="nav-link" id="centers-tab" data-toggle="tab" href="#centers"
                                            role="tab" aria-controls="centers" aria-selected="false">المراكز</a>
                                     </li>
                                     <li class="nav-item">
