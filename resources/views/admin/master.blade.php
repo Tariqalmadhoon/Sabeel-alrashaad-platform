@@ -298,7 +298,7 @@ table tbody tr:hover {
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseChannel"
                     aria-expanded="false" aria-controls="collapseChannel">
-                    <img src="{{ asset('assets/icon/building.png') }}" alt="site icon">
+                    <img src="{{ asset('assets/icon/system.png') }}" alt="site icon">
                     <span>{{ __('admin.channels') }}</span>
                 </a>
                 <div id="collapseChannel" class="collapse" data-parent="#accordionSidebar">
@@ -598,7 +598,7 @@ table tbody tr:hover {
                                 <img src="{{ asset('assets/icon/bell-2.png') }}" alt="bell" width="26"
                                     height="26">
                                 <span id="alertsBadge"
-                                    class="badge badge-danger badge-counter">{{ $unreadAdmin ?? 0 }}</span>
+                                    class="badge badge-danger badge-counter" >{{ $unreadAdmin ?? 0 }}</span>
                             </a>
 
                             <div id="alertsMenu"
@@ -609,7 +609,7 @@ table tbody tr:hover {
                                 @php $list = ($adminNotifList ?? collect())->take(5); @endphp
                                 @forelse($list as $n)
                                     <a class="dropdown-item d-flex align-items-center {{ $n->read ? '' : 'font-weight-bold' }}"
-                                        href="#" data-notif-id="{{ $n->id }}"
+                                        href="{{route('admin.featured_nominations.index')}}" data-notif-id="{{ $n->id }}"
                                         data-read="{{ $n->read ? '1' : '0' }}"
                                         data-url="{{ route('admin.notifications.read', $n) }}">
                                         <div class="mr-3">
