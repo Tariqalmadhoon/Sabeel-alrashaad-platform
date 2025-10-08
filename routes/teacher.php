@@ -109,6 +109,10 @@ Route::prefix(LaravelLocalization::setLocale())
         Route::get('memorization/export/pdf',   [MemorizationController::class, 'exportPdf'])->name('memorization.export.pdf');
 
 
+    Route::post('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class,'markAsRead'])->name('notifications.read');
+Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class,'markAllAsRead'])->name('notifications.read_all');
+
+
 
 
         Route::get('/chat', [ChatConv::class, 'index'])->name('chat.index');

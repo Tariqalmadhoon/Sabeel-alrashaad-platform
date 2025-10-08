@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>@yield('title', 'لوحة المعلم')</title>
 
     <!-- Favicon -->
@@ -221,6 +223,62 @@
 
     <script src="https://js.pusher.com/8.2/pusher.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1/dist/echo.iife.js"></script>
+
+
+<script>
+  // Debug مؤقت
+  Pusher.logToConsole = true;
+
+  // اجلب CSRF من الميتا
+  const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+
+  // تهيئة واحدة فقط
+  window.Echo = new Echo({
+    broadcaster: 'pusher',
+    key: '{{ config('broadcasting.connections.pusher.key') }}',
+    cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+    forceTLS: true,
+    authorizer: (channel, options) => ({
+      authorize: (socketId, callback) => {
+        fetch('/broadcasting/auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': CSRF,
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          credentials: 'same-origin',
+          body: JSON.stringify({ socket_id: socketId, channel_name: channel.name })
+        })
+        .then(r => r.json()).then(d => callback(false, d))
+        .catch(err => callback(true, err));
+      }
+    })
+  });
+
+  // اشترك بقناة المعلّم (قناتنا المخصّصة)
+  const USER_ID = {{ auth()->id() ?? 'null' }};
+  if (USER_ID) {
+    window.Echo.private(`user.${USER_ID}`)
+      .listen('.notification.created', (e) => {
+        console.log('[Teacher] notif event:', e);
+        // هنا استدعِ نفس دالة الإضافة عندك (من navbar) إن بدك:
+        // renderNotif(e);
+        // أو على الأقل زد العداد:
+        const badge = document.querySelector('#notificationsDropdown .notification-badge');
+        if (badge) {
+          const n = parseInt((badge.dataset.count || badge.textContent || '0').replace(/\D/g,'')) || 0;
+          badge.style.display = 'inline-block';
+          badge.dataset.count = String(n+1);
+          badge.textContent = (n+1 > 99) ? '99+' : String(n+1);
+        }
+      })
+      .subscribed(() => console.log('[Teacher] subscribed user.' + USER_ID))
+      .error(err => console.error('[Teacher] channel error:', err));
+  }
+</script>
+
+
 <script>
   window.Echo = new Echo({
     broadcaster: 'pusher',
@@ -285,6 +343,11 @@
     <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
     <script src="{{ asset('assets/js/sb-admin-2.min.js') }}"></script>
+
+
+
+
+
 
     <script>
         $(document).ready(function() {
