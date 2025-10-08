@@ -63,6 +63,26 @@ View::composer('supervisor.*', function ($view) {
 });
 
 
+
+View::composer('teacher.*', function ($view) {
+    $teacher = auth()->user();
+
+    $teacherNotifList = collect();
+    $unreadTeacher    = 0;
+
+    if ($teacher) {
+        $teacherNotifList = Notification::where('user_id', $teacher->id)
+            ->latest()->limit(10)->get();
+
+        // مهم: استخدم 0/1 صريحين
+        $unreadTeacher = Notification::where('user_id', $teacher->id)
+            ->where('read', 0)->count();
+    }
+
+    $view->with(compact('teacher','teacherNotifList','unreadTeacher'));
+});
+
+
       View::composer('student.*' ,function($view){
         $student=auth()->user();
         $view->with('student' ,$student);

@@ -41,16 +41,14 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : '' }}"
      href="{{ route('student.drills.index') }}">
-    <i class="fas fa-bolt me-2"></i><span>التمارين القصيرة</span>
+     <img src="{{ asset('assets/icon/online-learning.png') }}" alt="dorat icon" ><span>التمارين القصيرة</span>
   </a>
 </li>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.remote-sessions.index')}}">
                     <img src="{{ asset('assets/icon/training2.png') }}" alt="glesat icon" > الجلسات
                 </a>
 
-                <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="#">
-                    <img src="{{ asset('assets/icon/online-learning.png') }}" alt="dorat icon" > الدورات والانشطة
-                </a>
+
             </li>
 
 

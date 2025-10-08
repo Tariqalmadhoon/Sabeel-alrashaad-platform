@@ -14,10 +14,10 @@
       <div class="col-md-3">
         <label class="form-label">النوع العام</label>
         <select name="type" class="form-select">
-          <option value="minimal_pair">minimal_pair</option>
-          <option value="rule_quiz">rule_quiz</option>
-          <option value="repeat_after">repeat_after</option>
-          <option value="mixed">mixed</option>
+          <option value="minimal_pair">تمرين قصير  </option>
+          <option value="rule_quiz">كويزات</option>
+          <option value="repeat_after">كرر بعدي </option>
+          <option value="mixed">مختلط</option>
         </select>
       </div>
       <div class="col-md-3">
@@ -34,9 +34,9 @@
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h5>العناصر</h5>
       <div>
-        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addItem('minimal_pair')">+ minimal_pair</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="addItem('rule_quiz')">+ rule_quiz</button>
-        <button type="button" class="btn btn-outline-success btn-sm" onclick="addItem('repeat_after')">+ repeat_after</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addItem('minimal_pair')">+ تمرين قصير </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="addItem('rule_quiz')">+ كويز</button>
+        <button type="button" class="btn btn-outline-success btn-sm" onclick="addItem('repeat_after')">+ كرر بعدي </button>
       </div>
     </div>
 
