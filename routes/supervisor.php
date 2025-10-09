@@ -1,28 +1,29 @@
 <?php
 
-use App\Http\Controllers\Supervisor\RemoteSessionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NotificationController;
 
+use App\Http\Controllers\Supervisor\UsersController;
 use App\Http\Controllers\Supervisor\GroupsController;
-use App\Http\Controllers\Supervisor\RevisionsController;
 use App\Http\Controllers\Supervisor\ProfileController;
+// use App\Http\Controllers\Supervisor\ReportsController;
 use App\Http\Controllers\Supervisor\StudentController;
 use App\Http\Controllers\Supervisor\RevisionController;
 use App\Http\Controllers\Supervisor\DashboardController;
-use App\Http\Controllers\Supervisor\MemorizationController;
+use App\Http\Controllers\Supervisor\RevisionsController;
 use App\Http\Controllers\Supervisor\AttendanceController;
 use App\Http\Controllers\Supervisor\EnrollmentController;
 use App\Http\Controllers\Supervisor\EvaluationController;
-use App\Http\Controllers\Supervisor\UsersController;
-use App\Http\Controllers\Supervisor\ReportsController;
+use App\Http\Controllers\Chat\MessageController as ChatMsg;
+
+use App\Http\Controllers\Supervisor\MemorizationController;
+use App\Http\Controllers\Supervisor\ReportReviewController;
+
 
 use App\Http\Controllers\Supervisor\MemorizationsController;
+use App\Http\Controllers\Supervisor\RemoteSessionController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
-
-
 use App\Http\Controllers\Chat\ConversationController as ChatConv;
-use App\Http\Controllers\Chat\MessageController as ChatMsg;
-use App\Http\Controllers\NotificationController;
 
 
 /*
@@ -64,7 +65,14 @@ Route::group([
         Route::resource('enrollments', EnrollmentController::class);
         Route::resource('memorizations', MemorizationsController::class);
         Route::resource('revisions', RevisionsController::class);
-     Route::resource('reports', ReportsController::class);
+    //  Route::resource('reports', ReportsController::class);
+
+
+       Route::get('/reports',               [ReportReviewController::class, 'index'])->name('reports.index');
+        Route::get('/reports/{report}',      [ReportReviewController::class, 'show'])->name('reports.show');
+        Route::post('/reports/{report}/approve', [ReportReviewController::class, 'approve'])->name('reports.approve');
+        Route::post('/reports/{report}/reject',  [ReportReviewController::class, 'reject'])->name('reports.reject');
+
 
 
         Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
@@ -79,7 +87,7 @@ Route::group([
 
         Route::resource('attendances', AttendanceController::class);
        Route::resource('evaluations', EvaluationController::class)->only(['index']);
-Route::get('evaluations/export', [EvaluationController::class, 'export'])->name('evaluations.export');
+    Route::get('evaluations/export', [EvaluationController::class, 'export'])->name('evaluations.export');
         Route::resource('remote-sessions', RemoteSessionController::class);
 
 
@@ -135,4 +143,9 @@ Route::get('evaluations/export', [EvaluationController::class, 'export'])->name(
             [App\Http\Controllers\Supervisor\GroupsController::class, 'exportGroupsPdf']
         )->name('groups.export.pdf');
     });
+
+
+
+
+
 });

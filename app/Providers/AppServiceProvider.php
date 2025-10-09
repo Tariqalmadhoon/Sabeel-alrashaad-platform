@@ -121,6 +121,9 @@ View::composer('teacher.*', function ($view) {
 
 
 
+
+
+
      View::composer('*', function ($view) {
         if (!auth()->check()) return;
       $unread = ConversationParticipant::query()

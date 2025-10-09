@@ -47,7 +47,7 @@
             <li class="nav-item mt-2">
           <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.featured-nominations.index*') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.featured-nominations.index') }}">
-            <img src="{{ asset('assets/icon/student.png') }}" alt="student icon"><span>الطلاب المتميزون </span>
+            <img src="{{ asset('assets/icon/outstanding.png') }}" alt="student icon"><span>الطلاب المتميزون </span>
           </a>
         </li>
 
@@ -124,6 +124,15 @@
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.drills.index') }}">
    <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>التمارين القصيرة</span>
+  </a>
+</li>
+
+
+        {{-- reports --}}
+<li class="nav-item mt-3">
+  <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
+     href="{{ route('teacher.reports.index') }}">
+   <img src="{{ asset('assets/icon/chart5555.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span> التقارير</span>
   </a>
 </li>
 
