@@ -1,23 +1,24 @@
 <?php
 
-use App\Http\Controllers\RemoteSessionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RemoteSessionController;
 
+use App\Http\Controllers\Teacher\ReportController;
+use App\Http\Controllers\Teacher\ProfileController;
 use App\Http\Controllers\Teacher\StudentController;
 use App\Http\Controllers\Teacher\RevisionController;
 use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\AttendanceController;
 use App\Http\Controllers\Teacher\EvaluationController;
 use App\Http\Controllers\Teacher\MemorizationController;
-use App\Http\Controllers\Teacher\ProfileController;
-use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 
 
-use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Controllers\Teacher\FeaturedNominationController;
 
+use App\Http\Controllers\Chat\ConversationController as ChatConv;
 use App\Http\Controllers\Teacher\DrillController as TeacherDrill;
 use App\Http\Controllers\Teacher\DrillAttemptController as TeacherDrillAttempt;
 /*
@@ -93,6 +94,13 @@ Route::prefix(LaravelLocalization::setLocale())
             Route::get('/attempts/{attempt}', [TeacherDrillAttempt::class, 'show'])->name('attempts.show');
             Route::post('/attempts/{attempt}/grade', [TeacherDrillAttempt::class, 'grade'])->name('attempts.grade');
         });
+
+
+
+           Route::get('/reports',[ReportController::class,'index'])->name('reports.index');
+    Route::get('/reports/create', [ReportController::class,'create'])->name('reports.create');
+    Route::post('/reports',       [ReportController::class,'store'])->name('reports.store');
+    Route::get('/reports/{report}',[ReportController::class,'show'])->name('reports.show');
 
 
 
