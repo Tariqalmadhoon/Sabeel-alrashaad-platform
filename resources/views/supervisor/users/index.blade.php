@@ -3,7 +3,162 @@
 @section('title', 'قائمة المعلمين')
 
 @section('content')
+ <style>
+        :root {
+            --primary-color: #16A34A;
+            --primary-dark: #128a46;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
 
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f7fa;
+            font-size: 1.05rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            background: white;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border-radius: 12px;
+        }
+
+        .table {
+            width: 100%;
+            font-size: 1rem;
+            min-width: 1100px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 18px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .table tbody td {
+            padding: 16px 14px;
+            vertical-align: middle;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            font-size: 1rem;
+        }
+
+        .table tbody tr:hover td {
+            background: #f3fdf7;
+        }
+
+        .badge-time {
+            font-size: 0.9rem;
+            padding: 0.5em 1em;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+
+        .badge-start {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-end {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .level-badge {
+            background: #ede7f6;
+            color: #5e35b1;
+            padding: .4em .8em;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-action {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.2rem;
+            transition: all .2s ease;
+        }
+
+        .btn-edit {
+            background: #bbdefb;
+            color: #0d47a1;
+        }
+
+        .btn-delete {
+            background: #ffcdd2;
+            color: #b71c1c;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-success{
+            background-color: #16A34A;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .table-toolbar input {
+            font-size: 1rem;
+            padding: .6em .8em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-row-animation {
+            animation: fadeIn .5s ease both;
+        }
+    </style>
 
 
     <div class="container-fluid mt-4">
@@ -15,10 +170,14 @@
        لا يوجد مركز مرتبط بحسابك حاليًا. تواصل مع الادارة. ليتم ريطك بمركز
     </div>
   @endif
+  
+        <h1 class="page-title">قائمة المعلمين</h1>
+
+        <div class="card mx-lg-4 mx-2 animate__animated animate__fadeInUp">
         <div class="card shadow mb-4">
-            <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                <h4 class="m-0 font-weight-bold">قائمة المعلمين</h4>
-                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success" style="background-color: #377936">
+            <div class="card-header py-3 d-flex justify-content-end align-items-center">
+               
+                <a href="{{ route('supervisor.users.create') }}" class="btn btn-success mb-3">
                     <i class="fas fa-plus-circle"></i> إضافة معلم جديد
                 </a>
             </div>

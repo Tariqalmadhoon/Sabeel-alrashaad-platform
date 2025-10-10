@@ -66,18 +66,22 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
-        .collapse-item {
-            color: black !important;
-        }
+        /* تعديل ألوان عناصر collapse */
+.collapse-item {
+    background: transparent !important;
+    color: white !important;
+}
 
-        .collapse-item:hover {
-            background-color: rgba(255, 255, 255, 0.15) !important;
-        }
+.collapse-item:hover {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
 
-        .sidebar .collapse-item.active {
-            background-color: rgba(255, 255, 255, 0.2);
-            color: white !important;
-        }
+.sidebar .collapse-item.active {
+    background: transparent !important;
+    color: #fff !important;
+}
+
 
         .sidebar .nav-link.active {
             color: white !important;
@@ -273,7 +277,7 @@
                     <span>{{ __('supervisor.usermanege') }}</span>
                 </a>
                 <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.users.index') }}">{{ __('supervisor.userslist') }}</a>
 
@@ -293,7 +297,7 @@
                 </a>
                 <div id="collapseGroups" class="collapse" aria-labelledby="headingGroups"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.groups.index') }}">{{ __('supervisor.group_list') }}</a>
                         <a class="collapse-item"
@@ -311,7 +315,7 @@
                 </a>
                 <div id="collapseStudents" class="collapse" aria-labelledby="headingStudents"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.enrollments.index') }}">{{ __('supervisor.student_list') }}</a>
 
@@ -328,7 +332,7 @@
                 </a>
                 <div id="collapseAttendance" class="collapse" aria-labelledby="headingAttendance"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class="py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.attendances.index') }}">{{ __('supervisor.attendance_log') }}</a>
                         <a class="collapse-item"
@@ -346,7 +350,7 @@
                 </a>
                 <div id="collapseTasmie" class="collapse" aria-labelledby="headingTasmie"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class="py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.memorizations.index') }}">{{ __('supervisor.tasmie_list') }}</a>
                     </div>
@@ -362,7 +366,7 @@
                 </a>
                 <div id="collapseReview" class="collapse" aria-labelledby="headingReview"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class="py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('supervisor.revisions.index') }}">{{ __('supervisor.review_schedule') }}</a>
                         <a class="collapse-item"
@@ -397,7 +401,7 @@
                 </a>
                 <div id="collapseEvaluation" class="collapse" aria-labelledby="headingEvaluation"
                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
+                    <div class="py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('supervisor.evaluations.index')}}">{{ __('supervisor.evaluation_results') }}</a>
                     </div>
                 </div>
