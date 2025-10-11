@@ -609,18 +609,19 @@
 
                                 <a class="dropdown-item d-flex align-items-center"
                                     href="{{ route('supervisor.profile') }}">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-primary"></i>
+                                    <img src="{{ asset('assets/icon/profile blak.png') }}" alt="chart icon"width="20" height="20" style="margin-left: 8px">
                                     <span>Profile</span>
-                                    <span class="badge badge-primary ml-auto">New</span>
+                                    <span class="badge  ml-auto"
+                                        style="background-color: #16A34A; color:#f8f9fc;">New</span>
                                 </a>
 
                                 <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-info"></i>
+                                    <img src="{{ asset('assets/icon/settingsblack.png') }}" alt="settings icon"width="20" height="20" style="margin-left: 8px">
                                     <span>Settings</span>
                                 </a>
 
                                 <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-warning"></i>
+                                   <img src="{{ asset('assets/icon/Activitylog.png') }}" alt="Activitylog icon"width="20" height="20" style="margin-left: 8px">
                                     <span>Activity Log</span>
                                 </a>
 
@@ -629,7 +630,7 @@
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
                                     <button class="dropdown-item d-flex align-items-center" type="submit">
-                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-danger"></i>
+                                        <img src="{{ asset('assets/icon/exit.png') }}" alt="exit icon"width="20" height="20" style="margin-left: 8px">
                                         <span>{{ __('supervisor.out') }}</span>
                                     </button>
                                 </form>
