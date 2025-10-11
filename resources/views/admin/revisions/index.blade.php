@@ -12,7 +12,7 @@
     }
 
     .table th {
-        background-color: #12a632 !important;
+        background-color: #16A34A !important;
         color: white;
     }
 

@@ -3,6 +3,7 @@
 @section('title', 'سجل تسميع الطلاب حسب مجموعاتك')
 
 @section('content')
+
 <div class="container mt-4">
   <h2 class="mb-4 text-center">سجل تسميع الطلاب في مجموعتك</h2>
 

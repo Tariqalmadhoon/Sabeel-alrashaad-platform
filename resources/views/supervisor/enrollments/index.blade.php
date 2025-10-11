@@ -7,59 +7,159 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
     <style>
-        .card-container {
-            background-color: #ffffff;
+        :root {
+            --primary-color: #16A34A;
+            --primary-dark: #128a46;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f7fa;
+            font-size: 1.05rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            background: white;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .table-wrap {
+            overflow: auto;
             border-radius: 12px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
-            padding: 30px;
-            animation: fadeIn 0.5s ease-in-out;
         }
 
-        .search-input {
-            max-width: 300px;
-            border-radius: 8px;
+        .table {
+            width: 100%;
+            font-size: 1rem;
+            min-width: 1100px;
+            border-collapse: separate;
+            border-spacing: 0;
         }
 
-        .table thead {
-            background-color: #f8f9fa;
-            color: #495057;
+        .table thead th {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 18px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 2;
         }
 
-        .table td,
-        .table th {
+        .table tbody td {
+            padding: 16px 14px;
             vertical-align: middle;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            font-size: 1rem;
         }
 
-        .btn-primary,
-        .btn-danger,
-        .btn-success {
-            border-radius: 6px;
-            padding: 6px 14px;
-            transition: 0.3s ease;
+        .table tbody tr:hover td {
+            background: #f3fdf7;
         }
 
-        .btn-primary:hover {
-            background-color: #004080;
+        .badge-time {
+            font-size: 0.9rem;
+            padding: 0.5em 1em;
+            font-weight: 600;
+            border-radius: 30px;
         }
 
-        .btn-danger:hover {
-            background-color: #8b0000;
+        .badge-start {
+            background: #e3f2fd;
+            color: #1976d2;
         }
 
-        .btn-success:hover {
-            background-color: #1a7f3c;
+        .badge-end {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .level-badge {
+            background: #ede7f6;
+            color: #5e35b1;
+            padding: .4em .8em;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-action {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.2rem;
+            transition: all .2s ease;
+        }
+
+        .btn-edit {
+            background: #bbdefb;
+            color: #0d47a1;
+        }
+
+        .btn-delete {
+            background: #ffcdd2;
+            color: #b71c1c;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-success{
+            background-color: #16A34A;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .table-toolbar input {
+            font-size: 1rem;
+            padding: .6em .8em;
         }
 
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(8px);
             }
 
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .table-row-animation {
+            animation: fadeIn .5s ease both;
         }
     </style>
 
@@ -73,12 +173,11 @@
             </ul>
         </div>
     @endif
+<h4 class="page-title">قائمة التسجيلات</h4>
 
     <div class="container card-container animate__animated animate__fadeIn">
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="fw-bold text-muted">قائمة التسجيلات</h4>
-            <a href="{{ route('supervisor.enrollments.create') }}" class="btn btn-success" style="background-color: #3b823b">تسجيل طالب جديد</a>
+       <div class="card-header py-3 d-flex justify-content-end align-items-center">
+            <a href="{{ route('supervisor.enrollments.create') }}" class="btn btn-success mb-3">تسجيل طالب جديد</a>
         </div>
 
         <div class="mb-3">
