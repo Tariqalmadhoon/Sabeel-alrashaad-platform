@@ -171,13 +171,13 @@
           <span class="d-none d-md-inline">{{ $studentUser->name }}</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown" style="max-width:92vw;">
-          <li><a class="dropdown-item" href="{{ route('student.profile') }}"><i class="fas fa-user-circle me-2"></i> الملف الشخصي</a></li>
-          <li><a class="dropdown-item" href="#"><i class="fas fa-gear me-2"></i> الإعدادات</a></li>
+          <li><a class="dropdown-item" href="{{ route('student.profile') }}"><img src="{{ asset('assets/icon/profile blak.png') }}" alt="profile icon" width="15" height="15" style="margin-left: 8px"> الملف الشخصي</a></li>
+          <li><a class="dropdown-item" href="#"><img src="{{ asset('assets/icon/settingsblack.png') }}" alt="settings icon" width="15" height="15" style="margin-left: 8px">الإعدادات</a></li>
           <li><hr class="dropdown-divider"></li>
           <li>
             <form action="{{ route('logout') }}" method="POST" class="m-0">
               @csrf
-              <button type="submit" class="dropdown-item"><i class="fas fa-sign-out-alt me-2"></i> تسجيل الخروج</button>
+              <button type="submit" class="dropdown-item"><img src="{{ asset('assets/icon/exit.png') }}" alt="exit icon" width="15" height="15" style="margin-left: 8px"> تسجيل الخروج</button>
             </form>
           </li>
         </ul>
