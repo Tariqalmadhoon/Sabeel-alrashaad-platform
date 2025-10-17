@@ -30,7 +30,7 @@
                 <div class="text-white-50 small mb-2">الحِفْظ</div>
                 <a class="nav-link {{ request()->routeIs('student.memorization.index') ? 'active' : '' }}"
                     href="{{route('student.memorization')}}">
-                    <i class="fa-solid fa-book-quran me-2"></i> محفوظاتي
+                    <img src="{{ asset('assets/icon/memorize.png') }}" alt="memorize icon">  محفوظاتي
                 </a>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.revision')}}">
                     <img src="{{ asset('assets/icon/review.png') }}" alt="review icon"> ديوان الحفاظ
@@ -41,7 +41,7 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : '' }}"
      href="{{ route('student.drills.index') }}">
-     <img src="{{ asset('assets/icon/online-learning.png') }}" alt="dorat icon" ><span>التمارين القصيرة</span>
+     <img src="{{ asset('assets/icon/list.png') }}" alt="dorat icon" ><span style="color: #D1D3E2;">التمارين القصيرة</span>
   </a>
 </li>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.remote-sessions.index')}}">

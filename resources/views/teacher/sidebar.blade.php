@@ -72,7 +72,7 @@
               <li>
                 <a class="nav-link small {{ request()->routeIs('teacher.attendance.index') || request()->routeIs('teacher.attendances.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.attendances.index') }}">
-                  <i class="far fa-circle me-2"></i> حضور اليوم
+                   حضور اليوم
                 </a>
               </li>
               {{-- <li>
@@ -100,19 +100,19 @@
               <li>
                 <a class="nav-link small {{ request()->routeIs('teacher.memorization.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.memorization.index') }}">
-                  <i class="far fa-circle me-2"></i> سجل التسميع
+                   سجل التسميع
                 </a>
               </li>
               <li>
                 <a class="nav-link small {{ request()->routeIs('teacher.memorization.create') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.memorization.create') }}">
-                  <i class="far fa-plus-square me-2"></i> إضافة تسميع
+                  إضافة تسميع
                 </a>
               </li>
               <li>
                 <a class="nav-link small {{ request()->routeIs('teacher.revisions.index') ? 'active' : 'text-white' }}"
                    href="{{ route('teacher.revisions.index') }}">
-                  <i class="fas fa-repeat me-2"></i> ديوان الحفاظ والمراجعة
+                   ديوان الحفاظ والمراجعة
                 </a>
               </li>
             </ul>
@@ -123,7 +123,7 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.drills.index') }}">
-   <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span>التمارين القصيرة</span>
+   <img src="{{ asset('assets/icon/list.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px" ><span style="color: #D1D3E2;">التمارين القصيرة</span>
   </a>
 </li>
 

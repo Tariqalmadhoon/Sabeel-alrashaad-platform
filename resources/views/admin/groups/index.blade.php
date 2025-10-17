@@ -84,9 +84,7 @@
                                     <td>{{ \Carbon\Carbon::parse($group->updated_at)->diffForHumans() }}</td>
 
                                     <td class="text-nowrap">
-                                        <a href="{{ route('admin.groups.edit', $group->id) }}" class="btn btn-sm btn-outline-primary">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
+                                        
 
                                         <button type="button"
                                                 class="btn btn-sm btn-outline-danger"
@@ -95,6 +93,9 @@
                                                 title="حذف">
                                             <i class="bi bi-trash"></i>
                                         </button>
+                                        <a href="{{ route('admin.groups.edit', $group->id) }}" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
                                     </td>
                                 </tr>
 

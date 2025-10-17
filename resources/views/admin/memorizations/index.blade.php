@@ -86,11 +86,12 @@
                                     <td>{{ $memorization->date }}</td>
                                     <td>{{ \Carbon\Carbon::parse($memorization->created_at)->format('Y-m-d H:i') }}</td>
                                     <td>
-                                        <a href="{{ route('admin.memorizations.edit', $memorization->id) }}"
-                                            class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
+                                        
                                         <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
                                             data-target="#delete{{ $memorization->id }}" title="حذف"><i
                                                 class="bi bi-trash"></i></button>
+                                                <a href="{{ route('admin.memorizations.edit', $memorization->id) }}"
+                                            class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
 
                                     </td>
                                 </tr>

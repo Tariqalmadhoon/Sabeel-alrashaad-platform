@@ -106,13 +106,13 @@
                                     <td>{{ \Carbon\Carbon::parse($center->created_at)->format('Y-m-d H:i') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($center->updated_at)->diffForHumans() }}</td>
                                     <td>
-                                        <a href="{{ route('admin.centers.edit', $center->id) }}"
-                                            class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
+                                        
 
                                         <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
                                             data-target="#delete{{ $center->id }}" title="حذف"><i
                                                 class="bi bi-trash"></i></button>
-
+                                             <a href="{{ route('admin.centers.edit', $center->id) }}"
+                                            class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i></a>
                                     </td>
                                 </tr>
                                 <!-- delete_modal_Center -->
