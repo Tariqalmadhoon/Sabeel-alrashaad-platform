@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers\Front;
 
-use App\Http\Controllers\Controller;
+use App\Models\News;
+use App\Models\User;
+use App\Models\Center;
 use Illuminate\Http\Request;
 use App\Models\FeaturedNomination;
-use App\Models\News;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Cache;
+
 
 class FrontController extends Controller
 {
@@ -21,7 +25,15 @@ class FrontController extends Controller
     $news = News::all();
 
 
-        return view('front.index' , compact('studentsF' ,'news'));
+          $stats = Cache::remember('landing.stats', 300, function () {
+            return [
+                'students' => User::where('role', 'student')->count(),
+                'teachers' => User::where('role', 'teacher')->count(),
+                'centers'  => Center::count(),
+            ];
+        });
+
+        return view('front.index' , compact('studentsF' ,'news' ,'stats'));
 
 
     }

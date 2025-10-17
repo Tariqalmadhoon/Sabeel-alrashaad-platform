@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Center extends Model
 {
+        use HasFactory;
     protected $fillable = [
         'name', 'location', 'description', 'contact_phone', 'contact_email',
         'opening_time', 'closing_time' , 'supervisor_id' ,'user_id'

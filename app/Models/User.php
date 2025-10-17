@@ -6,13 +6,15 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\{BelongsToMany, HasMany};
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 
 
 // class User extends Authenticatable implements MustVerifyEmail
 class User extends Authenticatable
 
 {
-    use Notifiable;
+    use HasFactory,Notifiable;
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'phone', 'birth_date', 'address', 'gender' ,'center_id' ,'identity_number'
