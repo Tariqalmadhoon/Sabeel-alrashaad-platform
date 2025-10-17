@@ -189,11 +189,48 @@
        <div id="tsGrid" class="ts-grid" aria-live="polite">
   @forelse ($studentsF as $nomination)
     @if ($nomination->status !== 'published') @continue @endif
-
+{{-- ID: {{ $nomination->student?->id }} / Class: {{ get_class($nomination->student) }}
+IMG path: {{ $nomination->student?->profileImage?->path }} --}}
     <article class="ts-card" data-tags="hifz attendance" data-score="96" data-rank="1">
       <div class="ribbon">#1</div>
       <div class="ts-media">
-        <img src="{{ asset('front/img/1.jpg') }}" alt="صورة الطالب" loading="lazy" />
+@php
+
+    $user    = $nomination->student ?? null;
+    $imgPath = $user?->profileImage?->path;   // النص اللي ظهر في الديباغ
+    $src     = null;
+
+    if ($imgPath) {
+        // 1) لو الصورة مرفوعة على disk=public (الأكثر شيوعاً)
+        if (Storage::disk('public')->exists($imgPath)) {
+            // Storage::url سيُرجع /storage/<path> — المتصفح سيحوّل العربي/المسافات تلقائياً
+            $src = Storage::url($imgPath);
+        }
+        // 2) لو أنت فعلاً تحفظها تحت public/images
+        elseif (file_exists(public_path('images/' . $imgPath))) {
+            // نرَمّز الاسم لأن فيه مسافات/عربي
+            $src = asset('images/' . rawurlencode($imgPath));
+        }
+        // 3) لو الملف موجود مباشرةً تحت public بدون مجلد images
+        elseif (file_exists(public_path($imgPath))) {
+            $src = asset(rawurlencode($imgPath));
+        }
+    }
+
+    // 4) بديل في حال لم نجد الملف فعلاً
+    if (!$src) {
+        $name = $user?->name ?? 'Student';
+        $src  = 'https://ui-avatars.com/api/?background=random&name=' . urlencode($name);
+    }
+@endphp
+
+<img class="profile-image" src="{{ $src }}" alt="صورة {{ $user?->name ?? 'الطالب' }}" loading="lazy">
+
+
+<img title="انقر لعرض الصورة" class="profile-image" id="prevImg2" src="{{ $src }}" alt="">
+
+
+
         <span class="badge badge-gold"><i class="fas fa-star"></i></span>
       </div>
       <div class="ts-body">
@@ -222,42 +259,41 @@
     </section>
 
 
+<!-- ===== Stats (Enhanced) ===== -->
+<section class="stats-section">
+  <div class="container reveal">
+    <h2 class="section-title stats-h">الإحصائيات</h2>
 
-    <!-- ===== Stats (Enhanced) ===== -->
-    <section class="stats-section">
-      <div class="container reveal">
-        <h2 class="section-title  stats-h">الإحصائيات</h2>
-
-        <div class="stats-grid">
-          <!-- 1 -->
-          <article class="stat-box card-tilt" aria-label="عدد الطلاب">
-            <div class="stat-inner">
-              <span class="spark"></span>
-              <p class="title">الطلاب</p>
-              <p class="count" data-target="100">+0</p>
-            </div>
-          </article>
-
-          <!-- 2 -->
-          <article class="stat-box card-tilt" aria-label="عدد المعلمين">
-            <div class="stat-inner">
-              <span class="spark"></span>
-              <p class="title">المعلمون</p>
-              <p class="count" data-target="100">+0</p>
-            </div>
-          </article>
-
-          <!-- 3 -->
-          <article class="stat-box card-tilt" aria-label="عدد المراكز">
-            <div class="stat-inner">
-              <span class="spark"></span>
-              <p class="title">المراكز</p>
-              <p class="count" data-target="100">+0</p>
-            </div>
-          </article>
+    <div class="stats-grid">
+      <!-- الطلاب -->
+      <article class="stat-box card-tilt" aria-label="عدد الطلاب">
+        <div class="stat-inner">
+          <span class="spark"></span>
+          <p class="title">الطلاب</p>
+          <p class="count" data-target="{{ $stats['students'] }}">+0</p>
         </div>
-      </div>
-    </section>
+      </article>
+
+      <!-- المعلمون -->
+      <article class="stat-box card-tilt" aria-label="عدد المعلمين">
+        <div class="stat-inner">
+          <span class="spark"></span>
+          <p class="title">المعلمون</p>
+          <p class="count" data-target="{{ $stats['teachers'] }}">+0</p>
+        </div>
+      </article>
+
+      <!-- المراكز -->
+      <article class="stat-box card-tilt" aria-label="عدد المراكز">
+        <div class="stat-inner">
+          <span class="spark"></span>
+          <p class="title">المراكز</p>
+          <p class="count" data-target="{{ $stats['centers'] }}">+0</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ===== News ===== -->
 <section id="news" class="news">
@@ -331,4 +367,8 @@
 </section>
 
   </main>
+
+
+
 @endsection
+

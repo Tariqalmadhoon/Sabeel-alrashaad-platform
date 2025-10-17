@@ -12,7 +12,7 @@ class RevisionsController extends Controller
      */
     public function index()
     {
-        //
+        return  view('supervisor.revisions.index');
     }
 
     /**
@@ -20,7 +20,8 @@ class RevisionsController extends Controller
      */
     public function create()
     {
-        //
+      return  view('supervisor.revisions.create');
+
     }
 
     /**

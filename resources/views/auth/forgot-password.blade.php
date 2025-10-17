@@ -31,10 +31,10 @@
             }
         }
 
-        
+
         @keyframes zoomOut {
             0% {
-                transform: scale(1.1); 
+                transform: scale(1.1);
                 opacity: 0.8;
             }
             100% {
@@ -54,8 +54,8 @@
             overflow: hidden;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
             opacity: 0;
-            transform: scale(0.98); 
-            animation: fadeIn 0.8s ease-in-out forwards; 
+            transform: scale(0.98);
+            animation: fadeIn 0.8s ease-in-out forwards;
         }
 
         .modal-left {
@@ -66,8 +66,8 @@
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             opacity: 0;
-            animation: fadeIn 0.8s ease-in-out forwards; 
-            animation-delay: 0.2s; 
+            animation: fadeIn 0.8s ease-in-out forwards;
+            animation-delay: 0.2s;
         }
 
         .modal-right {
@@ -75,9 +75,9 @@
             overflow: hidden;
             margin-right: 15px;
             margin-left: 15px;
-            opacity: 0; 
-            animation: fadeIn 0.8s ease-in-out forwards; 
-            animation-delay: 0.4s; 
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+            animation-delay: 0.4s;
         }
 
         .modal-right img {
@@ -86,7 +86,7 @@
             object-fit: contain;
             transform: scale(1.1);
             transition: transform 1.2s ease-in-out;
-            animation: zoomOut 1.2s ease-in-out forwards; 
+            animation: zoomOut 1.2s ease-in-out forwards;
             animation-delay: 0.6s;
         }
 
@@ -98,7 +98,7 @@
             font-family: cairo;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 0.8s; 
+            animation-delay: 0.8s;
         }
 
         .modal-desc {
@@ -109,7 +109,7 @@
             font-style: SemiBold;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 0.9s; 
+            animation-delay: 0.9s;
         }
 
         .input-block {
@@ -125,7 +125,7 @@
             transition: 0.3s;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 1s; 
+            animation-delay: 1s;
         }
 
         .input-block .input-label {
@@ -176,7 +176,7 @@
             font-size: 16px;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 1.1s; 
+            animation-delay: 1.1s;
         }
 
         .input-button:hover {
@@ -190,7 +190,7 @@
             margin-bottom: 10px;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 1.2s; 
+            animation-delay: 1.2s;
         }
 
         .error {
@@ -199,7 +199,7 @@
             margin-bottom: 10px;
             opacity: 0;
             animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 1.2s; 
+            animation-delay: 1.2s;
         }
 
         @media (max-width: 768px) {
@@ -224,19 +224,28 @@
                     <div class="feedback">{{ session('status') }}</div>
                 @endif
 
-                <form method="POST" action="{{ route('password.email') }}">
-                    @csrf
-                    
-                    <div class="input-block">
-                        <label for="name" class="input-label">Email</label>
-                        <input type="email" name="name" id="name" value="{{ old('name') }}" placeholder="Email" required>
-                    </div>
-                    @error('email')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
+          <form method="POST" action="{{ route('password.email') }}">
+    @csrf
 
-                    <button type="submit" class="input-button">Send Password Reset Link</button>
-                </form>
+    <div class="input-block">
+        <label for="email" class="input-label">Email</label>
+        <input
+            type="email"
+            name="email"
+            id="email"
+            value="{{ old('email') }}"
+            placeholder="Email"
+            required
+        >
+    </div>
+
+    @error('email')
+        <div class="error">{{ $message }}</div>
+    @enderror
+
+    <button type="submit" class="input-button">Send Password Reset Link</button>
+</form>
+
             </div>
             <div class="modal-right">
                 <img src="{{asset('assets/img/undraw_two-factor-authentication_8tds.svg')}}" alt="Two-factor authentication illustration">
