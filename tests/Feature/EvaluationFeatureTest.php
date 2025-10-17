@@ -12,10 +12,8 @@ class EvaluationFeatureTest extends TestCase
 
     /** @test */
 
-
    public function teacher_can_store_evaluation()
 {
-        $this->withoutExceptionHandling();
     $teacher = \App\Models\User::factory()->create(['role' => 'teacher']);
     $student = \App\Models\User::factory()->create(['role' => 'student']);
 
@@ -34,16 +32,14 @@ class EvaluationFeatureTest extends TestCase
 
     $response = $this->post(route('teacher.evaluations.store'), $payload);
 
-    // تشخيص مؤقت: فعّله عند الحاجة فقط
-    // $response->dumpSession();
-    // $response->dump();
+
 
     $response->assertSessionHasNoErrors();
     $response->assertStatus(302);
 
     $this->assertDatabaseHas('evaluations', [
         'student_id'   => $student->id,
-        'teacher_id'   => $teacher->id, // يتوقع أن الكنترولر عبه من auth()
+        'teacher_id'   => $teacher->id,
         'type'         => 'daily',
         'tajweed'      => 95,
         'memorization' => 97,
@@ -69,7 +65,6 @@ public function evaluation_requires_mandatory_fields()
         'revision',
         'attendance',
         'date',
-        // أحذف/أضف حسب فاليديشنك الفعلي
     ]);
 }
 }

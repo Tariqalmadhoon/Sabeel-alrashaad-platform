@@ -47,6 +47,9 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_student'
 
 
 
+
+
+
         Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
         Route::put('/profile', [ProfileController::class, 'profile_data'])->name('profile_data');
         Route::post('/check-password', [ProfileController::class, 'check_password'])->name('check_password');
