@@ -67,7 +67,7 @@
             </div>
         </div>
 
-        <button class="btn btn-primary mt-3">حفظ الإعدادات</button>
+        <button class="btn btn-sussues mt-3">حفظ الإعدادات</button>
     </form>
 </div>
 @endsection

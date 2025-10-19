@@ -62,10 +62,11 @@
                             <td>{{ $revision->date }}</td>
                             <td>{{ \Carbon\Carbon::parse($revision->created_at)->format('Y-m-d H:i') }}</td>
                             <td>
-                                <a href="{{ route('admin.revisions.edit', $revision->id) }}" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil"></i></a>
+                                
                                  <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
                                             data-target="#delete{{ $revision->id }}" title="حذف"><i
                                                 class="bi bi-trash"></i></button>
+                                 <a href="{{ route('admin.revisions.edit', $revision->id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i></a>
                                 <form action="{{ route('admin.revisions.destroy', $revision->id) }}" method="POST" style="display:inline;">
                                     @csrf
                                     @method('DELETE')

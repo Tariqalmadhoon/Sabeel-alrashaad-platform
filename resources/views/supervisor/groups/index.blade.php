@@ -218,11 +218,12 @@
                                     <td>{{ \Carbon\Carbon::parse($group->updated_at)->diffForHumans() }}</td>
                                     <td>
                                         <div class="action-btns">
-                                            <a href="{{ route('supervisor.groups.edit', $group->id) }}"
-                                                class="btn-action btn-edit"><i class="bi bi-pencil"></i></a>
+                                            
                                             <button type="button" class="btn-action btn-delete" data-bs-toggle="modal"
                                                 data-bs-target="#delete{{ $group->id }}"><i
                                                     class="bi bi-trash"></i></button>
+                                            <a href="{{ route('supervisor.groups.edit', $group->id) }}"
+                                                class="btn-action btn-edit"><i class="bi bi-pencil"></i></a>
                                         </div>
                                     </td>
                                 </tr>
