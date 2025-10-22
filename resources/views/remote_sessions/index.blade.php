@@ -1,11 +1,105 @@
 @extends('teacher.master')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>حصص أونلاين</h4>
-        <a href="{{ route('teacher.remote-sessions.create') }}" class="btn btn-success" style="background-color: #16A34A;">إضافة حصة جديدة</a>
+<style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5fef5;
+        }
+
+        /* Table Hover Effect */
+        .table-hover tbody tr:hover {
+            background-color: #f1f8e9 !important;
+            transform: translateX(3px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Badge Styles */
+        .badge {
+            font-size: 0.8rem;
+            padding: 0.35em 0.65em;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        /* Card Styling */
+        .card {
+            box-shadow: 0 4px 12px rgba(34, 180, 41, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Header Style for Card */
+        .card-header {
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            color: white;
+            border-bottom: none;
+
+        }
+
+        /* Button Hover Effect */
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2);
+            transition: 0.3s;
+        }
+
+        /* Table Header and Row Styling */
+        .table thead tr {
+            background: linear-gradient(to right, #e8f5e9, #c8e6c9);
+            transition: 0.3s;
+        }
+
+
+
+        .table th,
+        .table td {
+            border: none;
+            color: #1b5e20;
+        }
+
+        .table td {
+            color: #424242;
+        }
+
+        .table th {
+            color: #1b5e20;
+        }
+
+        /* Success Message Styling */
+        .alert-success {
+            background-color: #e8f5e9;
+            border-color: #c8e6c9;
+            color: #2e7d32;
+        }
+
+
+        /* Responsive Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        /* Search Input Style */
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            background-color: #ffffff;
+        }
+    </style>
+<div class="container py-4">
+            <div class="card shadow-sm">
+   <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0" style="color: #ffffff">حصص أونلاين</h4>
+        <a href="{{ route('teacher.remote-sessions.create') }}" class="btn btn-light btn-sm">
+            <i class="fas fa-plus-circle mr-1"></i>إضافة حصة جديدة</a>
 
     </div>
+    <div class="card-body">
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -76,6 +170,7 @@
                     </div>
                 </div>
             @endforeach
+            </div>
         </tbody>
         {{ $sessions->links() }}
 

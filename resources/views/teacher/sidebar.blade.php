@@ -132,7 +132,7 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('teacher.drills.*') ? 'active' : 'text-white' }}"
      href="{{ route('teacher.reports.index') }}">
-   <img src="{{ asset('assets/icon/chart5555.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span> التقارير</span>
+   <img src="{{ asset('assets/icon/file.png') }}" alt="Notifications icon" width="30" height="30" style="margin-left: 8px"><span> التقارير</span>
   </a>
 </li>
 
@@ -184,7 +184,7 @@
     .nav-item span{
         color: rgb(255, 255, 255);
     }
-  .sidebar .nav-link.active { background: rgba(255, 0, 0, 0.08); color: #fff !important; border-radius: .5rem; }
+  .sidebar .nav-link.active { color: #fff !important; border-radius: .5rem; }
   .sidebar .nav-link:hover { color: #fff !important; }
   .sidebar .nav-link .badge { font-size: .7rem; }
 

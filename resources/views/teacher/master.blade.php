@@ -87,6 +87,9 @@
             scrollbar-width: thin;
             /* فايرفوكس */
         }
+        .btn-success {
+  background-color: #16A34A !important;
+}
 
         /* لو بتستخدم وضع مطوي */
         .sidebar-collapsed {
