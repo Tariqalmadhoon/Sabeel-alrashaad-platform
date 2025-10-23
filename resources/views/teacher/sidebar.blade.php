@@ -28,7 +28,29 @@
     <nav class="flex-grow-1 py-3">
       <ul class="nav flex-column">
 
+
         {{-- Dashboard --}}
+
+
+
+
+
+
+        <li class="nav-item">
+          <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white' }}"
+             href="{{ route('teacher.channel_requests.create') }}">
+        <img src="{{ asset('assets/icon/system.png') }}" alt="site icon">
+          <span>طلب القناة</span>
+          </a>
+        </li>
+
+
+
+
+
+
+
+
         <li class="nav-item">
           <a class="nav-link text-white d-flex align-items-center {{ request()->routeIs('teacher.dashboard') ? 'active' : 'text-white' }}"
              href="{{ route('teacher.dashboard') }}">

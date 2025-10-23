@@ -31,5 +31,7 @@ return [
     'out'              => 'تسجيل الخروح',
     'channels' => 'ادارة القنوات',
     'channel_list'     => 'قائمة القنوات ',
+    'channel_list_requests'     => ' الطلبات  ',
+
 
 ];

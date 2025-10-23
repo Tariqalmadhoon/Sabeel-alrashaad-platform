@@ -189,6 +189,11 @@ public function update(Request $request, $id)
 }
 
 
+public function destroy(){
+
+}
+
+
      function st_profile($id) {
         $teacher=Auth::user();
          $student =User::where('role','student')->findOrFail($id);

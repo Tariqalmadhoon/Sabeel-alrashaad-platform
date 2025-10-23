@@ -10,27 +10,39 @@
             background: linear-gradient(to right, #d1ecf1, #bee5eb);
             transition: background 0.3s ease-in-out;
         }
+
         .table th {
             background-color: #169e51 !important;
-            color: #fff;
-            border-radius: 5px;
+            color: white;
+            border-radius: 5px
         }
+
         .badge-time {
             font-size: 0.85rem;
             padding: 0.4em 0.6em;
         }
-        .table td, .table th { vertical-align: middle !important; }
+
+        .table td,
+        .table th {
+            vertical-align: middle !important;
+        }
+
         @media (max-width: 768px) {
-            .sidebar .nav-item .collapse { right: 111px; }
+            .sidebar .nav-item .collapse {
+                right: 111px;
+            }
         }
     </style>
 
     @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show text-center mt-3" role="alert">
             {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
         </div>
     @endif
+
 
     <div class="container-fluid">
         <h1 class="h3 mb-4 text text-center fw-bold">قائمة المجموعات</h1>
@@ -45,7 +57,6 @@
                         <i class="bi bi-file-earmark-excel"></i> تصدير Excel
                     </a>
                 </div>
-
                 <div class="table-responsive">
                     <table id="datatable" class="table table-bordered table-striped table-hover m-0 text-center">
                         <thead>
@@ -53,7 +64,8 @@
                                 <th>#</th>
                                 <th>اسم المجموعة</th>
                                 <th>المركز</th>
-                                <th>مشرف المركز</th>
+                                <th>مشرف المركز  </th>
+
                                 <th>المعلم</th>
                                 <th>المستوى</th>
                                 <th>وقت البدء</th>
@@ -64,18 +76,14 @@
                                 <th>إجراءات</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             @foreach ($groups as $group)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td class="fw-bold text-green">{{ $group->name }}</td>
-
-                                    {{-- null-safe + fallback texts --}}
-                                    <td>{{ $group->center?->name ?? 'بدون مركز' }}</td>
-                                    <td>{{ $group->center?->supervisor?->name ?? 'بدون مشرف' }}</td>
-                                    <td>{{ $group->teacher?->name ?? 'بدون معلم' }}</td>
-
+                                    <td>{{ $group->center->name }}</td>
+                                    <td>{{$group->center->supervisor->name}}</td>
+                                    <td>{{ $group->teacher->name }}</td>
                                     <td>{{ $group->level }}</td>
                                     <td><span class="badge bg-success text-white">{{ $group->start_time }}</span></td>
                                     <td><span class="badge bg-danger text-white">{{ $group->end_time }}</span></td>
@@ -98,33 +106,38 @@
                                         </a>
                                     </td>
                                 </tr>
-
-                                <!-- Delete Modal (Bootstrap 5) -->
-                                <div class="modal fade" id="delete{{ $group->id }}" tabindex="-1"
-                                     aria-labelledby="deleteLabel{{ $group->id }}" aria-hidden="true">
-                                    <div class="modal-dialog">
+                                <!-- delete_modal_group -->
+                                <div class="modal fade" id="delete{{ $group->id }}" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h6 class="modal-title" id="deleteLabel{{ $group->id }}">حذف المجموعة</h6>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close" style="position: absolute; left: 10px;">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                                <h6 class="modal-title">حذف المجموعة</h6>
                                             </div>
-
-                                            <form action="{{ route('admin.groups.destroy', $group->id) }}" method="post">
-                                                @csrf
-                                                @method('DELETE')
-                                                <div class="modal-body">
-                                                    <p>هل انت متأكد من عملية الحذف؟</p>
-                                                    <input class="form-control" type="text" value="{{ $group->name }}" readonly>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-                                                    <button type="submit" class="btn btn-danger">تأكيد</button>
-                                                </div>
-                                            </form>
+                                            <div class="modal-body">
+                                                <form action="{{ route('admin.groups.destroy', $group->id) }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <div class="modal-body">
+                                                        <p>هل انت متاكد من عملية الحذف ؟</p><br>
+                                                        <input class="form-control" type="text"
+                                                            value="{{ $group->name }}" readonly>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">الغاء</button>
+                                                        <button type="submit" class="btn btn-danger">تاكيد</button>
+                                                    </div>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <!-- /Delete Modal -->
                             @endforeach
                         </tbody>
                     </table>
@@ -133,6 +146,6 @@
         </div>
     </div>
 
-    {{-- Bootstrap 5 bundle (مطلوب للمودالات) --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 @endsection
+

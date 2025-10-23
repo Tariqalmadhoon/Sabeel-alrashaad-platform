@@ -16,7 +16,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <!-- Theme -->
-    <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet"> --}}
+<link href="{{ asset('assets/css/sb-admin-2.css') }}?v={{ filemtime(public_path('assets/css/sb-admin-2.css')) }}" rel="stylesheet">
 
     <!-- DataTables CSS -->
     <link href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" rel="stylesheet">
@@ -306,8 +307,12 @@ table tbody tr:hover {
                     <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('admin.channel.index') }}">{{ __('admin.channel_list') }}</a>
+
+                               <a class="collapse-item"
+                            href="{{ route('admin.channel_requests.index') }}">{{ __('admin.channel_list_requests') }}</a>
                     </div>
                 </div>
+
             </li>
 
 

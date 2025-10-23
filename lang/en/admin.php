@@ -31,6 +31,8 @@ return [
     'out'              => 'Log Out',
     'channels' => 'channels_management',
     'channel_list'     => 'channel List',
+        'channel_list_requests'     => ' requests  ',
+
 
 
 

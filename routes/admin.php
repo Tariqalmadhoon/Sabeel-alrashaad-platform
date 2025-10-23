@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\AttendanceController;
 
 use App\Http\Controllers\Admin\EnrollmentController;
 
+use App\Http\Controllers\Admin\ChannelRequestApprovalController;
 
 use App\Http\Controllers\Admin\EvaluationController;
 use App\Http\Controllers\Teacher\RevisionController;
@@ -74,7 +75,19 @@ Route::get('reports/export/{format}', [\App\Http\Controllers\Admin\ReportsContro
 
 
 
+
+
         Route::resource('channel' , ChannelController::class);
+
+
+
+Route::get('channel-requests', [ChannelRequestApprovalController::class,'index'])->name('channel_requests.index');
+Route::get('channel-requests/{request}', [ChannelRequestApprovalController::class,'show'])->name('channel_requests.show');
+Route::post('channel-requests/{request}/approve', [ChannelRequestApprovalController::class,'approve'])->name('channel_requests.approve');
+Route::post('channel-requests/{request}/reject',  [ChannelRequestApprovalController::class,'reject'])->name('channel_requests.reject');
+
+
+
 
 
            Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])
@@ -147,6 +160,8 @@ Route::get('/chat/{conversation}', [ChatConv::class, 'show'])->name('chat.show')
 Route::post('/chat/{conversation}/messages', [ChatMsg::class, 'store'])->name('chat.messages.store');
 Route::post('/chat/{conversation}/read', [ChatMsg::class, 'markRead'])->name('chat.messages.read');
 });
+
+
 
 
 

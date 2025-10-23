@@ -9,7 +9,6 @@ use App\Models\Group;
 use Illuminate\Http\Request;
 use App\Models\User; // لجلب الإداريين
 use App\Models\Notification;
-
 use App\Events\UserNotificationPushed;
 
 
