@@ -90,15 +90,20 @@
                                     <td>{{ $group->days }}</td>
                                     <td>{{ \Carbon\Carbon::parse($group->created_at)->format('Y-m-d H:i') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($group->updated_at)->diffForHumans() }}</td>
-                                    <td>
-                                        <a href="{{ route('admin.groups.edit', $group->id) }}"
-                                            class="btn btn-sm btn-outline-primary">
+
+                                    <td class="text-nowrap">
+                                        
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#delete{{ $group->id }}"
+                                                title="حذف">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                        <a href="{{ route('admin.groups.edit', $group->id) }}" class="btn btn-sm btn-primary">
                                             <i class="bi bi-pencil"></i>
                                         </a>
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
-                                            data-target="#delete{{ $group->id }}" title="حذف">
-                                            <i class="bi bi-trash"></i></button>
-
                                     </td>
                                 </tr>
                                 <!-- delete_modal_group -->
