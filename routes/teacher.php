@@ -12,6 +12,9 @@ use App\Http\Controllers\Teacher\AttendanceController;
 use App\Http\Controllers\Teacher\EvaluationController;
 use App\Http\Controllers\Teacher\MemorizationController;
 
+        use App\Http\Controllers\Teacher\ChannelRequestController;
+
+
 
 
 use App\Http\Controllers\Chat\MessageController as ChatMsg;
@@ -95,6 +98,11 @@ Route::prefix(LaravelLocalization::setLocale())
             Route::post('/attempts/{attempt}/grade', [TeacherDrillAttempt::class, 'grade'])->name('attempts.grade');
         });
 
+
+
+
+Route::get('channel-requests/create', [ChannelRequestController::class,'create'])->name('channel_requests.create');
+Route::post('channel-requests', [ChannelRequestController::class,'store'])->name('channel_requests.store');
 
 
            Route::get('/reports',[ReportController::class,'index'])->name('reports.index');

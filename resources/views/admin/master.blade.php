@@ -38,13 +38,14 @@
             color: white;
         }
 
-        .btn-primary {
-            border: none;
+        .btn-sussues {
+            color:white;
             background-color: #16A34A;
         }
 
-        .btn-primary:hover {
-            background-color: #3caa35
+        .btn-sussues:hover {
+            color:white;
+            background-color: #277c23;
         }
 
         .topbar .dropdown-list .dropdown-header {
@@ -306,8 +307,12 @@ table tbody tr:hover {
                     <div class=" py-2 collapse-inner rounded">
                         <a class="collapse-item"
                             href="{{ route('admin.channel.index') }}">{{ __('admin.channel_list') }}</a>
+
+                               <a class="collapse-item"
+                            href="{{ route('admin.channel_requests.index') }}">{{ __('admin.channel_list_requests') }}</a>
                     </div>
                 </div>
+
             </li>
 
 

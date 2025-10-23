@@ -104,6 +104,8 @@
 
         }
 
+
+
     </style>
 
 
@@ -544,7 +546,7 @@
     </span>
   </a>
 
-  <div id="alertsMenu" class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+  <div style="right: -290px;" id="alertsMenu" class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
        aria-labelledby="alertsDropdown" style="min-width:22rem;">
     <h6 class="dropdown-header">Alerts Center</h6>
 

@@ -11,6 +11,9 @@
   .badge-approved{background:#d1e7dd;color:#0f5132}
   .badge-rejected{background:#f8d7da;color:#842029}
   .empty-state{padding:4rem 1rem;text-align:center;color:#6c757d}
+
+
+
 </style>
 @endpush
 
