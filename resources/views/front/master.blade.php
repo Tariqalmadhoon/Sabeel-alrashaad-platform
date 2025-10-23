@@ -133,11 +133,55 @@
                 <h3>كن جزءًا من رؤيتنا</h3>
                 <p>نسعى لتقديم أفضل الخدمات التعليمية والتواصل الفعّال مع عملائنا الكرام.</p>
                 <div class="social-icons">
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <!-- داخل .social-icons -->
+                    <a href="#" aria-label="WhatsApp" data-open-wa>
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
                     <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 </div>
             </div>
+
+
+            <!-- ===== WhatsApp Dialog (Vanilla, بدون Bootstrap) ===== -->
+            <dialog id="whatsappDialog" class="wa-modal" dir="rtl" aria-labelledby="waTitle">
+                <div class="wa-card">
+                    <div class="wa-header">
+                        <h3 id="waTitle">تواصل عبر واتساب</h3>
+                        <button class="wa-close" aria-label="إغلاق" data-wa-close>&times;</button>
+                    </div>
+
+                    <div class="wa-body">
+                        <!-- اختيارات القنوات -->
+                        <div class="wa-tabs" role="tablist" aria-label="قنوات التواصل">
+                            <button class="wa-tab is-active" id="btn-support" data-channel="support" role="tab"
+                                aria-selected="true">
+                                <i class="fa-solid fa-headset"></i> الدعم الفني
+                            </button>
+                            <button class="wa-tab" id="btn-inquiries" data-channel="inquiries" role="tab"
+                                aria-selected="false">
+                                <i class="fa-regular fa-circle-question"></i> الاستفسارات
+                            </button>
+                        </div>
+
+                        <!-- QR -->
+                        <div class="wa-qr-wrap">
+                            <div id="qrContainer" class="wa-qr"></div>
+                            <div class="wa-hint" id="selectedNumberHint"></div>
+                        </div>
+
+                        <!-- الأزرار -->
+                        <div class="wa-actions">
+                            <a id="openWhatsappBtn" href="#" target="_blank" class="wa-btn wa-btn-primary">
+                                فتح واتساب الآن
+                            </a>
+                            <button id="copyNumberBtn" class="wa-btn wa-btn-outline">نسخ الرقم</button>
+                        </div>
+                    </div>
+                </div>
+            </dialog>
+            <div id="waOverlay" class="wa-overlay" hidden></div>
+
 
             <div class="footer-links">
                 <h4>روابط سريعة</h4>
@@ -164,6 +208,143 @@
     <!-- Scripts -->
 
     <script src="{{ asset('front/assets/js/main.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+
+
+
+    <script>
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-wa]');
+            if (trigger) {
+                e.preventDefault();
+                document.getElementById('whatsappDialog').showModal();
+            }
+        });
+    </script>
+
+<script>
+  // ===== بيانات التواصل (كما هي) =====
+  const CONTACTS = {
+    support: { label: "الدعم الفني", number: "+970599000111", defaultMsg: "مرحبًا، أحتاج مساعدة فنية بخصوص النظام." },
+    inquiries: { label: "الاستفسارات", number: "+970597000222", defaultMsg: "مرحبًا، لدي استفسار عام حول الخدمات." }
+  };
+
+  // ===== عناصر DOM =====
+  const dlg = document.getElementById('whatsappDialog');
+  const overlay = document.getElementById('waOverlay');
+  const btnSupport = document.getElementById('btn-support');
+  const btnInquiries = document.getElementById('btn-inquiries');
+  const qrContainer = document.getElementById('qrContainer');
+  const openWhatsappBtn = document.getElementById('openWhatsappBtn');
+  const copyNumberBtn = document.getElementById('copyNumberBtn');
+  const selectedNumberHint = document.getElementById('selectedNumberHint');
+
+  let currentChannel = 'support';
+  let qr;
+
+  // ===== Utils =====
+  const onlyDigitsPlus = (n) => n.replace(/[^\d+]/g, '').replace(/\s+/g,'');
+  const makeWaLink = (number, msg) => {
+    const digits = onlyDigitsPlus(number).replace('+','');
+    const text = encodeURIComponent(msg||'');
+    return `https://wa.me/${digits}${text ? `?text=${text}` : ''}`;
+  };
+
+  function renderQR(link) {
+    qrContainer.innerHTML = '';
+    // pop-in لمسة لطيفة
+    qrContainer.classList.remove('pop-in');
+    void qrContainer.offsetWidth; // reflow لإعادة تشغيل الأنميشن
+    qr = new QRCode(qrContainer, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+    qrContainer.classList.add('pop-in');
+  }
+
+  function setActiveChannel(key) {
+    currentChannel = key;
+    const { label, number, defaultMsg } = CONTACTS[key];
+    const wa = makeWaLink(number, defaultMsg);
+
+    btnSupport.classList.toggle('is-active', key==='support');
+    btnSupport.setAttribute('aria-selected', key==='support');
+    btnInquiries.classList.toggle('is-active', key==='inquiries');
+    btnInquiries.setAttribute('aria-selected', key==='inquiries');
+
+    renderQR(wa);
+    openWhatsappBtn.href = wa;
+    selectedNumberHint.textContent = `${label} — ${number}`;
+  }
+
+  // ===== فتح/إغلاق بانسيابية =====
+  function openWA() {
+    if (typeof dlg.showModal === 'function') {
+      dlg.showModal();
+    } else {
+      // fallback قديم
+      dlg.setAttribute('open','');
+    }
+    overlay.hidden = false;
+    requestAnimationFrame(() => {
+      overlay.classList.add('is-visible');
+      dlg.classList.add('is-open');
+    });
+    setActiveChannel('support');
+  }
+
+  function closeWA() {
+    // شغّل أنميشن الخروج
+    dlg.classList.add('is-closing');
+    overlay.classList.remove('is-visible');
+
+    const onDone = () => {
+      dlg.classList.remove('is-open','is-closing');
+      overlay.hidden = true;
+      dlg.close?.(); // لو مدعوم
+      dlg.removeEventListener('transitionend', onDone);
+    };
+    // انتظر انتقال .wa-card داخل المودال
+    const card = dlg.querySelector('.wa-card');
+    if (card) {
+      card.addEventListener('transitionend', onDone, { once:true });
+    } else {
+      // احتياط
+      setTimeout(onDone, 280);
+    }
+  }
+
+  // ===== ربط الأحداث =====
+  // أي زر يحمل data-open-wa يفتح الحوار
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-wa]');
+    if (trigger) { e.preventDefault(); openWA(); }
+  });
+
+  // زر الإغلاق داخل الهيدر
+  document.querySelector('[data-wa-close]')?.addEventListener('click', closeWA);
+
+  // إغلاق بالنقر على الغطاء
+  overlay.addEventListener('click', closeWA);
+
+  // Esc لإغلاق
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeWA(); });
+
+  btnSupport.addEventListener('click', () => setActiveChannel('support'));
+  btnInquiries.addEventListener('click', () => setActiveChannel('inquiries'));
+
+  copyNumberBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACTS[currentChannel].number);
+      copyNumberBtn.textContent = 'تم نسخ الرقم ✓';
+      setTimeout(() => (copyNumberBtn.textContent = 'نسخ الرقم'), 1400);
+    } catch {
+      alert('تعذّر النسخ تلقائيًا. انسخ الرقم من السطر أسفل QR.');
+    }
+  });
+
+  // تهيئة أولية
+  setActiveChannel('support');
+</script>
+
     <script>
         (() => {
             // ===== Config =====

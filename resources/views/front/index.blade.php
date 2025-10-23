@@ -3,6 +3,86 @@
 @section('content')
 
 
+
+<style>
+  /* ===== Scoped styles للمودال فقط ===== */
+  .wa-modal::backdrop { background: rgba(0,0,0,.35); }
+  .wa-modal { border: none; padding: 0; width: min(92vw, 520px); border-radius: 16px; }
+  .wa-card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.12); }
+  .wa-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px;
+               background: linear-gradient(135deg,#e9f8f0,#d7f5e6); }
+  .wa-header h3 { margin:0; font-weight:800; font-family:'Tajawal',sans-serif; }
+  .wa-close { border:0; background:transparent; font-size:28px; line-height:1; cursor:pointer; opacity:.6; }
+  .wa-close:hover{opacity:1}
+  .wa-body { padding: 18px; }
+  .wa-tabs { display:flex; gap:10px; margin-bottom:14px; }
+  .wa-tab { flex:1; border:1px solid #a7e3c6; background:#fff; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600; }
+  .wa-tab.is-active { background:#22c55e; color:#fff; border-color:#22c55e; }
+  .wa-qr-wrap { text-align:center; }
+  .wa-qr { width:220px; height:220px; margin:0 auto; border:1px dashed #e5e7eb; border-radius:12px; display:grid; place-items:center; }
+  .wa-hint { margin-top:8px; color:#6b7280; font-size:.9rem; }
+  .wa-actions { display:grid; gap:10px; margin-top:16px; }
+  .wa-btn { padding:10px 12px; border-radius:10px; border:1px solid transparent; cursor:pointer; text-align:center; font-weight:700; }
+  .wa-btn-primary { background:#16a34a; color:#fff; }
+  .wa-btn-outline { background:#fff; color:#374151; border-color:#d1d5db; }
+  .wa-btn-outline:hover { background:#f9fafb }
+
+
+
+
+  /* ===== Animations & Smoothness ===== */
+.wa-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.38);
+  opacity:0; transition:opacity .28s ease; pointer-events:none; z-index:9998;
+}
+.wa-overlay.is-visible{ opacity:1; pointer-events:auto; }
+
+.wa-modal{ border:none; padding:0; width:min(92vw,520px); border-radius:16px; }
+.wa-card{
+  background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.12);
+  transform: translateY(12px) scale(.98); opacity:0;
+  transition: transform .32s cubic-bezier(.22,.61,.36,1), opacity .32s ease;
+}
+.wa-modal.is-open .wa-card{
+  transform: translateY(0) scale(1); opacity:1;
+}
+.wa-modal.is-closing .wa-card{
+  transform: translateY(10px) scale(.985); opacity:0;
+}
+
+.wa-header{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px;
+  background:linear-gradient(135deg,#e9f8f0,#d7f5e6);
+}
+.wa-close{ border:0; background:transparent; font-size:28px; line-height:1; cursor:pointer; opacity:.6; transition:transform .18s ease, opacity .18s ease; }
+.wa-close:hover{ opacity:1; transform: rotate(90deg) }
+
+.wa-tabs{ display:flex; gap:10px; margin-bottom:14px; position:relative; }
+.wa-tab{ flex:1; border:1px solid #a7e3c6; background:#fff; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+  transition: background .2s ease, color .2s ease, transform .18s ease;
+}
+.wa-tab:hover{ transform: translateY(-1px) }
+.wa-tab.is-active{ background:#22c55e; color:#fff; border-color:#22c55e; }
+
+.wa-qr{ width:220px; height:220px; margin:0 auto; border:1px dashed #e5e7eb; border-radius:12px; display:grid; place-items:center; }
+.wa-qr.pop-in{ animation: waPop .36s cubic-bezier(.2,.7,.35,1) }
+@keyframes waPop{
+  0%{ transform:scale(.92); opacity:.0 }
+  60%{ transform:scale(1.02); opacity:1 }
+  100%{ transform:scale(1) }
+}
+
+.wa-btn{ padding:10px 12px; border-radius:10px; border:1px solid transparent; cursor:pointer; text-align:center; font-weight:700;
+  transition: transform .12s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.wa-btn:active{ transform: translateY(1px) }
+.wa-btn-primary{ background:#16a34a; color:#fff; }
+.wa-btn-primary:hover{ box-shadow:0 6px 14px rgba(22,163,74,.25) }
+.wa-btn-outline{ background:#fff; color:#374151; border-color:#d1d5db; }
+.wa-btn-outline:hover{ background:#f9fafb }
+
+</style>
+
+
   <main id="mainContent">
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
