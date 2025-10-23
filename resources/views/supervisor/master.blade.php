@@ -444,7 +444,7 @@
 
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav   ml-auto">
-                        <li class="nav-item d-flex align-items-center ml-auto">
+                        <li class="nav-item d-flex align-items-center ml-auto ">
                             <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;
                               background-color: #16A34A;   border-radius: 13px;">
 

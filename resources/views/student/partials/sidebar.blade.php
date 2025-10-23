@@ -41,7 +41,7 @@
 <li class="nav-item mt-3">
   <a class="nav-link d-flex align-items-center {{ request()->routeIs('student.drills.*') ? 'active' : '' }}"
      href="{{ route('student.drills.index') }}">
-     <img src="{{ asset('assets/icon/list.png') }}" alt="dorat icon" ><span style="color: #D1D3E2;">التمارين القصيرة</span>
+     <img src="{{ asset('assets/icon/list.png') }}" alt="dorat icon" ><span>التمارين القصيرة</span>
   </a>
 </li>
                 <a class="nav-link {{ request()->routeIs('#') ? 'active' : '' }}" href="{{route('student.remote-sessions.index')}}">

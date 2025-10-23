@@ -48,11 +48,7 @@
             <div class="card card-statistics h-100">
                 <div class="card-body">
                     <div class="clearfix">
-                        <div class="float-left">
-                            <span class="text-warning">
-                                <i class="fas fa-building" aria-hidden="true"></i>
-                            </span>
-                        </div>
+                        
                         <div class="float-right text-right">
                             <p class="card-text text-dark">عدد المراكز</p>
                             <h4>{{ \App\Models\Center::count() }}</h4>
@@ -72,11 +68,7 @@
             <div class="card card-statistics h-100">
                 <div class="card-body">
                     <div class="clearfix">
-                        <div class="float-left">
-                            <span class="text-warning">
-                                <i class="fas fa-layer-group" aria-hidden="true"></i>
-                            </span>
-                        </div>
+            
                         <div class="float-right text-right">
                             <p class="card-text text-dark">عدد المجموعات</p>
                             <h4>{{ \App\Models\Group::count() }}</h4>
@@ -96,11 +88,7 @@
             <div class="card card-statistics h-100">
                 <div class="card-body">
                     <div class="clearfix">
-                        <div class="float-left">
-                            <span class="text-success">
-                                <i class="fas fa-user-graduate highlight-icon" aria-hidden="true"></i>
-                            </span>
-                        </div>
+                
                         <div class="float-right text-right">
                             <p class="card-text text-dark">عدد الطلاب</p>
                             <h4>{{ \App\Models\Enrollment::count() }}</h4>
@@ -120,11 +108,7 @@
             <div class="card card-statistics h-100">
                 <div class="card-body">
                     <div class="clearfix">
-                        <div class="float-left">
-                            <span class="text-warning">
-                                <i class="fas fa-chalkboard-teacher highlight-icon" aria-hidden="true"></i>
-                            </span>
-                        </div>
+                        
                         <div class="float-right text-right">
                             <p class="card-text text-dark">عدد المعلمين</p>
                             <h4>{{ \App\Models\User::where('role', 'teacher')->count() }}</h4>

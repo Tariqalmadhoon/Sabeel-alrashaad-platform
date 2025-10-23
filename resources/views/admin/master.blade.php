@@ -359,7 +359,7 @@ table tbody tr:hover {
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRoles"
                     aria-expanded="false" aria-controls="collapseRoles">
                     <img src="{{ asset('assets/icon/key.png') }}" alt="roles icon">
-                    <span>Roles & Permissions</span>
+                    <span>الأدوار والصلاحيات</span>
                 </a>
                 <div id="collapseRoles" class="collapse" data-parent="#accordionSidebar">
                     <div class=" py-2 collapse-inner rounded">
