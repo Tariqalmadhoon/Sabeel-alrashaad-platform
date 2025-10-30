@@ -205,6 +205,9 @@
         <div class="footer-bottom">جميع الحقوق محفوظة © 2025</div>
     </footer>
 
+
+    @stack('js')
+
     <!-- Scripts -->
 
     <script src="{{ asset('front/assets/js/main.js') }}"></script>
@@ -223,127 +226,152 @@
         });
     </script>
 
-<script>
-  // ===== بيانات التواصل (كما هي) =====
-  const CONTACTS = {
-    support: { label: "الدعم الفني", number: "+970599000111", defaultMsg: "مرحبًا، أحتاج مساعدة فنية بخصوص النظام." },
-    inquiries: { label: "الاستفسارات", number: "+970597000222", defaultMsg: "مرحبًا، لدي استفسار عام حول الخدمات." }
-  };
+    <script>
+        // ===== بيانات التواصل (كما هي) =====
+        const CONTACTS = {
+            support: {
+                label: "الدعم الفني",
+                number: "+970599000111",
+                defaultMsg: "مرحبًا، أحتاج مساعدة فنية بخصوص النظام."
+            },
+            inquiries: {
+                label: "الاستفسارات",
+                number: "+970597000222",
+                defaultMsg: "مرحبًا، لدي استفسار عام حول الخدمات."
+            }
+        };
 
-  // ===== عناصر DOM =====
-  const dlg = document.getElementById('whatsappDialog');
-  const overlay = document.getElementById('waOverlay');
-  const btnSupport = document.getElementById('btn-support');
-  const btnInquiries = document.getElementById('btn-inquiries');
-  const qrContainer = document.getElementById('qrContainer');
-  const openWhatsappBtn = document.getElementById('openWhatsappBtn');
-  const copyNumberBtn = document.getElementById('copyNumberBtn');
-  const selectedNumberHint = document.getElementById('selectedNumberHint');
+        // ===== عناصر DOM =====
+        const dlg = document.getElementById('whatsappDialog');
+        const overlay = document.getElementById('waOverlay');
+        const btnSupport = document.getElementById('btn-support');
+        const btnInquiries = document.getElementById('btn-inquiries');
+        const qrContainer = document.getElementById('qrContainer');
+        const openWhatsappBtn = document.getElementById('openWhatsappBtn');
+        const copyNumberBtn = document.getElementById('copyNumberBtn');
+        const selectedNumberHint = document.getElementById('selectedNumberHint');
 
-  let currentChannel = 'support';
-  let qr;
+        let currentChannel = 'support';
+        let qr;
 
-  // ===== Utils =====
-  const onlyDigitsPlus = (n) => n.replace(/[^\d+]/g, '').replace(/\s+/g,'');
-  const makeWaLink = (number, msg) => {
-    const digits = onlyDigitsPlus(number).replace('+','');
-    const text = encodeURIComponent(msg||'');
-    return `https://wa.me/${digits}${text ? `?text=${text}` : ''}`;
-  };
+        // ===== Utils =====
+        const onlyDigitsPlus = (n) => n.replace(/[^\d+]/g, '').replace(/\s+/g, '');
+        const makeWaLink = (number, msg) => {
+            const digits = onlyDigitsPlus(number).replace('+', '');
+            const text = encodeURIComponent(msg || '');
+            return `https://wa.me/${digits}${text ? `?text=${text}` : ''}`;
+        };
 
-  function renderQR(link) {
-    qrContainer.innerHTML = '';
-    // pop-in لمسة لطيفة
-    qrContainer.classList.remove('pop-in');
-    void qrContainer.offsetWidth; // reflow لإعادة تشغيل الأنميشن
-    qr = new QRCode(qrContainer, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
-    qrContainer.classList.add('pop-in');
-  }
+        function renderQR(link) {
+            qrContainer.innerHTML = '';
+            // pop-in لمسة لطيفة
+            qrContainer.classList.remove('pop-in');
+            void qrContainer.offsetWidth; // reflow لإعادة تشغيل الأنميشن
+            qr = new QRCode(qrContainer, {
+                text: link,
+                width: 220,
+                height: 220,
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            qrContainer.classList.add('pop-in');
+        }
 
-  function setActiveChannel(key) {
-    currentChannel = key;
-    const { label, number, defaultMsg } = CONTACTS[key];
-    const wa = makeWaLink(number, defaultMsg);
+        function setActiveChannel(key) {
+            currentChannel = key;
+            const {
+                label,
+                number,
+                defaultMsg
+            } = CONTACTS[key];
+            const wa = makeWaLink(number, defaultMsg);
 
-    btnSupport.classList.toggle('is-active', key==='support');
-    btnSupport.setAttribute('aria-selected', key==='support');
-    btnInquiries.classList.toggle('is-active', key==='inquiries');
-    btnInquiries.setAttribute('aria-selected', key==='inquiries');
+            btnSupport.classList.toggle('is-active', key === 'support');
+            btnSupport.setAttribute('aria-selected', key === 'support');
+            btnInquiries.classList.toggle('is-active', key === 'inquiries');
+            btnInquiries.setAttribute('aria-selected', key === 'inquiries');
 
-    renderQR(wa);
-    openWhatsappBtn.href = wa;
-    selectedNumberHint.textContent = `${label} — ${number}`;
-  }
+            renderQR(wa);
+            openWhatsappBtn.href = wa;
+            selectedNumberHint.textContent = `${label} — ${number}`;
+        }
 
-  // ===== فتح/إغلاق بانسيابية =====
-  function openWA() {
-    if (typeof dlg.showModal === 'function') {
-      dlg.showModal();
-    } else {
-      // fallback قديم
-      dlg.setAttribute('open','');
-    }
-    overlay.hidden = false;
-    requestAnimationFrame(() => {
-      overlay.classList.add('is-visible');
-      dlg.classList.add('is-open');
-    });
-    setActiveChannel('support');
-  }
+        // ===== فتح/إغلاق بانسيابية =====
+        function openWA() {
+            if (typeof dlg.showModal === 'function') {
+                dlg.showModal();
+            } else {
+                // fallback قديم
+                dlg.setAttribute('open', '');
+            }
+            overlay.hidden = false;
+            requestAnimationFrame(() => {
+                overlay.classList.add('is-visible');
+                dlg.classList.add('is-open');
+            });
+            setActiveChannel('support');
+        }
 
-  function closeWA() {
-    // شغّل أنميشن الخروج
-    dlg.classList.add('is-closing');
-    overlay.classList.remove('is-visible');
+        function closeWA() {
+            // شغّل أنميشن الخروج
+            dlg.classList.add('is-closing');
+            overlay.classList.remove('is-visible');
 
-    const onDone = () => {
-      dlg.classList.remove('is-open','is-closing');
-      overlay.hidden = true;
-      dlg.close?.(); // لو مدعوم
-      dlg.removeEventListener('transitionend', onDone);
-    };
-    // انتظر انتقال .wa-card داخل المودال
-    const card = dlg.querySelector('.wa-card');
-    if (card) {
-      card.addEventListener('transitionend', onDone, { once:true });
-    } else {
-      // احتياط
-      setTimeout(onDone, 280);
-    }
-  }
+            const onDone = () => {
+                dlg.classList.remove('is-open', 'is-closing');
+                overlay.hidden = true;
+                dlg.close?.(); // لو مدعوم
+                dlg.removeEventListener('transitionend', onDone);
+            };
+            // انتظر انتقال .wa-card داخل المودال
+            const card = dlg.querySelector('.wa-card');
+            if (card) {
+                card.addEventListener('transitionend', onDone, {
+                    once: true
+                });
+            } else {
+                // احتياط
+                setTimeout(onDone, 280);
+            }
+        }
 
-  // ===== ربط الأحداث =====
-  // أي زر يحمل data-open-wa يفتح الحوار
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-wa]');
-    if (trigger) { e.preventDefault(); openWA(); }
-  });
+        // ===== ربط الأحداث =====
+        // أي زر يحمل data-open-wa يفتح الحوار
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-wa]');
+            if (trigger) {
+                e.preventDefault();
+                openWA();
+            }
+        });
 
-  // زر الإغلاق داخل الهيدر
-  document.querySelector('[data-wa-close]')?.addEventListener('click', closeWA);
+        // زر الإغلاق داخل الهيدر
+        document.querySelector('[data-wa-close]')?.addEventListener('click', closeWA);
 
-  // إغلاق بالنقر على الغطاء
-  overlay.addEventListener('click', closeWA);
+        // إغلاق بالنقر على الغطاء
+        overlay.addEventListener('click', closeWA);
 
-  // Esc لإغلاق
-  dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeWA(); });
+        // Esc لإغلاق
+        dlg.addEventListener('cancel', (e) => {
+            e.preventDefault();
+            closeWA();
+        });
 
-  btnSupport.addEventListener('click', () => setActiveChannel('support'));
-  btnInquiries.addEventListener('click', () => setActiveChannel('inquiries'));
+        btnSupport.addEventListener('click', () => setActiveChannel('support'));
+        btnInquiries.addEventListener('click', () => setActiveChannel('inquiries'));
 
-  copyNumberBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACTS[currentChannel].number);
-      copyNumberBtn.textContent = 'تم نسخ الرقم ✓';
-      setTimeout(() => (copyNumberBtn.textContent = 'نسخ الرقم'), 1400);
-    } catch {
-      alert('تعذّر النسخ تلقائيًا. انسخ الرقم من السطر أسفل QR.');
-    }
-  });
+        copyNumberBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(CONTACTS[currentChannel].number);
+                copyNumberBtn.textContent = 'تم نسخ الرقم ✓';
+                setTimeout(() => (copyNumberBtn.textContent = 'نسخ الرقم'), 1400);
+            } catch {
+                alert('تعذّر النسخ تلقائيًا. انسخ الرقم من السطر أسفل QR.');
+            }
+        });
 
-  // تهيئة أولية
-  setActiveChannel('support');
-</script>
+        // تهيئة أولية
+        setActiveChannel('support');
+    </script>
 
     <script>
         (() => {

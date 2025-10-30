@@ -12,6 +12,8 @@ use App\Http\Controllers\front\PrayerTimesController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 use App\Http\Controllers\Front\ContactController;
+use App\Models\News;
+
 
 
 
@@ -39,6 +41,19 @@ use App\Http\Controllers\Front\ContactController;
 
      Route::get('/news', [NewsController::class, 'index'])->name('front.news.index'); // إن حبيت لائحة كاملة
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('front.news.show');
+
+
+
+Route::get('/news', function () {
+    $news = News::with('author')
+        ->orderByDesc('published_at')
+        ->orderByDesc('id')
+        ->paginate(12)
+        ->withQueryString();
+
+    return view('front.news-index', compact('news'));
+})->name('front.news.index');
+
 
 
 Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
