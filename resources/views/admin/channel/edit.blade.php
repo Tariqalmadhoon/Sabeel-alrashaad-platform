@@ -46,7 +46,7 @@
         @error('participants.*') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
       </div>
 
-      <button class="btn btn-primary">حفظ التغييرات</button>
+      <button class="btn btn-success">حفظ التغييرات</button>
       <a href="{{ route('admin.channel.index') }}" class="btn btn-secondary">رجوع</a>
     </form>
   </div>

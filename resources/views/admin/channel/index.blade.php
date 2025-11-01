@@ -73,16 +73,16 @@
 @endsection
 <h1 class="h3 mb-4 text text-center fw-bold">إدارة القنوات</h1>
 <div class="channel-container">
-    
+
         <div class="card-header py-3 d-flex justify-content-end align-items-center">
          <a href="{{ route('admin.channel.create') }}"> <button class="btn btn-success mb-3" data-bs-toggle="modal"
                 data-bs-target="#createChannelModal">
                 <i class="fas fa-plus-circle"></i> إنشاء قناة جديدة
             </button></a>
         </div>
-       
 
-    
+
+
 
     <div class="row">
 
@@ -211,7 +211,7 @@
     </div>
 </div>
 
-@section('scripts')
+@section('js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // يمكنك إضافة أي دالة JavaScript إضافية هنا

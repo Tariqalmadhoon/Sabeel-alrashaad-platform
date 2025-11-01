@@ -519,14 +519,39 @@ table tbody tr:hover {
 
 
 
+            @if (session('success'))
+  <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
+<form action="{{ route('admin.signup.open') }}" method="POST" class="d-inline">
+  @csrf
+  <input type="number" name="minutes" value="120" min="5" style="width:110px" class="form-control d-inline">
+  <button class="btn btn-success">فتح التسجيل (بالدقائق)</button>
+</form>
+
+<form action="{{ route('admin.signup.close') }}" method="POST" class="d-inline ms-2">
+  @csrf
+  <button class="btn btn-outline-danger">إغلاق التسجيل الآن</button>
+</form>
+
+<p class="text-muted mt-2">
+  الحالة الحالية:
+  <b>
+    {{ \Illuminate\Support\Facades\Cache::get('signup_open', (bool) env('SIGNUP_OPEN', false)) ? 'مفتوح' : 'مغلق' }}
+  </b>
+</p>
+
+
+
+
 
             <!-- سجل النشاط (Placeholder) -->
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a class="nav-link" href="#">
                     <img src="{{ asset('assets/icon/activity.png') }}" alt="activity icon">
                     <span>{{ __('سجل النشاط') }}</span>
                 </a>
-            </li>
+            </li> --}}
 
             <!-- Toggler -->
             <div class="text-center d-none d-md-inline">
@@ -658,7 +683,7 @@ table tbody tr:hover {
                                     <span class="badge  ml-auto"
                                         style="background-color: #16A34A; color:#f8f9fc;">New</span>
                                 </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#"><img src="{{ asset('assets/icon/settingsblack.png') }}" alt="exit icon" width="20" height="20" style="margin-left: 8px">Settings</span></a>
+                                <a class="dropdown-item d-flex align-items-center" href="{{route('admin.admin.settings')}}"><img src="{{ asset('assets/icon/settingsblack.png') }}" alt="exit icon" width="20" height="20" style="margin-left: 8px">Settings</span></a>
                                 <a class="dropdown-item d-flex align-items-center" href="#"><span><img src="{{ asset('assets/icon/Activitylog.png') }}" alt="chart icon"width="20" height="20" style="margin-left: 8px">Activity
                                         Log</span></a>
                                 <div class="dropdown-divider"></div>

@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\ChannelController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReportsController;
 
+use App\Http\Controllers\Admin\SignupToggleController;
+
 
 
 use App\Http\Controllers\Admin\RevisionsController;
@@ -65,6 +67,9 @@ Route::prefix(LaravelLocalization::setLocale())->middleware('auth', 'is_admin')-
         Route::get('centers/groups/{id}',[EnrollmentController::class,'getGroup']);
 
 
+
+  Route::post('/signup/open',  [SignupToggleController::class, 'open'])->name('signup.open');
+        Route::post('/signup/close', [SignupToggleController::class, 'close'])->name('signup.close');
 
 
 

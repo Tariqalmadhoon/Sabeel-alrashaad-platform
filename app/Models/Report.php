@@ -26,4 +26,6 @@ class Report extends Model
     public function supervisor(){ return $this->belongsTo(User::class, 'supervisor_id'); }
     public function center(){ return $this->belongsTo(Center::class); }
     public function group(){ return $this->belongsTo(Group::class); }
+
+    
 }

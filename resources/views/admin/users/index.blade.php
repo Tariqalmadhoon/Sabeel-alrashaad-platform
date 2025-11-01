@@ -55,7 +55,7 @@
                                     <td>{{ $user->email }}</td>
                                     <td>
                                        <span class="badge
-                                            {{ $user->role == 'admin' ? 'badge-primary' :
+                                            {{ $user->role == 'admin' ? 'badge-success' :
                                             ($user->role == 'supervisor' ? 'badge-info' :
                                             ($user->role == 'teacher' ? 'badge-warning' : 'badge-secondary')) }}">
 
@@ -72,7 +72,7 @@
                                     <td>
                                         <div class="btn-group" role="group">
                                             <a href="{{ route('admin.users.edit', $user->id) }}"
-                                                class="btn btn-sm btn-primary" title="تعديل">
+                                                class="btn btn-sm btn-success" title="تعديل">
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
