@@ -15,30 +15,64 @@ class AttendanceController extends Controller
 
 
 
-    public function index()
-    {
-        $supervisorId = auth()->id();
+public function index(Request $r)
+{
+    $supervisorId = auth()->id();
 
-        // احضر كل المراكز التي يشرف عليها المستخدم الحالي
-        $centerIds = Center::where('supervisor_id', $supervisorId)->pluck('id');
+    // مراكز المشرف الحالي
+    $centerIds = Center::where('supervisor_id', $supervisorId)->pluck('id');
 
-        // احضر سجلات الحضور التابعة لمجموعات مراكز المشرف فقط
-        $attendances = Attendance::query()
-            ->whereHas('group', function ($q) use ($centerIds) {
-                $q->whereIn('center_id', $centerIds);
-            })
-            ->with([
-                'student:id,name',
-                'group:id,name,center_id,teacher_id',
-                'group.center:id,name',
-                'group.teacher:id,name',
-            ])
-            ->latest('date')
-            ->paginate(25);
+    // الاستعلام الأساسي مع تقييد المراكز + العلاقات
+    $q = Attendance::query()
+        ->whereHas('group', fn($qq) => $qq->whereIn('center_id', $centerIds))
+        ->with([
+            'student:id,name', // اتركها كما هي — العلاقة موجودة عندك
+            'group:id,name,center_id,teacher_id',
+            'group.center:id,name',
+            'group.teacher:id,name',
+        ]);
 
-        return view('supervisor.attendances.index', compact('attendances'));
-    }
+    // فلاتر
+    $q->when($r->filled('date_from'), fn($qq) => $qq->whereDate('date', '>=', $r->date_from))
+      ->when($r->filled('date_to'),   fn($qq) => $qq->whereDate('date', '<=', $r->date_to))
+      ->when($r->filled('status') && $r->status !== 'all', fn($qq) => $qq->where('status', $r->status))
+      ->when($r->filled('center_id'), fn($qq) => $qq->whereHas('group', fn($gx) => $gx->where('center_id', $r->center_id)))
+      ->when($r->filled('group_id'),  fn($qq) => $qq->where('group_id', $r->group_id))
+      ->when($r->filled('student_id'),fn($qq) => $qq->where('student_id', $r->student_id))
+      ->when($r->filled('q'),         fn($qq) => $qq->where('notes', 'like', '%'.$r->q.'%'));
 
+    // ترتيب
+    $q->orderByDesc('date')->orderBy('group_id');
+
+    // نتيجة
+    $attendances = $q->paginate(25)->withQueryString();
+
+    // القوائم للفلترة (مقيّدة بمراكز المشرف)
+    $centers = Center::whereIn('id', $centerIds)
+        ->orderBy('name')->pluck('name', 'id');
+
+    $groups = Group::whereIn('center_id', $centerIds)
+        ->when($r->filled('center_id'), fn($qq) => $qq->where('center_id', $r->center_id))
+        ->orderBy('name')->pluck('name', 'id');
+
+    $StudentModel = class_exists(\App\Models\Student::class) ? \App\Models\Student::class
+                  : (class_exists(\Modules\Student\Entities\Student::class) ? \Modules\Student\Entities\Student::class
+                  : \App\Models\User::class);
+
+    // IDs الطلاب ضمن نطاق مراكز المشرف (يمكن تقييدها بالمركز/المجموعة المختارة لتصغير القائمة)
+    $studentIds = Attendance::whereHas('group', fn($gx) => $gx->whereIn('center_id', $centerIds))
+        ->when($r->filled('center_id'), fn($qq) => $qq->whereHas('group', fn($gx) => $gx->where('center_id', $r->center_id)))
+        ->when($r->filled('group_id'),  fn($qq) => $qq->where('group_id', $r->group_id))
+        ->distinct()
+        ->pluck('student_id');
+
+    $students = $StudentModel::whereIn('id', $studentIds)
+        ->orderBy('name')
+        ->limit(1000)
+        ->pluck('name', 'id');
+
+    return view('supervisor.attendances.index', compact('attendances', 'centers', 'groups', 'students'));
+}
 
 
 

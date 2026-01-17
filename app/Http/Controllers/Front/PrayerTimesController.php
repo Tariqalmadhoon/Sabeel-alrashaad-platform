@@ -64,4 +64,45 @@ class PrayerTimesController extends Controller
             'source'  => 'aladhan',
         ]);
     }
+    public function downloadPdf(Request $req)
+    {
+        $city    = $req->query('city',    env('PRAYER_DEFAULT_CITY', 'Gaza'));
+        $country = $req->query('country', env('PRAYER_DEFAULT_COUNTRY', 'Palestine'));
+        $method  = (int) $req->query('method', env('PRAYER_METHOD', 5));
+        $tz      = $req->query('tz', env('PRAYER_TIMEZONE', 'Asia/Gaza'));
+        
+        // Month and Year
+        $month = $req->query('month', date('m'));
+        $year  = $req->query('year', date('Y'));
+
+        $cacheKey = "pt:calendar:$city,$country:$method:$tz:$month:$year";
+
+        $data = Cache::remember($cacheKey, now()->addDay(), function () use ($city, $country, $method, $tz, $month, $year) {
+            $url = 'https://api.aladhan.com/v1/calendarByCity';
+            $res = Http::get($url, [
+                'city'           => $city,
+                'country'        => $country,
+                'method'         => $method,
+                'month'          => $month,
+                'year'           => $year,
+                'timezonestring' => $tz,
+            ])->throw()->json();
+            return $res['data'] ?? [];
+        });
+
+        $pdfData = [
+            'city'    => $city,
+            'country' => $country,
+            'month'   => $month,
+            'year'    => $year,
+            'days'    => $data,
+            'title'   => 'روزنامة أوقات الصلاة المعدّة من سبيل الرشاد'
+        ];
+
+        // Assuming 'PDF' alias is registered for niklasravnsborg/laravel-pdf
+        // If not, we might need to use \PDF or the facade full class
+        $pdf = \PDF::loadView('prayer_times.pdf_template', $pdfData);
+        
+        return $pdf->stream("prayer-times-$month-$year.pdf");
+    }
 }

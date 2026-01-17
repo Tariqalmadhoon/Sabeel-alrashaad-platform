@@ -239,7 +239,7 @@
     }
 
     .quick-add-btn:hover {
-        background-color: #127A3A;
+        background-color: var(--teacher-green-dark, #047857);
     }
 </style>
 

@@ -128,12 +128,12 @@
 
     <style>
         .gradient-badge {
-            background: linear-gradient(45deg, #28a745, #85e085);
+            background: var(--teacher-green-gradient, linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%));
             color: white;
             padding: 0.3rem 0.8rem;
             border-radius: 1rem;
             font-weight: bold;
-            box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+            box-shadow: 0 0 6px rgba(5, 150, 105, 0.5);
             margin-right: 0.5rem;
         }
 

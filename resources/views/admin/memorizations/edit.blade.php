@@ -11,7 +11,7 @@
 @section('content')
     <div class="container mt-5">
 
-        <h2 class="text-center fw-bold mb-4" style="color: #16A34A;">تعديل التسميع </h2>
+        <h2 class="text-center fw-bold mb-4" style="color: #059669;">تعديل التسميع </h2>
 
         <div class="card shadow " style="border-radius: 30px">
             <div class="card-body">

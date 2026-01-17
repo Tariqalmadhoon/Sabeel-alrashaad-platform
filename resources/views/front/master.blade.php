@@ -411,23 +411,24 @@
                 setInterval(tick, 1000);
             }
 
-            // الآن بالدقائق منذ منتصف الليل في منطقة زمنية معينة
-            function nowMinutesTZ(tz = TZ) {
+            // الآن بالثواني منذ منتصف الليل في منطقة زمنية معينة
+            function nowSecondsTZ(tz = TZ) {
                 const s = new Intl.DateTimeFormat('en-GB', {
                     hour: '2-digit',
                     minute: '2-digit',
+                    second: '2-digit',
                     hour12: false,
                     timeZone: tz
-                }).format(new Date()); // e.g. "23:05"
-                const [H, M] = s.split(':').map(Number);
-                return H * 60 + M;
+                }).format(new Date()); // e.g. "23:05:59"
+                const [H, M, S] = s.split(':').map(Number);
+                return H * 3600 + M * 60 + S;
             }
 
-            // "HH:MM" -> دقائق
-            const toMinutes = (hhmm) => {
+            // "HH:MM" -> ثواني
+            const toSeconds = (hhmm) => {
                 if (!hhmm) return 0;
                 const [H, M] = hhmm.split(':').map(Number);
-                return H * 60 + M;
+                return H * 3600 + M * 60;
             };
 
             // حساب الصلاة القادمة (فقط: فجر/ظهر/عصر/مغرب/عشاء)
@@ -448,22 +449,22 @@
                     ['isha', timings.isha],
                 ].filter(([, v]) => !!v);
 
-                const nowMin = nowMinutesTZ(tz);
+                const nowSec = nowSecondsTZ(tz);
                 let bestName = null,
-                    bestDeltaMin = 1441;
+                    bestDeltaSec = 86401; // أكثر من 24 ساعة
 
                 for (const [name, hhmm] of schedule) {
-                    const tMin = toMinutes(hhmm);
-                    let delta = tMin - nowMin;
-                    if (delta <= 0) delta += 1440; // لفّ لليوم التالي
-                    if (delta < bestDeltaMin) {
-                        bestDeltaMin = delta;
+                    const tSec = toSeconds(hhmm);
+                    let delta = tSec - nowSec;
+                    if (delta <= 0) delta += 86400; // لفّ لليوم التالي (24 * 60 * 60)
+                    if (delta < bestDeltaSec) {
+                        bestDeltaSec = delta;
                         bestName = name;
                     }
                 }
                 return {
                     name: bestName,
-                    deltaMin: bestDeltaMin
+                    deltaSec: bestDeltaSec
                 };
             }
 
@@ -481,25 +482,36 @@
 
                 let {
                     name,
-                    deltaMin
+                    deltaSec
                 } = computeNextPrayerStrictTZ(timings, tz);
+                
                 labelEl.textContent = PRAYER_LABELS_AR[name] || '';
-                let target = Date.now() + deltaMin * 60 * 1000; // نحسب بالفرق الدقيق بالدقائق
+                
+                // الهدف هو الوقت الحالي + الفرق بالثواني
+                let target = Date.now() + deltaSec * 1000; 
 
                 const tick = () => {
-                    const diff = Math.max(0, target - Date.now());
-                    cdEl.textContent = fmtDiffEN(diff);
-                    if (diff <= 1000) {
-                        // انتقل للصلاة التالية مباشرة
-                        ({
-                            name,
-                            deltaMin
-                        } = computeNextPrayerStrictTZ(timings, tz));
-                        labelEl.textContent = PRAYER_LABELS_AR[name] || '';
-                        target = Date.now() + deltaMin * 60 * 1000;
+                    const now = Date.now();
+                    const diff = target - now;
+                    
+                    if (diff <= 0) {
+                        // انتهى الوقت، نعيد الحساب للصلاة التالية
+                         const next = computeNextPrayerStrictTZ(timings, tz);
+                         name = next.name;
+                         deltaSec = next.deltaSec;
+                         
+                         labelEl.textContent = PRAYER_LABELS_AR[name] || '';
+                         target = Date.now() + deltaSec * 1000;
+                         
+                         // تحديث فوري لتجنب الوميض
+                         cdEl.textContent = fmtDiffEN(target - Date.now());
+                    } else {
+                        cdEl.textContent = fmtDiffEN(diff);
                     }
                 };
+                
                 tick();
+                // نستخدم setInterval لكن نصحح الانحراف عبر حساب الفرق من target الثابت
                 setInterval(tick, 1000);
             }
 

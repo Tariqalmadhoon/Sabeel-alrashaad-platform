@@ -12,22 +12,22 @@
                 width: 12px;
                 height: 12px;
                 border-radius: 999px;
-                background: #16a34a;
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+                background: var(--teacher-green, #059669);
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
                 animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
             }
 
             @keyframes chatPulse {
                 0% {
-                    box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+                    box-shadow: 0 0 0 0 rgba(5, 150, 105, .55)
                 }
 
                 70% {
-                    box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+                    box-shadow: 0 0 0 10px rgba(5, 150, 105, 0)
                 }
 
                 100% {
-                    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+                    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0)
                 }
             }
 
@@ -35,11 +35,11 @@
 
                 0%,
                 100% {
-                    filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+                    filter: drop-shadow(0 0 0 rgba(5, 150, 105, 0))
                 }
 
                 50% {
-                    filter: drop-shadow(0 0 6px rgba(22, 163, 74, .8))
+                    filter: drop-shadow(0 0 6px rgba(5, 150, 105, .8))
                 }
             }
 
@@ -61,12 +61,12 @@
 
             <!-- Sidebar Toggle Button for Mobile -->
             <button class="btn btn-link me-3 d-lg-none">
-                <i  id="sidebarToggle" class="fas fa-bars fa-lg text-success"></i>
+                <i  id="sidebarToggle" class="fas fa-bars fa-lg" style="color: var(--teacher-green, #059669);"></i>
 
             </button>
 
             <!-- Brand Logo -->
-            <a class="navbar-brand fw-bold" style="color: #16A34A;" href="{{ route('teacher.dashboard') }}">
+            <a class="navbar-brand fw-bold" style="color: var(--teacher-green, #059669);" href="{{ route('teacher.dashboard') }}">
                 <i class="fas fa-chalkboard-teacher me-2"></i>
                 <span class="d-none d-md-inline">لوحة تحكم المعلم</span>
 
@@ -74,7 +74,7 @@
 
 
 
-            <div class="center-info" style="color: #fff; background-color:#16A34A; padding:5px; border-radius:5px;">
+            <div class="center-info" style="color: #fff; background: var(--teacher-green-gradient, linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%)); padding:5px 12px; border-radius:8px; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);">
                 {{ Auth::user()->group->center->name ?? 'غير مرتبط بمركز' }}
             </div>
 

@@ -38,6 +38,7 @@ use App\Models\News;
  Route::get('/', [FrontController::class, 'index'])->name('front.index2');
  Route::get('/prayer-times', [PrayerTimesController::class, 'index'])
      ->name('prayer.times');
+ Route::get('/prayer-times/pdf', [PrayerTimesController::class, 'downloadPdf'])->name('prayer.pdf');
 
      Route::get('/news', [NewsController::class, 'index'])->name('front.news.index'); // إن حبيت لائحة كاملة
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('front.news.show');

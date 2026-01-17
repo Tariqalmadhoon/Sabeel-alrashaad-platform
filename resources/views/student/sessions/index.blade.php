@@ -4,9 +4,9 @@
 @push('styles')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 <style>
-  .filters{background:linear-gradient(180deg,#EAF7EE,#F6FFFA);border:1px solid #e6f3ea;border-radius:14px;padding:14px;margin:16px 0}
-  .session-card{border:1px solid #e6f3ea;border-radius:14px}
-  .soon{background:#d8f3dc;color:#1b4332;border:1px solid #b7e4c7;border-radius:8px;padding:2px 8px;font-size:.8rem}
+  .filters{background:linear-gradient(180deg,#ecfdf3,#f4fbf7);border:1px solid #d3f0e2;border-radius:14px;padding:14px;margin:16px 0}
+  .session-card{border:1px solid #d3f0e2;border-radius:14px}
+  .soon{background:#d6f5e8;color:#065f46;border:1px solid #b6ead3;border-radius:8px;padding:2px 8px;font-size:.8rem}
 </style>
 @endpush
 

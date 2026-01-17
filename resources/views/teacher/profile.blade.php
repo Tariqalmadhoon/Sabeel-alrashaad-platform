@@ -32,7 +32,7 @@
         position: absolute;
         width: 50%;
         height: 3px;
-        background: linear-gradient(to right, #3498db, #2ecc71);
+        background: var(--teacher-green-gradient, linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%));
         bottom: -10px;
         left: 25%;
         border-radius: 3px;
@@ -191,7 +191,7 @@
 
     #meter::-webkit-progress-value {
         border-radius: 5px;
-        background: linear-gradient(to right, #e74c3c, #f39c12, #2ecc71);
+        background: linear-gradient(to right, #e74c3c, #f39c12, #059669);
         transition: width 0.5s ease;
     }
 
@@ -203,18 +203,18 @@
     }
 
     .btn-success {
-        background: linear-gradient(to right, #2ecc71, #27ae60);
+        background: var(--teacher-green-gradient, linear-gradient(135deg, #059669 0%, #10b981 100%));
         border: none;
         padding: 10px 25px;
         border-radius: 8px;
         font-weight: 600;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
     }
 
     .btn-success:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
     }
 
     .alert {
@@ -231,8 +231,9 @@
     }
 
     .alert-success {
-        background-color: #e8f8f0;
-        color: #27ae60;
+        background-color: rgba(5, 150, 105, 0.1);
+        color: var(--teacher-green-dark, #047857);
+        border-color: rgba(5, 150, 105, 0.22);
     }
 
     @keyframes fadeIn {

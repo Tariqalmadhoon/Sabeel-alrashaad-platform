@@ -43,11 +43,21 @@
 
     <style>
         :root {
-            --primary-color: #2e7d32;
-            --secondary-color: #1b5e20;
-            --accent-color: #c8e6c9;
+            /* Teacher Dashboard Design System - Primary: #059669 */
+            --primary-color: #059669;
+            --secondary-color: #047857;
+            --accent-color: rgba(5, 150, 105, 0.15);
             --sidebar-width: 280px;
             --transition-speed: 0.3s;
+            
+            /* Teacher Green Theme Variables */
+            --teacher-green: #059669;
+            --teacher-green-dark: #047857;
+            --teacher-green-rgb: 5, 150, 105;
+            --teacher-green-gradient: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%);
+            --teacher-green-gradient-dark: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%);
+            --teacher-green-light: rgba(5, 150, 105, 0.08);
+            --teacher-green-focus: rgba(5, 150, 105, 0.35);
         }
 
         body {
@@ -60,11 +70,11 @@
         /* بدّل تعريف .sidebar بهذا */
         .sidebar {
             background: linear-gradient(
-           to bottom,
-         #26B45A 30%,
-         #2EB560 38%,
-         #16A34A 53%,
-         #116A32 100% );
+           135deg,
+         #047857 0%,
+         #059669 35%,
+         #10b981 70%,
+         #059669 100% );
             position: fixed;
             top: 0;
             right: 0;
@@ -88,7 +98,31 @@
             /* فايرفوكس */
         }
         .btn-success {
-  background-color: #16A34A !important;
+  background: var(--teacher-green-gradient) !important;
+  border-color: var(--teacher-green) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+  transition: all 0.3s ease;
+}
+        .btn-success:hover {
+  background: var(--teacher-green-gradient-dark) !important;
+  border-color: var(--teacher-green-dark) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+        .btn-outline-success {
+  color: var(--teacher-green) !important;
+  border-color: var(--teacher-green) !important;
+}
+        .btn-outline-success:hover {
+  background: var(--teacher-green) !important;
+  color: #fff !important;
+}
+        .text-success {
+  color: var(--teacher-green) !important;
+}
+        .bg-success {
+  background: var(--teacher-green) !important;
 }
 
         /* لو بتستخدم وضع مطوي */

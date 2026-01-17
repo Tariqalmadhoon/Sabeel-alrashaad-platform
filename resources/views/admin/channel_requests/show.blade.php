@@ -22,7 +22,7 @@
       @foreach($req->items as $it)
         <li class="list-group-item d-flex justify-content-between align-items-center">
           {{ $it->student?->name }}
-          <span class="badge text-bg-{{ $it->status==='pending'?'warning':($it->status==='approved'?'success':'danger') }}">{{ $it->status }}</span>
+          <span style="color: #fff" class="badge text-bg-{{ $it->status==='pending'?'warning':($it->status==='approved'?'success':'danger') }}">{{ $it->status }}</span>
         </li>
       @endforeach
     </ul>

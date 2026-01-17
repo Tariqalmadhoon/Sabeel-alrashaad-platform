@@ -7,12 +7,12 @@
         /* General Body Styles */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5fef5;
+            background-color: rgba(var(--teacher-green-rgb), 0.04);
         }
 
         /* Table Hover Effect */
         .table-hover tbody tr:hover {
-            background-color: #f1f8e9 !important;
+            background-color: rgba(var(--teacher-green-rgb), 0.08) !important;
             transform: translateX(3px);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
@@ -27,14 +27,14 @@
 
         /* Card Styling */
         .card {
-            box-shadow: 0 4px 12px rgba(34, 180, 41, 0.1);
+            box-shadow: 0 4px 12px rgba(var(--teacher-green-rgb), 0.12);
             border-radius: 12px;
             overflow: hidden;
         }
 
         /* Header Style for Card */
         .card-header {
-            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            background: var(--teacher-green-gradient);
             color: white;
             border-bottom: none;
 
@@ -43,13 +43,13 @@
         /* Button Hover Effect */
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2);
+            box-shadow: 0 2px 8px rgba(var(--teacher-green-rgb), 0.2);
             transition: 0.3s;
         }
 
         /* Table Header and Row Styling */
         .table thead tr {
-            background: linear-gradient(to right, #e8f5e9, #c8e6c9);
+            background: linear-gradient(to right, rgba(var(--teacher-green-rgb), 0.08), rgba(var(--teacher-green-rgb), 0.16));
             transition: 0.3s;
         }
 
@@ -58,7 +58,7 @@
         .table th,
         .table td {
             border: none;
-            color: #1b5e20;
+            color: var(--teacher-green-dark);
         }
 
         .table td {
@@ -66,14 +66,14 @@
         }
 
         .table th {
-            color: #1b5e20;
+            color: var(--teacher-green-dark);
         }
 
     
         .alert-success {
-            background-color: #e8f5e9;
-            border-color: #c8e6c9;
-            color: #2e7d32;
+            background-color: rgba(var(--teacher-green-rgb), 0.1);
+            border-color: rgba(var(--teacher-green-rgb), 0.22);
+            color: var(--teacher-green);
         }
 
 

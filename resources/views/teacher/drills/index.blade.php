@@ -5,7 +5,7 @@
 <div class="container mt-4">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h4>تماريني</h4>
-    <a href="{{ route('teacher.drills.create') }}" class="btn btn-success" style="background-color: #16A34A;">إنشاء تمرين</a>
+    <a href="{{ route('teacher.drills.create') }}" class="btn btn-success" style="background: var(--teacher-green-gradient);">إنشاء تمرين</a>
   </div>
 
   @if(session('ok')) <div class="alert alert-success">{{ session('ok') }}</div> @endif

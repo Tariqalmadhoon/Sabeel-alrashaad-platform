@@ -29,8 +29,8 @@
 
     .under-construction-icon {
         font-size: 4rem;
-        color: #16a34a;
-        background: linear-gradient(135deg, #22c55e, #15803d);
+        color: #059669;
+        background: linear-gradient(135deg, #059669, #059669);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         animation: pulse 2.5s infinite;
@@ -38,7 +38,7 @@
 
     .under-construction-title {
         font-weight: 800;
-        color: #14532d;
+        color: #059669;
         margin-top: 15px;
         font-size: 1.75rem;
     }

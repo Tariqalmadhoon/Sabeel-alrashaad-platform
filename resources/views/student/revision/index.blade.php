@@ -8,7 +8,7 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body text-center py-5">
                     <div class="mb-3">
-                        <i class="fa-solid fa-lock fa-3x text-danger"></i>
+                        <i class="fa-solid fa-lock fa-3x text-success"></i>
                     </div>
                     <h4 class="fw-bold text-dark mb-3">🚫 هذا القسم غير متاح لك</h4>
                     <p class="text-muted mb-4" style="line-height: 1.8;">

@@ -27,22 +27,22 @@
             width: 12px;
             height: 12px;
             border-radius: 999px;
-            background: #16a34a;
-            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            background: #059669;
+            box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
             animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
         }
 
         @keyframes chatPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, .55)
             }
 
             70% {
-                box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 10px rgba(5, 150, 105, 0)
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0)
             }
         }
 
@@ -50,11 +50,11 @@
 
             0%,
             100% {
-                filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+                filter: drop-shadow(0 0 0 rgba(5, 150, 105, 0))
             }
 
             50% {
-                filter: drop-shadow(0 0 6px rgba(22, 163, 74, .8))
+                filter: drop-shadow(0 0 6px rgba(5, 150, 105, .8))
             }
         }
 
@@ -99,7 +99,7 @@
     <li data-notif-id="{{ $n->id }}" data-read="{{ $n->read ? '1' : '0' }}">
       <a class="dropdown-item py-3 d-flex align-items-start {{ $n->read ? '' : 'fw-semibold' }}" href="#"
          data-action="open-notif">
-        <i class="fa-regular {{ $n->type==='memorization_approved' ? 'fa-circle-check text-success' : 'fa-bell text-primary' }} me-2"></i>
+        <i class="fa-regular {{ $n->type==='memorization_approved' ? 'fa-circle-check text-success' : 'fa-bell text-success' }} me-2"></i>
         <div>
           <div class="d-flex align-items-center gap-2">
             <strong class="notif-title">{{ $n->title ?? 'إشعار جديد' }}</strong>

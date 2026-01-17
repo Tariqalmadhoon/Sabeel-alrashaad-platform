@@ -29,27 +29,33 @@
             font-family: 'Tajawal', sans-serif;
         }
 
+        :root {
+            --admin-green: #059669;
+            --admin-green-rgb: 5, 150, 105;
+            --bs-success: var(--admin-green);
+            --bs-success-rgb: var(--admin-green-rgb);
+        }
+
         .bg-gradient-green {
             background: linear-gradient(to bottom,
-                    #26B45A 30%,
-                    #2EB560 38%,
-                    #16A34A 53%,
-                    #116A32 100%);
+                    var(--admin-green) 0%,
+                    var(--admin-green) 100%);
             color: white;
         }
 
         .btn-sussues {
-            color:white;
-            background-color: #16A34A;
+            color: white;
+            background-color: var(--admin-green);
         }
 
         .btn-sussues:hover {
-            color:white;
-            background-color: #277c23;
+            color: white;
+            background-color: var(--admin-green);
+            opacity: 0.92;
         }
 
         .topbar .dropdown-list .dropdown-header {
-            background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+            background-image: linear-gradient(135deg, var(--admin-green), var(--admin-green));
             border: none;
         }
 
@@ -98,12 +104,14 @@
             margin-right: 10px;
         }
 table tbody tr:hover {
-            background: linear-gradient(to right, #d4edda, #c3e6cb);
+            background: linear-gradient(to right,
+                    rgba(var(--admin-green-rgb), 0.08),
+                    rgba(var(--admin-green-rgb), 0.08));
             transition: background 0.3s ease-in-out;
         }
 
         .table th {
-            background-color: #16A34A !important;
+            background-color: var(--admin-green) !important;
             color: white;
             border-radius: 5px
         }
@@ -118,7 +126,45 @@ table tbody tr:hover {
             vertical-align: middle !important;
         }
         .btn-success{
-            background-color: #16A34A;
+            background-color: var(--admin-green);
+        }
+
+        .text-success,
+        .text-green {
+            color: var(--admin-green) !important;
+        }
+
+        .bg-success,
+        .badge-success,
+        .border-success,
+        .btn-success,
+        .btn-success:focus,
+        .btn-success:active,
+        .btn-success:hover {
+            background-color: var(--admin-green) !important;
+            border-color: var(--admin-green) !important;
+        }
+
+        .btn-success:hover {
+            opacity: 0.92;
+        }
+
+        .btn-outline-success {
+            color: var(--admin-green) !important;
+            border-color: var(--admin-green) !important;
+        }
+
+        .btn-outline-success:hover,
+        .btn-outline-success:focus,
+        .btn-outline-success:active {
+            background-color: var(--admin-green) !important;
+            border-color: var(--admin-green) !important;
+            color: #fff !important;
+        }
+
+        .badge.bg-success,
+        .badge-success {
+            background-color: var(--admin-green) !important;
         }
         html[lang="ar"] body {
             direction: rtl;
@@ -217,22 +263,22 @@ table tbody tr:hover {
             width: 12px;
             height: 12px;
             border-radius: 999px;
-            background: #16a34a;
-            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            background: var(--admin-green);
+            box-shadow: 0 0 0 0 rgba(var(--admin-green-rgb), 0.7);
             animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
         }
 
         @keyframes chatPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+                box-shadow: 0 0 0 0 rgba(var(--admin-green-rgb), .55)
             }
 
             70% {
-                box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 10px rgba(var(--admin-green-rgb), 0)
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 0 rgba(var(--admin-green-rgb), 0)
             }
         }
 
@@ -240,7 +286,7 @@ table tbody tr:hover {
 
             0%,
             100% {
-                filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+                filter: drop-shadow(0 0 0 rgba(var(--admin-green-rgb), 0))
             }
 
             50% {
@@ -519,28 +565,6 @@ table tbody tr:hover {
 
 
 
-            @if (session('success'))
-  <div class="alert alert-success">{{ session('success') }}</div>
-@endif
-
-<form action="{{ route('admin.signup.open') }}" method="POST" class="d-inline">
-  @csrf
-  <input type="number" name="minutes" value="120" min="5" style="width:110px" class="form-control d-inline">
-  <button class="btn btn-success">فتح التسجيل (بالدقائق)</button>
-</form>
-
-<form action="{{ route('admin.signup.close') }}" method="POST" class="d-inline ms-2">
-  @csrf
-  <button class="btn btn-outline-danger">إغلاق التسجيل الآن</button>
-</form>
-
-<p class="text-muted mt-2">
-  الحالة الحالية:
-  <b>
-    {{ \Illuminate\Support\Facades\Cache::get('signup_open', (bool) env('SIGNUP_OPEN', false)) ? 'مفتوح' : 'مغلق' }}
-  </b>
-</p>
-
 
 
 
@@ -672,7 +696,7 @@ table tbody tr:hover {
                             </a>
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
                                 aria-labelledby="userDropdown" style="right:-50px">
-                                <div class="dropdown-header  text-white" style="background-color: #16A34A">
+                                <div class="dropdown-header  text-white" style="background-color: var(--admin-green)">
                                     <h6 class="m-0 font-weight-bold">{{ $admin->name ?? 'Admin' }}</h6>
                                     <small class="text-white-50">{{ $admin->email ?? 'Administrator' }}</small>
                                 </div>
@@ -681,7 +705,7 @@ table tbody tr:hover {
                                     href="{{ route('admin.profile') }}">
                                     <img src="{{ asset('assets/icon/profile blak.png') }}" alt="exit icon" width="20" height="20" style="margin-left: 8px"><span>Profile</span>
                                     <span class="badge  ml-auto"
-                                        style="background-color: #16A34A; color:#f8f9fc;">New</span>
+                                        style="background-color: var(--admin-green); color:#f8f9fc;">New</span>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="{{route('admin.admin.settings')}}"><img src="{{ asset('assets/icon/settingsblack.png') }}" alt="exit icon" width="20" height="20" style="margin-left: 8px">Settings</span></a>
                                 <a class="dropdown-item d-flex align-items-center" href="#"><span><img src="{{ asset('assets/icon/Activitylog.png') }}" alt="chart icon"width="20" height="20" style="margin-left: 8px">Activity

@@ -9,8 +9,8 @@
 
     <style>
         :root {
-            --primary-color: #169e51;
-            --primary-dark: #128a46;
+            --primary-color: #059669;
+            --primary-dark: #059669;
             --text-dark: #1a1a1a;
             --text-light: #ffffff;
             --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
@@ -72,7 +72,7 @@
         }
 
         .table tbody tr:hover td {
-            background: #f3fdf7;
+            background: rgba(5, 150, 105, 0.05);
         }
 
         .badge-time {
@@ -204,7 +204,7 @@
                                     <td>{{ $group->id }}</td>
                                     <td class="fw-bold text-success" >
                                         <a  href="{{ route('supervisor.groups.show', $group) }}"
-                                            class="text-decoration-none" style="color:green;">
+                                            class="text-decoration-none" style="color:#059669;">
                                             {{ $group->name }}
                                         </a>
                                     </td>

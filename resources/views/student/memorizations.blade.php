@@ -6,11 +6,11 @@
 <style>
 /* لمسات صغيرة */
 :root{
-  --brand:#089849;
+  --brand:var(--student-green-600);
 }
 .card-stat { border:0; border-radius:1rem; box-shadow:0 8px 24px rgba(0,0,0,.06); }
 .card-stat .num { font-size:1.75rem; font-weight:800; }
-.badge-soft  { background:#cfffed; color:#089849; }
+.badge-soft  { background:var(--student-green-50); color:var(--student-green-700); }
 
 .timeline{
   position:relative; padding-right:1.25rem; margin-right:.75rem;
@@ -32,7 +32,7 @@
 .card-hover{ transition:.2s ease; }
 .card-hover:hover{ transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,.1); }
 .btn-success {
-        background: #16A34A;
+        background: var(--student-green-600);
         border: none;
         padding: 10px 25px;
         border-radius: 8px;
@@ -42,13 +42,13 @@
 
     .btn-success:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
     }
-.btn.active{background-color:#16A34A;}
+.btn.active{background-color:var(--student-green-700); color:#fff;}
 /* شارة الحالة ألوان مرنة (عدّل إن رغبت) */
-.badge-status[data-status="completed"] { background:#d1e7dd; color:#0f5132; }
-.badge-status[data-status="review"]    { background:#fff3cd; color:#664d03; }
-.badge-status[data-status="new"]       { background:#cfffed; color:#089849; }
+.badge-status[data-status="completed"] { background:rgba(5,150,105,.12); color:var(--student-green-800); border:1px solid rgba(5,150,105,.28); }
+.badge-status[data-status="review"]    { background:linear-gradient(135deg, rgba(5,150,105,.12), rgba(5,150,105,.06)); color:var(--student-green-700); border:1px solid rgba(5,150,105,.2); }
+.badge-status[data-status="new"]       { background:var(--student-green-50); color:var(--student-green-700); border:1px solid rgba(5,150,105,.18); }
 
 /* نص صغير ثانوي */
 .text-dim{ color:#6c757d; font-size:.925rem; }

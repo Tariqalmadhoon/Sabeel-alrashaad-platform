@@ -32,7 +32,7 @@
         position: absolute;
         width: 50%;
         height: 3px;
-        background: linear-gradient(to right, #3498db, #2ecc71);
+        background: linear-gradient(to right, #3498db, #059669);
         bottom: -10px;
         left: 25%;
         border-radius: 3px;
@@ -191,7 +191,7 @@
 
     #meter::-webkit-progress-value {
         border-radius: 5px;
-        background: linear-gradient(to right, #e74c3c, #f39c12, #2ecc71);
+        background: linear-gradient(to right, #e74c3c, #f39c12, #059669);
         transition: width 0.5s ease;
     }
 
@@ -203,7 +203,7 @@
     }
 
     .btn-success {
-        background: linear-gradient(to right, #2ecc71, #27ae60);
+        background: linear-gradient(to right, #059669, #059669);
         border: none;
         padding: 10px 25px;
         border-radius: 8px;
@@ -232,7 +232,7 @@
 
     .alert-success {
         background-color: #e8f8f0;
-        color: #27ae60;
+        color: #059669;
     }
 
     @keyframes fadeIn {

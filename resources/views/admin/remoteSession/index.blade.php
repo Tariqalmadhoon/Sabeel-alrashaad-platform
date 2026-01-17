@@ -8,7 +8,7 @@
   <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
     <h4 class="mb-0">
       <i class="fas fa-video me-2"></i> جلسات عن بُعد
-      <span class="badge bg-success">{{ $remoteSession->count() }}</span>
+      <span class="badge bg-success" style="color:aliceblue;">{{ $remoteSession->count() }}</span>
     </h4>
 
     <div class="d-flex gap-2 flex-wrap">
@@ -94,7 +94,7 @@
                         <i class="far fa-copy"></i>
                       </button>
                     @endif
-                    @if(!empty($s->start_url))
+                    {{-- @if(!empty($s->start_url))
                       <a href="{{ $s->start_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
                         <i class="fas fa-play"></i> Start
                       </a>
@@ -103,7 +103,7 @@
                               data-copy="{{ $s->start_url }}">
                         <i class="far fa-copy"></i>
                       </button>
-                    @endif
+                    @endif --}}
                   </div>
                 </td>
 
@@ -147,6 +147,7 @@
     </div>
   </div>
 </div>
+
 @endsection
 
 @section('css')

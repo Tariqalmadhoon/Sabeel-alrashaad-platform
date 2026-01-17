@@ -12,20 +12,14 @@ class EvaluationController extends Controller
     public function index(Request $request)
     {
         $teacherId = auth()->id();
-
-        // الطلاب التابعون للمعلّم (من مجموعاته)
         $students = User::where('role', 'student')
             ->whereHas('groupsAsStudent', function ($q) use ($teacherId) {
                 $q->where('teacher_id', $teacherId);
             })
             ->orderBy('name')
             ->get();
-
-        // الاستعلام الأساسي مع العلاقات
         $query = Evaluation::with('student')
             ->where('teacher_id', $teacherId);
-
-        // فلاتر
         if ($request->filled('student_id')) {
             $query->where('student_id', $request->student_id);
         }
@@ -39,10 +33,8 @@ class EvaluationController extends Controller
             $query->whereDate('date', '<=', $request->to);
         }
 
-        // النتائج
         $evaluations = $query->orderByDesc('date')->orderByDesc('id')->paginate(10);
 
-        // إحصائيات سريعة (لنفس المعلّم)
         $base = Evaluation::where('teacher_id', $teacherId);
         $total = (clone $base)->count();
         $avg_tajweed  = round((clone $base)->avg('tajweed'), 1);
@@ -63,7 +55,6 @@ class EvaluationController extends Controller
     $data = $this->validatedData($request);
     $data['teacher_id'] = auth()->id();
 
-    // أي حقل فاضي نخليه 0
     foreach (['tajweed','memorization','revision','attendance'] as $field) {
         if (!isset($data[$field]) || $data[$field] === null || $data[$field] === '') {
             $data[$field] = 0;

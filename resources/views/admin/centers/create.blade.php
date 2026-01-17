@@ -62,7 +62,7 @@
                 <input type="time" name="closing_time" class="form-control">
             </div>
 
-            <button type="submit" class="btn btn-primary">حفظ</button>
+            <button type="submit" class="btn btn-success">حفظ</button>
         </form>
     </div>
 @endsection

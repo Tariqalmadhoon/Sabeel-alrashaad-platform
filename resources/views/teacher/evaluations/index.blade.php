@@ -12,21 +12,21 @@
     gap:14px; margin-top:12px
   }
   .stat-card{
-    background: linear-gradient(180deg,#F7FFFB,#EAF7EE);
-    border:1px solid #e6f3ea; border-radius:16px; padding:14px;
+    background: linear-gradient(180deg, rgba(var(--teacher-green-rgb), 0.06), rgba(var(--teacher-green-rgb), 0.12));
+    border:1px solid rgba(var(--teacher-green-rgb), 0.2); border-radius:16px; padding:14px;
   }
-  .stat-card .label{font-size:.85rem;color:#2b7a0b}
+  .stat-card .label{font-size:.85rem;color:var(--teacher-green-dark)}
   .stat-card .value{font-size:1.35rem;font-weight:800}
   .filters-bar{
-    background: linear-gradient(180deg,#EAF7EE,#F6FFFA);
-    border:1px solid #e6f3ea;border-radius:14px;padding:14px; margin:18px 0
+    background: linear-gradient(180deg, rgba(var(--teacher-green-rgb), 0.08), rgba(var(--teacher-green-rgb), 0.14));
+    border:1px solid rgba(var(--teacher-green-rgb), 0.2);border-radius:14px;padding:14px; margin:18px 0
   }
   .filters-bar .form-select,.filters-bar .form-control{border-radius:10px}
-  .table thead th{background:#169e51;color:#fff;border-color:#169e51}
-  .badge-soft{background:#d8f3dc;color:#1b4332;border:1px solid #b7e4c7}
+  .table thead th{background:var(--teacher-green-gradient);color:#fff;border-color:var(--teacher-green)}
+  .badge-soft{background:rgba(var(--teacher-green-rgb), 0.16);color:var(--teacher-green-dark);border:1px solid rgba(var(--teacher-green-rgb), 0.25)}
   .actions .btn{border-radius:10px}
   .empty{
-    border:2px dashed #b7e4c7; border-radius:14px; padding:24px; text-align:center; color:#3a5a40
+    border:2px dashed rgba(var(--teacher-green-rgb), 0.25); border-radius:14px; padding:24px; text-align:center; color:var(--teacher-green-dark)
   }
   @media (max-width: 992px){
     .stats-grid{grid-template-columns: repeat(2,1fr)}
@@ -43,7 +43,7 @@
   {{-- رأس الصفحة --}}
   <div class="page-head">
     <div>
-      <h4 class="mb-0"> <img style="background-color: #169e51; width:30px; border-radius:5px; padding:2px;" src="{{asset('assets/icon/chart.png')}}" alt=""> التقييمات</h4>
+      <h4 class="mb-0"> <img style="background: var(--teacher-green-gradient); width:30px; border-radius:5px; padding:2px;" src="{{asset('assets/icon/chart.png')}}" alt=""> التقييمات</h4>
       <small class="text-muted">سجل تقييمات الطلاب (تجويد، حفظ، مراجعة، حضور)</small>
     </div>
     <div class="d-flex gap-2">

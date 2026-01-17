@@ -6,10 +6,10 @@
 <style>
   .stats{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px}
   .card-stat{background:linear-gradient(180deg,#F7FFFB,#EAF7EE);border:1px solid #e6f3ea;border-radius:14px;padding:14px}
-  .card-stat .lbl{font-size:.85rem;color:#2b7a0b}
+  .card-stat .lbl{font-size:.85rem;color:#059669}
   .card-stat .val{font-weight:800;font-size:1.25rem}
   .filters{background:linear-gradient(180deg,#EAF7EE,#F6FFFA);border:1px solid #e6f3ea;border-radius:14px;padding:14px;margin:16px 0}
-  .table thead th{background:#169e51;color:#fff;border-color:#169e51}
+  .table thead th{background:#059669;color:#fff;border-color:#059669}
 </style>
 @endpush
 

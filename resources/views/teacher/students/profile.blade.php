@@ -295,10 +295,10 @@ function checkpassword(password) {
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
     :root {
-        --primary-color: #2e7d32;
-        --primary-light: #e8f5e9;
-        --primary-dark: #1b5e20;
-        --secondary-color: #f5fef5;
+        --primary-color: #059669;
+        --primary-light: rgba(5, 150, 105, 0.1);
+        --primary-dark: #047857;
+        --secondary-color: rgba(5, 150, 105, 0.04);
         --text-dark: #263238;
         --text-light: #546e7a;
     }
@@ -310,7 +310,7 @@ function checkpassword(password) {
 
     .profile-card {
         border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
+        box-shadow: 0 10px 30px rgba(5, 150, 105, 0.12);
         overflow: hidden;
         border: none;
     }
@@ -437,7 +437,7 @@ function checkpassword(password) {
         background-color: var(--primary-dark);
         border-color: var(--primary-dark);
         transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        box-shadow: 0 5px 15px rgba(5, 150, 105, 0.3);
     }
 
     .alert {
@@ -446,8 +446,8 @@ function checkpassword(password) {
     }
 
     .alert-success {
-        background-color: #e8f5e9;
-        border-color: #c8e6c9;
+        background-color: rgba(5, 150, 105, 0.1);
+        border-color: rgba(5, 150, 105, 0.22);
         color: var(--primary-dark);
     }
 
@@ -728,3 +728,4 @@ function checkpassword(password) {
     });
 </script>
 @endsection  --}}
+

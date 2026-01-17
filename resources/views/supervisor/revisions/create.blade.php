@@ -14,7 +14,7 @@
     .under-construction-card {
         background: #ffffff;
         border-radius: 22px;
-        box-shadow: 0 8px 28px rgba(22, 101, 52, 0.12);
+        box-shadow: 0 8px 28px rgba(5, 150, 105, 0.12);
         padding: 45px;
         max-width: 550px;
         text-align: center;
@@ -24,12 +24,12 @@
 
     .under-construction-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 14px 35px rgba(22, 101, 52, 0.15);
+        box-shadow: 0 14px 35px rgba(5, 150, 105, 0.15);
     }
 
     .under-construction-icon {
         font-size: 4rem;
-        background: linear-gradient(135deg, #16a34a, #15803d);
+        background: linear-gradient(135deg, #059669, #059669);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         animation: pulse 2.3s infinite;
@@ -37,7 +37,7 @@
 
     .under-construction-title {
         font-weight: 800;
-        color: #166534;
+        color: #059669;
         margin-top: 15px;
         font-size: 1.75rem;
     }

@@ -42,7 +42,7 @@
 
         <p class="mt-2"><strong>الدرجة:</strong> {{ $item->score }} / {{ $item->score_max }}</p>
         @if($item->teacher_notes)
-          <p class="text-info"><strong>ملاحظات المعلم:</strong> {{ $item->teacher_notes }}</p>
+          <p class="text-success"><strong>ملاحظات المعلم:</strong> {{ $item->teacher_notes }}</p>
         @endif
       </div>
     </div>

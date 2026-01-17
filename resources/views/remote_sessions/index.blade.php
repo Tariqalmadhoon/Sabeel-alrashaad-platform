@@ -4,7 +4,7 @@
 <style>
         /* General Body Styles */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Tajawal', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f5fef5;
         }
 
@@ -136,7 +136,7 @@
                          <button type="button" class="btn btn-sm btn-danger" data-toggle="modal"
                                 data-target="#delete{{ $s->id }}" title="حذف">حذف</button>
 
-                           
+
                     </td>
                 </tr>
                 <!-- delete_modal_session -->

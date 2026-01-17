@@ -35,7 +35,7 @@
                 @endif
               </td>
               <td>
-                <span class="badge
+                <span style="color: #fff" class="badge
                   @if($r->status==='pending') bg-warning text-dark
                   @elseif($r->status==='approved') bg-success
                   @else bg-danger

@@ -22,7 +22,7 @@
 {{-- ترويسة ترحيبية --}}
 <div class="row ">
     <div class="col-12">
-        <div class="p-4 bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
+        <div class="p-4 page-hero rounded shadow-sm d-flex align-items-center justify-content-between">
             <div>
                 <h1 class="h3 mb-1">مرحبًا بك، {{ $me->name }}!</h1>
                 <p class="text-muted mb-0">هذا ملخص سريع لتقدمك في الحفظ.</p>
@@ -46,7 +46,7 @@
             <button class="btn btn-outline-success d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#messagesOffcanvas">
                 <i class="fa-solid fa-envelope-open-text me-1"></i> الرسائل
                 @if (isset($unreadMessagesCount) && $unreadMessagesCount > 0)
-                    <span class="badge bg-danger">{{ $unreadMessagesCount }}</span>
+                    <span class="badge bg-success">{{ $unreadMessagesCount }}</span>
                 @endif
             </button>
         </div>
@@ -59,7 +59,7 @@
 <div class="row mt-4 g-4">
     <div class="col-lg-6">
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-white d-flex align-items-center justify-content-between">
+            <div class="card-header gradient-card-header d-flex align-items-center justify-content-between">
                 <h5 class="mb-0">المهام القادمة</h5>
                 <a href="#" class="btn btn-sm btn-outline-secondary">عرض الكل</a>
             </div>
@@ -111,7 +111,7 @@
     {{-- مساحة قابلة للتوسيع لودجات أخرى --}}
 <div class="col-lg-6">
   <div class="card shadow-sm h-100">
-    <div class="card-header bg-white d-flex align-items-center justify-content-between">
+    <div class="card-header gradient-card-header d-flex align-items-center justify-content-between">
       <div class="d-flex align-items-center gap-2">
         <span class="soft-dot"></span>
         <h5 class="mb-0 ">التمارين القصيرة</h5>
@@ -279,5 +279,3 @@
 
 
 @endsection
-
-

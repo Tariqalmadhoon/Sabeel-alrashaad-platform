@@ -71,7 +71,7 @@ class MemorizationController extends Controller
      */
 public function create()
 {
-    $teacher   = Auth::user();            // مو Auth::user('role','teacher')
+    $teacher   = Auth::user();            
     $teacherId = auth()->id();
 
     $students = User::where('role', 'student')
@@ -100,7 +100,6 @@ public function store(Request $request)
             return $r;
         })
         ->filter(function ($r) {
-            // اعتبر الصف “معبّى” فقط إذا وُجد أحد هذه الحقول (التقييم لا يحتسب)
             return !empty($r['surah'])
                 || !empty($r['from_verse'])
                 || !empty($r['to_verse'])
@@ -115,7 +114,6 @@ public function store(Request $request)
         return back()->withErrors(['data' => 'لم يتم إدخال أي سجل.'])->withInput();
     }
 
-    // قيّد الطلاب على طلاب هذا المعلّم
     $allowedStudentIds = User::where('role','student')
         ->whereHas('groupsAsStudent', fn($q)=>$q->where('teacher_id',$teacherId))
         ->pluck('id')->toArray();
@@ -152,7 +150,6 @@ public function store(Request $request)
             'date'       => $row['date'] ?? now(),
         ]);
 
-        // إشعار الطالب (كما هو عندك)
         $notification = Notification::create([
             'user_id'         => $memorization->student_id,
             'title'           => 'تم اعتماد الجلسة',

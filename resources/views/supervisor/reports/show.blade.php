@@ -5,11 +5,11 @@
 <div class="container mt-4">
 
   {{-- Header --}}
-  <div class="rounded-3 p-3 p-md-4 mb-4 border" style="border-color:#27b05a33 !important; background: linear-gradient(180deg,#27b05a0F,#ffffff 30%);">
+  <div class="rounded-3 p-3 p-md-4 mb-4 border" style="border-color:#05966933 !important; background: linear-gradient(180deg,#0596690F,#ffffff 30%);">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
       <div class="d-flex align-items-center gap-2">
-        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:#27b05a1a;border:1px solid #27b05a33;">
-          <i class="bi bi-file-earmark-text" style="color:#27b05a;font-size:18px"></i>
+        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:#0596691a;border:1px solid #05966933;">
+          <i class="bi bi-file-earmark-text" style="color:#059669;font-size:18px"></i>
         </div>
         <div>
           <h3 class="mb-0 fw-bold" style="letter-spacing:.2px">{{ $report->title }}</h3>
@@ -93,7 +93,7 @@
 <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true" dir="rtl">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0">
-      <div class="modal-header" style="border-bottom:1px solid #27b05a22;">
+      <div class="modal-header" style="border-bottom:1px solid #05966922;">
         <h5 class="modal-title"><i class="bi bi-x-octagon"></i> رفض التقرير #{{ $report->id }}</h5>
         <button type="button" class="btn-close ms-0" data-bs-dismiss="modal"></button>
       </div>
@@ -118,7 +118,7 @@
 @section('js')
 <style>
   /* لون الهوية */
-  :root { --brand: #27b05a; }
+  :root { --brand: #059669; }
 
   /* شارة وصفية عامة (Chip) */
   .chip{
@@ -134,7 +134,7 @@
     border-radius:999px; padding:.35rem .7rem; font-size:.85rem; font-weight:600;
   }
   .badge-pending { background:#fff3cd; color:#8a6d3b; border:1px solid #ffe49c; }
-  .badge-approved{ background:#e9f7ef; color:#1c7c45; border:1px solid #bfe7cf; }
+  .badge-approved{ background:#e9f7ef; color:#059669; border:1px solid #bfe7cf; }
   .badge-rejected{ background:#fdecea; color:#b23c34; border:1px solid #f5b5ae; }
 
   /* نص التقرير */
@@ -149,12 +149,12 @@
   /* زر نجاح خاص بالعلامة التجارية */
   .btn-success-soft{
     background: var(--brand);
-    border: 1px solid #219b50;
+    border: 1px solid #059669;
     color:#fff;
-    box-shadow: 0 4px 10px rgba(39,176,90,.18);
+    box-shadow: 0 4px 10px rgba(5,150,105,.18);
   }
   .btn-success-soft:hover{
-    background:#219e55; border-color:#1d8b4c; color:#fff;
+    background:#059669; border-color:#059669; color:#fff;
     transform: translateY(-1px);
   }
 

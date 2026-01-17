@@ -34,6 +34,13 @@
 
 
     <style>
+        :root {
+            --supervisor-green: #059669;
+            --supervisor-green-rgb: 5, 150, 105;
+            --bs-success: var(--supervisor-green);
+            --bs-success-rgb: var(--supervisor-green-rgb);
+        }
+
         body {
             font-family: 'Tajawal', sans-serif;
         }
@@ -42,20 +49,19 @@
 
         .bg-gradient-green {
             background: linear-gradient(to bottom,
-                    #26B45A 30%,
-                    #2EB560 38%,
-                    #16A34A 53%,
-                    #116A32 100%);
+                    var(--supervisor-green) 0%,
+                    var(--supervisor-green) 100%);
             color: white;
         }
 
         .btn-primary {
             border: none;
-            background-color: green;
+            background-color: var(--supervisor-green);
         }
 
         .btn-primary:hover {
-            background-color: #3caa35
+            background-color: var(--supervisor-green);
+            opacity: 0.92;
         }
          a {
             color: white;
@@ -97,8 +103,41 @@
          margin-left: 10px;
            }
 
+        .text-success,
+        .text-green {
+            color: var(--supervisor-green) !important;
+        }
+
+        .bg-success,
+        .badge-success,
+        .border-success,
+        .btn-success,
+        .btn-success:focus,
+        .btn-success:active,
+        .btn-success:hover {
+            background-color: var(--supervisor-green) !important;
+            border-color: var(--supervisor-green) !important;
+        }
+
+        .btn-success:hover {
+            opacity: 0.92;
+        }
+
+        .btn-outline-success {
+            color: var(--supervisor-green) !important;
+            border-color: var(--supervisor-green) !important;
+        }
+
+        .btn-outline-success:hover,
+        .btn-outline-success:focus,
+        .btn-outline-success:active {
+            background-color: var(--supervisor-green) !important;
+            border-color: var(--supervisor-green) !important;
+            color: #fff !important;
+        }
+
         .topbar .dropdown-list .dropdown-header {
-            background-image: linear-gradient(135deg, #1ac31a, #125d0d);
+            background-image: linear-gradient(135deg, var(--supervisor-green), var(--supervisor-green));
             border: none;
 
 
@@ -184,22 +223,22 @@
             width: 12px;
             height: 12px;
             border-radius: 999px;
-            background: #16a34a;
-            box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+            background: var(--supervisor-green);
+            box-shadow: 0 0 0 0 rgba(var(--supervisor-green-rgb), 0.7);
             animation: chatPulse 1.8s ease-out infinite, chatGlow 2.2s ease-in-out infinite;
         }
 
         @keyframes chatPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, .55)
+                box-shadow: 0 0 0 0 rgba(var(--supervisor-green-rgb), .55)
             }
 
             70% {
-                box-shadow: 0 0 0 10px rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 10px rgba(var(--supervisor-green-rgb), 0)
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0)
+                box-shadow: 0 0 0 0 rgba(var(--supervisor-green-rgb), 0)
             }
         }
 
@@ -207,17 +246,17 @@
 
             0%,
             100% {
-                filter: drop-shadow(0 0 0 rgba(22, 163, 74, 0))
+                filter: drop-shadow(0 0 0 rgba(var(--supervisor-green-rgb), 0))
             }
 
             50% {
-                filter: drop-shadow(0 0 6px rgba(22, 163, 74, .8))
+                filter: drop-shadow(0 0 6px rgba(var(--supervisor-green-rgb), .8))
             }
         }
 
 
 
-              #alertsMenu .dropdown-item.unread { background: rgba(22,163,74,.08); }
+              #alertsMenu .dropdown-item.unread { background: rgba(var(--supervisor-green-rgb),.08); }
   #alertsMenu .dropdown-item.read   { opacity:.9; }
 
 
@@ -446,7 +485,7 @@
                     <ul class="navbar-nav   ml-auto">
                         <li class="nav-item d-flex align-items-center ml-auto ">
                             <span class="badge badge-success px-3 py-1" style="font-size: 14px; align-items: center;
-                              background-color: #16A34A;   border-radius: 13px;">
+                              background-color: var(--supervisor-green);   border-radius: 13px;">
 
                                 @if (Auth::user() && Auth::user()->center)
                                     {{ Auth::user()->center->name }}
@@ -605,7 +644,7 @@
                             <!-- Dropdown Menu -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in py-0"
                                 aria-labelledby="userDropdown">
-                                <div class="dropdown-header  text-white" style="background-color:#16A34A;">
+                                <div class="dropdown-header  text-white" style="background-color: var(--supervisor-green);">
                                     <h6 class="m-0 font-weight-bold">{{ $supervisor->name }}</h6>
                                     <small
                                         class="text-white-50">{{ $supervisor->email ?? 'supervisoristrator' }}</small>
@@ -618,7 +657,7 @@
                                     <img src="{{ asset('assets/icon/profile blak.png') }}" alt="chart icon"width="20" height="20" style="margin-left: 8px">
                                     <span>Profile</span>
                                     <span class="badge  ml-auto"
-                                        style="background-color: #16A34A; color:#f8f9fc;">New</span>
+                                        style="background-color: var(--supervisor-green); color:#f8f9fc;">New</span>
                                 </a>
 
                                 <a class="dropdown-item d-flex align-items-center" href="#">

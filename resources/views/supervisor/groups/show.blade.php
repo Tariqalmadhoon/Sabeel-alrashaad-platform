@@ -7,8 +7,8 @@
 
 <style>
   :root{
-    --primary:#12a632;
-    --primary-dark:#0e8a29;
+    --primary:#059669;
+    --primary-dark:#059669;
     --ink:#1a1a1a;
     --muted:#6b7280;
     --chip:#eef6ff;
@@ -16,7 +16,7 @@
 
   .hero {
     border-radius: 18px;
-    background: radial-gradient(1200px 500px at 20% -10%, rgba(18,166,50,.18), transparent 70%),
+    background: radial-gradient(1200px 500px at 20% -10%, rgba(5,150,105,.18), transparent 70%),
                 linear-gradient(135deg, #fff, #fbfdfb 60%);
     box-shadow: 0 14px 32px rgba(0,0,0,.06);
     overflow: hidden;
@@ -56,7 +56,7 @@
   .badge-status{
     padding:.35rem .6rem; border-radius: 10px; font-weight: 700;
   }
-  .status-active{ background:#e6f7ed; color:#0f7a37; }
+  .status-active{ background:#e6f7ed; color:#059669; }
   .status-pending{ background:#fff7e6; color:#b15a00; }
   .status-suspended{ background:#ffebee; color:#b71c1c; }
 

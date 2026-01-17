@@ -7,8 +7,8 @@
 
     <style>
         :root {
-            --primary: #12a632;
-            --primary-dark: #0e8a29;
+            --primary: #059669;
+            --primary-dark: #059669;
             --row: #ffffff;
             --row-alt: #fbfdfb;
             --text: #1a1a1a;
@@ -80,7 +80,7 @@
         }
 
         .table tbody tr:hover td {
-            background: #f2fcf4;
+            background: rgba(5, 150, 105, 0.05);
             transition: background .25s ease;
         }
 
@@ -93,7 +93,7 @@
 
         .eval-excellent {
             background: #e6f7ed;
-            color: #0f7a37;
+            color: #059669;
         }
 
         .eval-good {

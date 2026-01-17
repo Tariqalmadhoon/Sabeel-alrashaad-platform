@@ -8,8 +8,8 @@
 
     <style>
         :root {
-            --primary-color: #16A34A;
-            --primary-dark: #128a46;
+            --primary-color: #059669;
+            --primary-dark: #059669;
             --text-dark: #1a1a1a;
             --text-light: #ffffff;
             --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
@@ -70,10 +70,6 @@
             font-size: 1rem;
         }
 
-        .table tbody tr:hover td {
-            background: #f3fdf7;
-        }
-
         .badge-time {
             font-size: 0.9rem;
             padding: 0.5em 1em;
@@ -131,7 +127,7 @@
             justify-content: center;
         }
         .btn-success{
-            background-color: #16A34A;
+            background-color: #059669;
         }
 
         .table-toolbar {

@@ -92,7 +92,7 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="card-title">{{ $channel->title }}</h5>
-                            <span class="badge bg-success">نشطة</span>
+                            <span class="badge bg-success" style="color: #fff">نشطة</span>
                         </div>
                         <p class="card-text">--</p>
                         <div class="d-flex justify-content-between">
@@ -143,7 +143,7 @@
                                 <td>{{ $channel->type }}</td>
                                 <td>-</td>
                                 <td>{{ $channel->created_at }}</td>
-                                <td><span class="badge bg-success">نشطة</span></td>
+                                <td><span class="badge bg-success" style="color: #fff">نشطة</span></td>
                                 <td>
                                     <a href="{{ route('admin.channel.edit', $channel) }}"
                                         class="btn btn-sm btn-outline-secondary">ادارة المشاركين</a>

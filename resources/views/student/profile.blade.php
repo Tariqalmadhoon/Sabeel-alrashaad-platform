@@ -21,7 +21,7 @@
     }
 
     .profile-header h1 {
-        color: #2c3e50;
+        color: #064e3b;
         font-weight: 700;
         position: relative;
         display: inline-block;
@@ -32,7 +32,7 @@
         position: absolute;
         width: 50%;
         height: 3px;
-        background: linear-gradient(to right, #3498db, #2ecc71);
+        background: linear-gradient(to right, #059669, #0fb17d);
         bottom: -10px;
         left: 25%;
         border-radius: 3px;
@@ -66,7 +66,7 @@
         position: absolute;
         bottom: 10px;
         right: 10px;
-        background: #3498db;
+        background: #059669;
         color: white;
         width: 40px;
         height: 40px;
@@ -76,11 +76,11 @@
         justify-content: center;
         cursor: pointer;
         transition: all 0.3s ease;
-        box-shadow: 0 3px 10px rgba(52, 152, 219, 0.5);
+        box-shadow: 0 3px 10px rgba(5, 150, 105, 0.35);
     }
 
     .image-edit-label:hover {
-        background: #2980b9;
+        background: #047857;
         transform: scale(1.1);
     }
 
@@ -133,7 +133,7 @@
 
     .close-modal:hover {
         transform: rotate(90deg);
-        color: #e74c3c;
+        color: #059669;
     }
 
     .form-section {
@@ -141,7 +141,7 @@
     }
 
     .form-section h4 {
-        color: #2c3e50;
+        color: #064e3b;
         margin-bottom: 20px;
         padding-bottom: 10px;
         border-bottom: 2px solid #f1f1f1;
@@ -155,8 +155,8 @@
     }
 
     .form-control:focus {
-        border-color: #3498db;
-        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        border-color: #059669;
+        box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.25);
     }
 
     .pass-wrapper {
@@ -173,7 +173,7 @@
     }
 
     .pass-wrapper i:hover {
-        color: #3498db;
+        color: #059669;
     }
 
     #meter {
@@ -191,7 +191,7 @@
 
     #meter::-webkit-progress-value {
         border-radius: 5px;
-        background: linear-gradient(to right, #e74c3c, #f39c12, #2ecc71);
+        background: linear-gradient(to right, #064e3b, #059669, #34d399);
         transition: width 0.5s ease;
     }
 
@@ -203,7 +203,7 @@
     }
 
     .btn-success {
-        background: #16A34A;
+        background: #059669;
         border: none;
         padding: 10px 25px;
         border-radius: 8px;
@@ -213,7 +213,7 @@
 
     .btn-success:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
     }
 
     .alert {
@@ -225,13 +225,13 @@
     }
 
     .alert-danger {
-        background-color: #ffecec;
-        color: #e74c3c;
+        background-color: #e2f3eb;
+        color: #064e3b;
     }
 
     .alert-success {
-        background-color: #e8f8f0;
-        color: #27ae60;
+        background-color: #ecfdf3;
+        color: #047857;
     }
 
     @keyframes fadeIn {

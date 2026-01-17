@@ -6,10 +6,10 @@
 <style>
 #centersAccordion .card-header { background: transparent; }
 #centersAccordion .accordion-toggle{
-    background-color:#6ab04c; color:#fff!important;
+   background-color: #059669; color:#fff!important;
     border-radius:.5rem; position:relative;
 }
-#centersAccordion .accordion-toggle.collapsed{ background-color:#6ab04c; }
+#centersAccordion .accordion-toggle.collapsed{ background-color: #059669; }
 #centersAccordion .acc-icon::after{ content:'+'; font-weight:700; line-height:1; }
 #centersAccordion .accordion-toggle:not(.collapsed) .acc-icon::after{ content:'−'; }
 #centersAccordion .card{ border-radius:.75rem; overflow:hidden; }

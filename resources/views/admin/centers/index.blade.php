@@ -8,13 +8,8 @@
 
     <style>
         /* تأثير hover ناعم وخفيف باللون الأخضر */
-        table tbody tr:hover {
-            background: linear-gradient(to right, #d4edda, #c3e6cb);
-            transition: background 0.3s ease-in-out;
-        }
-
         .table th {
-            background-color: #16A34A !important;
+            background-color: #059669 !important;
             color: white;
             border-radius: 5px
         }
@@ -28,9 +23,7 @@
         .table th {
             vertical-align: middle !important;
         }
-        .btn-success{
-            background-color: #16A34A;
-        }
+
         /*override*/
         @media (max-width: 768px) {
             .sidebar .nav-item .collapse {
@@ -53,10 +46,10 @@
 
         <h1 class="h3 mb-4 text-center fw-bold">قائمة المراكز</h1>
 
-        <div class="card border-success shadow">
+        <div class="card shadow">
 
             <div style="margin:10px" class="card-body p-0">
-                <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+                <div class="d-flex flex-wrap gap-2 justify-content-end mb-2 table-toolbar">
 
                 <a href="{{ route('admin.centers.export.excel') }}" class="btn btn-sm btn-success ml-2">
                     <i class="bi bi-file-earmark-excel"></i> تصدير Excel
@@ -106,7 +99,7 @@
                                     <td>{{ \Carbon\Carbon::parse($center->created_at)->format('Y-m-d H:i') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($center->updated_at)->diffForHumans() }}</td>
                                     <td>
-                                        
+
 
                                         <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
                                             data-target="#delete{{ $center->id }}" title="حذف"><i
@@ -159,3 +152,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 
 @endsection
+

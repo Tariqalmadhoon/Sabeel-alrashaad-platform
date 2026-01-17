@@ -1,33 +1,77 @@
-@extends('student.master') {{-- غيّر --}}
+@extends('student.master')
 @section('title', $conversation->title ?? "المحادثة #$conversation->id")
 
 @section('content')
-<div class="card">
-  <div class="card-header d-flex justify-content-between">
-    <span>{{ $conversation->title ?? "المحادثة #$conversation->id" }}</span>
-    <small class="text-muted">مباشر</small>
+<div class="chat-container">
+  <!-- Chat Header -->
+  <div class="chat-header">
+    <div class="user-info">
+      <div class="avatar-wrapper">
+        <img src="https://ui-avatars.com/api/?name={{ urlencode($conversation->title) }}&background=random" alt="User" class="avatar">
+        <span class="status-dot online"></span>
+      </div>
+      <div class="details">
+        <h3>{{ $conversation->title ?? "المحادثة #$conversation->id" }}</h3>
+        <span class="status-text">نشط الآن</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-icon"><i class="fas fa-phone"></i></button>
+      <button class="btn-icon"><i class="fas fa-video"></i></button>
+      <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+    </div>
   </div>
 
-  <div id="messages" class="card-body" style="height:420px;overflow:auto;">
+  <!-- Messages Area -->
+  <div id="messages" class="chat-messages">
     @foreach($conversation->messages()->latest()->take(80)->get()->reverse() as $m)
-      <div class="mb-3 {{ $m->user_id===auth()->id() ? 'text-end' : '' }}">
-        <div class="fw-semibold">{{ $m->user->name }}</div>
-        <div>{{ $m->body }}</div>
-        <small class="text-muted">{{ $m->created_at->diffForHumans() }}</small>
+      @php
+        $isMe = $m->user_id === auth()->id();
+      @endphp
+      <div class="message-wrapper {{ $isMe ? 'me' : 'other' }}" data-aos="fade-up">
+        @if(!$isMe)
+          <img src="https://ui-avatars.com/api/?name={{ urlencode($m->user->name) }}&size=32&background=random" class="msg-avatar" alt="{{ $m->user->name }}">
+        @endif
+        <div class="message-bubble">
+          @if(!$isMe)
+            <div class="sender-name">{{ $m->user->name }}</div>
+          @endif
+          
+          @if($m->attachment)
+             <div class="msg-attachment">
+                 <img src="{{ asset('storage/'.$m->attachment) }}" alt="Attachment" onclick="viewImage(this.src)">
+             </div>
+          @endif
+
+          <div class="msg-text">{{ $m->body }}</div>
+          <span class="msg-time">{{ $m->created_at->format('h:i A') }}</span>
+        </div>
       </div>
     @endforeach
   </div>
 
-  <div class="card-footer">
-    <form method="post" action="{{ route(explode('.',Route::currentRouteName())[0].'.chat.messages.store',$conversation) }}" enctype="multipart/form-data">
+  <!-- Input Area -->
+  <div class="chat-footer">
+    <form method="post" action="{{ route(explode('.',Route::currentRouteName())[0].'.chat.messages.store',$conversation) }}" enctype="multipart/form-data" class="chat-form">
       @csrf
-      <div class="row g-2">
-        <div class="col"><input name="body" class="form-control" placeholder="اكتب رسالتك..." required></div>
-        <div class="col-auto"><input type="file" name="attachment" class="form-control"></div>
-        <div class="col-auto"><button class="btn btn-success">إرسال</button></div>
-      </div>
+      <button type="button" class="btn-attach" onclick="document.getElementById('fileInput').click()">
+        <i class="fas fa-paperclip"></i>
+      </button>
+      <input type="file" name="attachment" id="fileInput" hidden onchange="previewFile()">
+      
+      <input name="body" class="chat-input" placeholder="اكتب رسالتك..." required autocomplete="off">
+      
+      <button class="btn-send">
+        <i class="fas fa-paper-plane"></i>
+      </button>
     </form>
   </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imgModal" class="img-modal" onclick="this.style.display='none'">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="img01">
 </div>
 @endsection
 
@@ -36,22 +80,40 @@
 const convId = {{ $conversation->id }};
 const markReadUrl = '{{ route(explode(".",Route::currentRouteName())[0].".chat.messages.read",$conversation) }}';
 
+// Auto-scroll to bottom
+const box = document.getElementById('messages');
+box.scrollTop = box.scrollHeight;
+
 window.Echo.private(`conversation.${convId}`)
-  // إن كنت تستخدم broadcastAs():
   .listen('message.sent', (e) => {
-    const box = document.getElementById('messages');
+    const isMe = e.user.id === {{ auth()->id() }};
     const div = document.createElement('div');
-    div.className = 'mb-3';
-    div.innerHTML = `<div class="fw-semibold">${e.user.name}</div>
-                     <div>${e.body ?? ''}</div>
-                     <small class="text-muted">الآن</small>`;
+    div.className = `message-wrapper ${isMe ? 'me' : 'other'}`;
+    div.innerHTML = `
+        ${!isMe ? `<img src="https://ui-avatars.com/api/?name=${encodeURIComponent(e.user.name)}&size=32&background=random" class="msg-avatar">` : ''}
+        <div class="message-bubble">
+            ${!isMe ? `<div class="sender-name">${e.user.name}</div>` : ''}
+            <div class="msg-text">${e.body ?? ''}</div>
+            <span class="msg-time">الآن</span>
+        </div>
+    `;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
   });
 
-// علّم المحادثة كمقروءة
+// Mark as read
 fetch(markReadUrl, { method:'POST', headers:{'X-CSRF-TOKEN':'{{ csrf_token() }}'} });
 
-(() => { const box = document.getElementById('messages'); box.scrollTop = box.scrollHeight; })();
+// Image View
+function viewImage(src) {
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById("img01");
+    modal.style.display = "block";
+    modalImg.src = src;
+}
+
+function previewFile() {
+    // Optional: Add logic to show selected file name or preview
+}
 </script>
 @endpush

@@ -5,7 +5,7 @@
 @section('content')
 <style>
    .text-success{
-       color: #16A34A !important;
+       color: #059669 !important;
    }
 
     .form-control{
@@ -13,7 +13,7 @@
 
     }
    .btn-success {
-        background: #16A34A;
+        background: #059669;
         border: none;
         font-weight: 600;
         transition: all 0.3s ease;
@@ -21,9 +21,9 @@
 
     .btn-success:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
     } .btn-success{
-        background-color: #16A34A
+        background-color: #059669
     }
     .btn-secondary{
         background-color: #686464;

@@ -14,29 +14,20 @@ class MessageSent implements ShouldBroadcast, ShouldQueue
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    // أرسِل بعد تأكيد المعاملة (اختياري لكنه آمن)
     public bool $afterCommit = true;
-
-    // حدّد قناة/طابور لو أردت فصل بثّ الإشعارات
-    public string $connection = 'database';   // أو 'redis' إن كنت تستخدم Redis
+    public string $connection = 'database';   
     public string $queue = 'broadcasts';
-
-    // محاولات وإستراتيجيات التراجع التدريجي
     public int $tries = 5;
     public function backoff(): array { return [2, 10, 30, 60]; }
-
     public function __construct(public Message $message)
     {
         $this->message->load('user:id,name');
     }
-
     public function broadcastOn()
     {
         return new PrivateChannel('conversation.' . $this->message->conversation_id);
     }
-
     public function broadcastAs() { return 'message.sent'; }
-
     public function broadcastWith(): array
     {
         return [

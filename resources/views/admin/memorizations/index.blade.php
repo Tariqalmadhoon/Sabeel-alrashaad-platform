@@ -6,19 +6,21 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        table tbody tr:hover {
-            background: linear-gradient(to right, #d4edda, #c3e6cb);
-            transition: background 0.3s ease-in-out;
-        }
-
         .table th {
-            background-color: #12a632 !important;
+            background-color: #059669 !important;
             color: white;
         }
 
         .table td,
         .table th {
             vertical-align: middle !important;
+        }
+
+        .table-toolbar {
+            background-color: #059669;
+            color: #fff;
+            border-radius: .35rem;
+            padding: 0.75rem;
         }
     </style>
 
@@ -42,9 +44,9 @@
         <h1 class="h3 mb-4  text-center fw-bold">قائمة التسميع</h1>
 
 
-        <div class="card border-success shadow">
+        <div class="card shadow">
             <div class="card-body">
-                   <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
+                   <div class="d-flex flex-wrap gap-2 justify-content-end mb-2 table-toolbar">
 
                 <a href="{{ route('admin.memorizations.export.excel') }}" class="btn btn-sm btn-success ml-2">
                     <i class="bi bi-file-earmark-excel"></i> تصدير Excel

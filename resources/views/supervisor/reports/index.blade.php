@@ -5,10 +5,10 @@
 <style>
   .filters-bar{background:linear-gradient(180deg,#EAF7EE,#F6FFFA);border:1px solid #e6f3ea;border-radius:14px;padding:14px}
   .filters-bar .form-select,.filters-bar .form-control{border-radius:10px}
-  .table thead th{background:#1fa24e;color:#fff;border-color:#1fa24e}
+  .table thead th{background:#059669;color:#fff;border-color:#059669}
   .table tbody tr:hover{background:linear-gradient(90deg,#f1fff6,#ecfbf2)}
   .badge-pending{background:#fff3cd;color:#8a6d3b}
-  .badge-approved{background:#d1e7dd;color:#0f5132}
+  .badge-approved{background:#d1e7dd;color:#059669}
   .badge-rejected{background:#f8d7da;color:#842029}
   .empty-state{padding:4rem 1rem;text-align:center;color:#6c757d}
 
